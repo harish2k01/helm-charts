@@ -145,7 +145,10 @@ cnpg:
   instances: 1
   # PostgreSQL operand image. Pin the major version; empty uses the operator
   # default, which can move to a newer major with operator upgrades.
-  imageName: ghcr.io/cloudnative-pg/postgresql:16
+  # Imports use this image's pg_dump, so it must be the same or a newer minor
+  # release than the source server. The <major>-standard-* tags track current
+  # minors; the plain <major> tags are older system images that lag behind.
+  imageName: ghcr.io/cloudnative-pg/postgresql:16-standard-trixie
   owner: firefly
   database: firefly
   storage:

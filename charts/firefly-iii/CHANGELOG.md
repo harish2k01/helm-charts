@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+### Chart changes
+
+- The default CloudNativePG image is now `ghcr.io/cloudnative-pg/postgresql:16-standard-trixie` instead of `ghcr.io/cloudnative-pg/postgresql:16`. The plain major tag is an older system image one minor release behind the bundled `postgres` image. Its `pg_dump` can export internal column options that the restore then rejects, which made bootstrap imports from the bundled database fail. Existing clusters that use the default image roll to the new image, which has a newer operating system base; set `imageName` explicitly to keep the current one.
+
 ## 0.3.0
 
 ### Chart changes

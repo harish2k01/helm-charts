@@ -72,7 +72,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`bentopdf`](charts/bentopdf) | `0.3.2` | `2.8.11` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.3` | `2026.11.1` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
-| [`firefly-iii`](charts/firefly-iii) | `0.3.0` | `version-6.6.6` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
+| [`firefly-iii`](charts/firefly-iii) | `0.3.1` | `version-6.6.6` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
 | [`ghost`](charts/ghost) | `0.3.7` | `6.77.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.4.0` | `2.8.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
@@ -90,11 +90,11 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`scrutiny`](charts/scrutiny) | `0.3.2` | `v0.10.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
 | [`seerr`](charts/seerr) | `0.4.0` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.4.0` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
-| [`speedtest-tracker`](charts/speedtest-tracker) | `0.4.0` | `1.15.1` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
+| [`speedtest-tracker`](charts/speedtest-tracker) | `0.4.1` | `1.15.1` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
 | [`syncthing`](charts/syncthing) | `0.3.2` | `2.1.7` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
 | [`tailscale`](charts/tailscale) | `0.1.9` | `v1.104.7` | Network | Deploys Tailscale as a Kubernetes subnet router and exit node. |
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
-| [`umami`](charts/umami) | `0.5.1` | `3.5.0` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
+| [`umami`](charts/umami) | `0.5.2` | `3.5.0` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
 | [`uptime-kuma`](charts/uptime-kuma) | `0.3.3` | `2.5.12-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
 | [`vaultwarden`](charts/vaultwarden) | `0.2.2` | `1.37.5` | Security | Deploys Vaultwarden password management on Kubernetes. |
 

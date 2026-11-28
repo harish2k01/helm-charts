@@ -37,3 +37,8 @@ test('Umami imports the bundled PostgreSQL into CloudNativePG while keeping it r
   rejects('umami',['database.cnpg.enabled=true'],/Enable only one database/);
   rejects('umami',['database.postgresql.enabled=false','database.cnpg.enabled=true','database.cnpg.import.enabled=true','database.cnpg.import.source=external'],/import.host is required/);
 });
+test('Umami CloudNativePG default image tracks the bundled PostgreSQL major on a current-minor tag',()=>{
+  const docs=render('umami',['database.cnpg.enabled=true','database.cnpg.import.enabled=true']);
+  const bundled=docs.find(d=>d.kind==='StatefulSet').spec.template.spec.containers[0].image.match(/:(\d+)/)[1];
+  assert.equal(docs.find(d=>d.kind==='Cluster').spec.imageName,`ghcr.io/cloudnative-pg/postgresql:${bundled}-standard-trixie`);
+});
