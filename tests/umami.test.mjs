@@ -22,7 +22,9 @@ test('Umami CloudNativePG mode reads the operator connection URI and drops bundl
   const cluster=docs.find(d=>d.kind==='Cluster');
   assert.deepEqual(cluster.spec.bootstrap.initdb,{database:'umami',owner:'umami'});assert.equal(cluster.spec.externalClusters,undefined);
   assert.equal(docs.some(d=>['StatefulSet','Secret'].includes(d.kind)),false);
-  const c=container(docs,'umami');assert.deepEqual(env(c,'DATABASE_URL').valueFrom.secretKeyRef,{name:'contract-umami-cnpg-app',key:'uri'});
+  const c=container(docs,'umami');assert.deepEqual(env(c,'DATABASE_PASSWORD').valueFrom.secretKeyRef,{name:'contract-umami-cnpg-app',key:'password'});
+  assert.equal(env(c,'DATABASE_URL').value,'postgresql://umami:$(DATABASE_PASSWORD)@contract-umami-cnpg-rw:5432/umami');
+  assert.ok(c.env.findIndex(e=>e.name==='DATABASE_PASSWORD')<c.env.findIndex(e=>e.name==='DATABASE_URL'),'password is defined before it is referenced');
   assert.match(workload(docs,'umami').spec.template.spec.initContainers[0].command.at(-1),/nc -z contract-umami-cnpg-rw 5432/);
 });
 test('Umami imports the bundled PostgreSQL into CloudNativePG while keeping it running as the source',()=>{
@@ -31,7 +33,7 @@ test('Umami imports the bundled PostgreSQL into CloudNativePG while keeping it r
   const cluster=docs.find(d=>d.kind==='Cluster');
   assert.deepEqual(cluster.spec.bootstrap.initdb.import,{type:'microservice',databases:['umami'],source:{externalCluster:'import-source'}});
   assert.deepEqual(cluster.spec.externalClusters[0],{name:'import-source',connectionParameters:{host:'contract-umami-db',port:'5432',user:'umami',dbname:'umami',sslmode:'prefer'},password:{name:'db-auth',key:'db-password'}});
-  assert.equal(env(container(docs,'umami'),'DATABASE_URL').valueFrom.secretKeyRef.key,'uri');
+  assert.equal(env(container(docs,'umami'),'DATABASE_PASSWORD').valueFrom.secretKeyRef.name,'contract-umami-cnpg-app');
   rejects('umami',['database.cnpg.enabled=true'],/Enable only one database/);
   rejects('umami',['database.postgresql.enabled=false','database.cnpg.enabled=true','database.cnpg.import.enabled=true','database.cnpg.import.source=external'],/import.host is required/);
 });
