@@ -4,12 +4,13 @@ metadata:
   name: {{ include "firefly-iii.fullname" . }}
   labels:
     {{- include "firefly-iii.labels" . | nindent 4 }}
+{{- $db := include "firefly-iii.databaseConnection" . | fromYaml }}
 data:
   DB_CONNECTION: "pgsql"
-  DB_HOST: {{ include "firefly-iii.postgresServiceName" . | quote }}
-  DB_PORT: {{ .Values.postgres.service.port | quote }}
-  DB_DATABASE: {{ .Values.postgres.auth.database | quote }}
-  DB_USERNAME: {{ .Values.postgres.auth.username | quote }}
+  DB_HOST: {{ $db.host | quote }}
+  DB_PORT: {{ $db.port | quote }}
+  DB_DATABASE: {{ $db.database | quote }}
+  DB_USERNAME: {{ $db.username | quote }}
 {{- range $key, $value := .Values.firefly.env }}
   {{ $key }}: {{ $value | quote }}
 {{- end }}

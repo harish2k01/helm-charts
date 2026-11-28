@@ -18,7 +18,7 @@ helm install umami harish2k01/umami
 ## Install From OCI
 
 ```bash
-helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.4.0
+helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.5.0
 ```
 
 ## Database Configuration
@@ -58,6 +58,39 @@ database:
     existingSecret: umami-db-external
     databaseUrlKey: DATABASE_URL
 ```
+
+### CloudNativePG
+
+Set `database.cnpg.enabled=true` to run the database as a [CloudNativePG](https://cloudnative-pg.io/) `Cluster` (the operator and its CRDs must already be installed). The operator generates the application password in the `<cluster>-app` Secret, which the chart wires into Umami; `instances` greater than 1 adds a streaming standby with automatic failover.
+
+```yaml
+database:
+  postgresql:
+    enabled: false
+  cnpg:
+    enabled: true
+    instances: 2
+    storage:
+      size: 8Gi
+      storageClass: longhorn
+```
+
+The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:17`, the same major version as the bundled PostgreSQL image, so an import never moves to an older major.
+
+#### Moving from the bundled PostgreSQL to CloudNativePG
+
+The operator can copy the bundled database into the new cluster once, during its first bootstrap:
+
+1. Back up the bundled database.
+2. Enable `database.cnpg` with `database.cnpg.import.enabled=true` and keep `database.postgresql.enabled=true`. The bundled database keeps running as the import source while Umami switches to the `<cluster>-rw` service and waits for the import to finish.
+3. After Umami works on CloudNativePG, set `database.postgresql.enabled=false`. The bundled StatefulSet is removed; its PVC is kept until you delete it. Leaving `database.cnpg.import` enabled afterwards is harmless because the operator only reads it at bootstrap.
+
+```bash
+helm upgrade umami harish2k01/umami --reuse-values \
+  --set database.cnpg.enabled=true --set database.cnpg.import.enabled=true
+```
+
+Set `database.cnpg.import.source=external` with `host`, `database`, `username` and `existingSecret` to import from another PostgreSQL server instead.
 
 ## Application Secret
 

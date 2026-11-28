@@ -20,7 +20,7 @@ helm install firefly-iii harish2k01/firefly-iii
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.2.3
+helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.3.0
 ```
 
 The default inline secrets are placeholders for evaluation only. For persistent or public deployments, provide your own Kubernetes Secret and set `firefly.secrets.existingSecret`.
@@ -74,6 +74,58 @@ httpRoutes:
       - firefly.example.com
 ```
 
+## Database
+
+Firefly III requires PostgreSQL. Enable exactly one of `postgres` (bundled StatefulSet, the default), `cnpg` or `externalDatabase`.
+
+### External PostgreSQL
+
+```yaml
+postgres:
+  enabled: false
+externalDatabase:
+  enabled: true
+  host: postgresql.database.svc
+  database: firefly
+  username: firefly
+  existingSecret: firefly-db   # empty uses DB_PASSWORD from firefly.secrets
+  passwordKey: password
+```
+
+### CloudNativePG
+
+Set `cnpg.enabled=true` to run the database as a [CloudNativePG](https://cloudnative-pg.io/) `Cluster` (the operator and its CRDs must already be installed). The operator generates the application password in the `<cluster>-app` Secret, which the chart wires into Firefly III; `instances` greater than 1 adds a streaming standby with automatic failover.
+
+```yaml
+postgres:
+  enabled: false
+cnpg:
+  enabled: true
+  instances: 2
+  storage:
+    size: 8Gi
+    storageClass: longhorn
+```
+
+The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:16`, the same major version as the bundled PostgreSQL image, so an import never moves to an older major.
+
+#### Moving from the bundled PostgreSQL to CloudNativePG
+
+The operator can copy the bundled database into the new cluster once, during its first bootstrap:
+
+1. Back up the bundled database.
+2. Enable `cnpg` with `cnpg.import.enabled=true` and keep `postgres.enabled=true`. The bundled database keeps running as the import source while Firefly III switches to the `<cluster>-rw` service and waits for the import to finish.
+3. After Firefly III works on CloudNativePG, set `postgres.enabled=false`. The bundled StatefulSet is removed; its PVC is kept until you delete it. Leaving `cnpg.import` enabled afterwards is harmless because the operator only reads it at bootstrap.
+
+```bash
+helm upgrade firefly-iii harish2k01/firefly-iii --reuse-values \
+  --set cnpg.enabled=true --set cnpg.import.enabled=true
+```
+
+Set `cnpg.import.source=external` with `host`, `database`, `username` and `existingSecret` to import from another PostgreSQL server instead.
+
+With `cnpg` or an `externalDatabase.existingSecret`, `DB_PASSWORD` in `firefly.secrets` is no longer used by the application.
+
 ## Values
 
 The application uses `Recreate` upgrades so the old pod releases its upload PVC before its replacement starts. This avoids a rolling update waiting indefinitely when a `ReadWriteOnce` volume must move between nodes. Upgrades have a brief interruption. Change `deployment.strategy` only when your storage and application setup support overlapping pods. Keep one replica with the default single-writer storage.
@@ -90,6 +142,11 @@ The application uses `Recreate` upgrades so the old pod releases its upload PVC 
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `persistence.upload.enabled` | bool | `true` | Create upload storage PVC |
 | `postgres.enabled` | bool | `true` | Deploy the internal PostgreSQL StatefulSet |
+| `cnpg.enabled` | bool | `false` | Use a CloudNativePG Cluster instead |
+| `cnpg.instances` | int | `1` | PostgreSQL instances; 2+ adds failover |
+| `cnpg.import.enabled` | bool | `false` | Import an existing database at first bootstrap |
+| `externalDatabase.enabled` | bool | `false` | Use an existing PostgreSQL server |
+| `externalDatabase.host` | string | `""` | External server hostname |
 | `postgres.persistence.enabled` | bool | `true` | Create PostgreSQL storage |
 | `cronjob.enabled` | bool | `true` | Enable the Firefly III cron endpoint runner |
 | `firefly.secrets.existingSecret` | string | `""` | Existing Secret containing Firefly secret keys |

@@ -1,0 +1,44 @@
+{{- $cnpg := .Values.cnpg }}
+{{- if $cnpg.enabled }}
+{{- $cluster := include "firefly-iii.cnpgClusterName" . }}
+{{- $storage := dict "size" $cnpg.storage.size }}
+{{- if $cnpg.storage.storageClass }}{{ $_ := set $storage "storageClass" $cnpg.storage.storageClass }}{{ end }}
+{{- $initdb := dict "database" $cnpg.database "owner" $cnpg.owner }}
+{{- $spec := dict "instances" (int $cnpg.instances) "storage" $storage }}
+{{- if $cnpg.import.enabled }}
+{{- $src := dict }}
+{{- if eq $cnpg.import.source "bundled" }}
+{{- $src = include "firefly-iii.cnpgImportBundledSource" . | fromYaml }}
+{{- else if eq $cnpg.import.source "external" }}
+{{- $src = dict "host" (required "cnpg.import.host is required for an external import" $cnpg.import.host) "port" (toString $cnpg.import.port) "database" (required "cnpg.import.database is required for an external import" $cnpg.import.database) "username" (required "cnpg.import.username is required for an external import" $cnpg.import.username) "secretName" (required "cnpg.import.existingSecret is required for an external import" $cnpg.import.existingSecret) "passwordKey" $cnpg.import.passwordKey }}
+{{- else }}
+{{- fail "cnpg.import.source must be bundled or external" }}
+{{- end }}
+{{- $_ := set $initdb "import" (dict "type" "microservice" "databases" (list $src.database) "source" (dict "externalCluster" "import-source")) }}
+{{- $connection := dict "host" $src.host "port" $src.port "user" $src.username "dbname" $src.database "sslmode" $cnpg.import.sslMode }}
+{{- $_ := set $spec "externalClusters" (list (dict "name" "import-source" "connectionParameters" $connection "password" (dict "name" $src.secretName "key" $src.passwordKey))) }}
+{{- end }}
+{{- $_ := set $spec "bootstrap" (dict "initdb" $initdb) }}
+{{- if $cnpg.imageName }}{{ $_ := set $spec "imageName" $cnpg.imageName }}{{ end }}
+{{- with $cnpg.resources }}{{ $_ := set $spec "resources" (deepCopy .) }}{{ end }}
+{{- with $cnpg.postgresql }}{{ $_ := set $spec "postgresql" (deepCopy .) }}{{ end }}
+{{- with $cnpg.affinity }}{{ $_ := set $spec "affinity" (deepCopy .) }}{{ end }}
+{{- with $cnpg.backup }}{{ $_ := set $spec "backup" (deepCopy .) }}{{ end }}
+{{- with $cnpg.plugins }}{{ $_ := set $spec "plugins" (deepCopy .) }}{{ end }}
+{{- if $cnpg.monitoring.enablePodMonitor }}{{ $_ := set $spec "monitoring" (dict "enablePodMonitor" true) }}{{ end }}
+{{- $spec = mergeOverwrite $spec (deepCopy (default dict $cnpg.spec)) }}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ $cluster }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "firefly-iii.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+  {{- with $cnpg.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- toYaml $spec | nindent 2 }}
+{{- end }}

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.0
+
+### Chart changes
+
+- Add optional PostgreSQL support through a new `database` section. Leave it disabled to keep SQLite (no change for existing installs), or enable exactly one of:
+  - `database.postgresql`: a bundled single-pod PostgreSQL 16 StatefulSet.
+  - `database.cnpg`: a CloudNativePG `Cluster` (requires the CloudNativePG operator 1.25+); credentials come from the operator-generated `<cluster>-app` Secret and `instances` > 1 adds automatic failover.
+  - `database.external`: an existing PostgreSQL server.
+- The chart sets the application's PostgreSQL environment variables for the selected backend, replacing any conflicting entries in `env`. An init container waits for chart-managed databases.
+- Enabling PostgreSQL does not migrate SQLite data; the SQLite file stays in `/config`. The application remains single-replica.
+
 ## 0.3.3
 
 ### Application changes

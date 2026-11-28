@@ -26,3 +26,21 @@ test('Firefly existing upload/database claims and shared Secret are reused witho
   const init=workload(docs,'firefly-iii').spec.template.spec.initContainers[0];
   assert.equal(init.env.find(e=>e.name==='PGPASSWORD').valueFrom.secretKeyRef.name,'runtime');
 });
+test('Firefly CloudNativePG mode points config, wait container and DB_PASSWORD at the operator Secret',()=>{
+  const docs=render('firefly-iii',['postgres.enabled=false','cnpg.enabled=true']);
+  assert.equal(docs.some(d=>d.kind==='StatefulSet'),false);
+  assert.equal(docs.find(d=>d.kind==='ConfigMap').data.DB_HOST,'contract-firefly-iii-cnpg-rw');
+  const pod=workload(docs,'firefly-iii').spec.template.spec;
+  assert.deepEqual(pod.initContainers[0].env.find(e=>e.name==='PGPASSWORD').valueFrom.secretKeyRef,{name:'contract-firefly-iii-cnpg-app',key:'password'});
+  assert.deepEqual(container(docs,'firefly-iii').env.find(e=>e.name==='DB_PASSWORD').valueFrom.secretKeyRef,{name:'contract-firefly-iii-cnpg-app',key:'password'});
+});
+test('Firefly imports its bundled database into CloudNativePG and supports an external server',()=>{
+  const docs=render('firefly-iii',['cnpg.enabled=true','cnpg.import.enabled=true']);
+  assert.ok(docs.some(d=>d.kind==='StatefulSet'));
+  assert.deepEqual(docs.find(d=>d.kind==='Cluster').spec.externalClusters[0].password,{name:'contract-firefly-iii',key:'DB_PASSWORD'});
+  const ext=render('firefly-iii',['postgres.enabled=false','externalDatabase.enabled=true','externalDatabase.host=pg.db','firefly.secrets.existingSecret=runtime']);
+  assert.equal(ext.find(d=>d.kind==='ConfigMap').data.DB_HOST,'pg.db');
+  assert.equal(container(ext,'firefly-iii').env,undefined,'DB_PASSWORD stays in firefly.secrets');
+  rejects('firefly-iii',['postgres.enabled=false'],/requires PostgreSQL/);
+  rejects('firefly-iii',['externalDatabase.enabled=true','externalDatabase.host=pg'],/Enable only one database/);
+});

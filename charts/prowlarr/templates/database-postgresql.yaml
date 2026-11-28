@@ -1,0 +1,174 @@
+{{- if eq (include "media-app.databaseMode" .) "postgresql" }}
+{{- $pg := .Values.database.postgresql }}
+{{- $fullname := include "media-app.fullname" . }}
+{{- if not $pg.auth.existingSecret }}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $fullname }}-db
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+type: Opaque
+data:
+  {{ $pg.auth.passwordKey }}: {{ required "database.postgresql.auth.password or database.postgresql.auth.existingSecret is required when database.postgresql.enabled=true" $pg.auth.password | b64enc | quote }}
+---
+{{- end }}
+{{- if $pg.auth.logDatabase }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ $fullname }}-db-init
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+data:
+  # Runs once, only when the PostgreSQL data directory is first initialised.
+  10-create-log-database.sh: |
+    #!/bin/sh
+    set -e
+    psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+      -c 'CREATE DATABASE "{{ $pg.auth.logDatabase }}" OWNER "{{ $pg.auth.username }}";'
+---
+{{- end }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $fullname }}-db
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+spec:
+  clusterIP: None
+  selector:
+    {{- include "media-app.selectorLabels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+  ports:
+    - port: {{ $pg.service.port }}
+      targetPort: postgresql
+      protocol: TCP
+      name: postgresql
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $fullname }}-db
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+spec:
+  serviceName: {{ $fullname }}-db
+  replicas: 1
+  selector:
+    matchLabels:
+      {{- include "media-app.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: database
+  template:
+    metadata:
+      labels:
+        {{- include "media-app.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: database
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $pg.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: postgresql
+          image: "{{ $pg.image.repository }}:{{ $pg.image.tag }}"
+          imagePullPolicy: {{ $pg.image.pullPolicy }}
+          ports:
+            - name: postgresql
+              containerPort: 5432
+              protocol: TCP
+          env:
+            - name: POSTGRES_DB
+              value: {{ $pg.auth.database | quote }}
+            - name: POSTGRES_USER
+              value: {{ $pg.auth.username | quote }}
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ default (printf "%s-db" $fullname) $pg.auth.existingSecret }}
+                  key: {{ $pg.auth.passwordKey }}
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          livenessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U \"$POSTGRES_USER\" -d \"$POSTGRES_DB\""]
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          {{- with $pg.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+            {{- if $pg.auth.logDatabase }}
+            - name: init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+            {{- end }}
+      {{- if or $pg.auth.logDatabase $pg.persistence.existingClaim (not $pg.persistence.enabled) }}
+      volumes:
+        {{- if $pg.auth.logDatabase }}
+        - name: init
+          configMap:
+            name: {{ $fullname }}-db-init
+        {{- end }}
+        {{- if $pg.persistence.existingClaim }}
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ $pg.persistence.existingClaim }}
+        {{- else if not $pg.persistence.enabled }}
+        - name: data
+          emptyDir: {}
+        {{- end }}
+      {{- end }}
+      {{- with $pg.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $pg.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with $pg.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+  {{- if and $pg.persistence.enabled (not $pg.persistence.existingClaim) }}
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+        labels:
+          {{- include "media-app.claimTemplateLabels" (dict "root" . "labels" $pg.persistence.claimTemplateLabels) | nindent 10 }}
+      spec:
+        accessModes:
+          {{- toYaml $pg.persistence.accessModes | nindent 10 }}
+        {{- if $pg.persistence.storageClassName }}
+        storageClassName: {{ $pg.persistence.storageClassName }}
+        {{- end }}
+        resources:
+          requests:
+            storage: {{ $pg.persistence.size }}
+  {{- end }}
+{{- end }}

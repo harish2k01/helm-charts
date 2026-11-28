@@ -12,7 +12,7 @@ This chart deploys [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.3.2
+helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.4.0
 ```
 
 ## Database Configuration
@@ -22,6 +22,41 @@ The chart supports three deployment options for databases:
 1. **SQLite (Default)** - Best for single-instance deployments and testing
 2. **Built-in Database** - MariaDB, MySQL, or PostgreSQL as a StatefulSet
 3. **External Database** - Connect to an existing database outside the cluster
+4. **CloudNativePG** - A PostgreSQL `Cluster` managed by the CloudNativePG operator
+
+### CloudNativePG (PostgreSQL operator)
+
+Set `database.cnpg.enabled=true` to run the database as a [CloudNativePG](https://cloudnative-pg.io/) `Cluster` (the operator and its CRDs must already be installed). The operator generates the application password in the `<cluster>-app` Secret, which the chart wires into Speedtest Tracker; `instances` greater than 1 adds a streaming standby with automatic failover.
+
+```yaml
+# Leave the other database sections disabled.
+database:
+  cnpg:
+    enabled: true
+    instances: 2
+    storage:
+      size: 8Gi
+      storageClass: longhorn
+```
+
+The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:18`, the same major version as the bundled PostgreSQL image, so an import never moves to an older major.
+
+#### Moving from the bundled PostgreSQL to CloudNativePG
+
+The operator can copy the bundled database into the new cluster once, during its first bootstrap:
+
+1. Back up the bundled database.
+2. Enable `database.cnpg` with `database.cnpg.import.enabled=true` and keep `database.postgresql.enabled=true`. The bundled database keeps running as the import source while Speedtest Tracker switches to the `<cluster>-rw` service and waits for the import to finish.
+3. After Speedtest Tracker works on CloudNativePG, set `database.postgresql.enabled=false`. The bundled StatefulSet is removed; its PVC is kept until you delete it. Leaving `database.cnpg.import` enabled afterwards is harmless because the operator only reads it at bootstrap.
+
+```bash
+helm upgrade speedtest-tracker harish2k01/speedtest-tracker --reuse-values \
+  --set database.cnpg.enabled=true --set database.cnpg.import.enabled=true
+```
+
+Set `database.cnpg.import.source=external` with `host`, `database`, `username` and `existingSecret` to import from another PostgreSQL server instead.
+
+Imports are supported from the bundled PostgreSQL only; MariaDB and MySQL data cannot be imported into CloudNativePG.
 
 ### Option 1: SQLite (Default - No Setup Required)
 
