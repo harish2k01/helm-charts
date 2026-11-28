@@ -18,7 +18,7 @@ helm install umami harish2k01/umami
 ## Install From OCI
 
 ```bash
-helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.5.1
+helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.5.2
 ```
 
 ## Database Configuration
@@ -75,7 +75,7 @@ database:
       storageClass: longhorn
 ```
 
-The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:17`, the same major version as the bundled PostgreSQL image, so an import never moves to an older major.
+The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:17-standard-trixie`: the same major version as the bundled PostgreSQL image, on a tag that tracks the current minor release. The operator imports with this image's `pg_dump`, which must be the same or a newer minor release than the source server. An older one can emit options that the restore rejects. Avoid the plain `ghcr.io/cloudnative-pg/postgresql:17` tag, which is an older system image that lags a minor release behind.
 
 #### Moving from the bundled PostgreSQL to CloudNativePG
 

@@ -743,7 +743,7 @@
             "imageName": {
               "type": "string",
               "description": "PostgreSQL operand image; empty uses the operator default.",
-              "default": "ghcr.io/cloudnative-pg/postgresql:18"
+              "default": "ghcr.io/cloudnative-pg/postgresql:18-standard-trixie"
             },
             "owner": {
               "type": "string",

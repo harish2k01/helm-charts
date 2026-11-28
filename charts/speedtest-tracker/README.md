@@ -12,7 +12,7 @@ This chart deploys [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.4.0
+helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.4.1
 ```
 
 ## Database Configuration
@@ -39,7 +39,7 @@ database:
       storageClass: longhorn
 ```
 
-The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:18`, the same major version as the bundled PostgreSQL image, so an import never moves to an older major.
+The default `imageName` is `ghcr.io/cloudnative-pg/postgresql:18-standard-trixie`: the same major version as the bundled PostgreSQL image, on a tag that tracks the current minor release. The operator imports with this image's `pg_dump`, which must be the same or a newer minor release than the source server. An older one can emit options that the restore rejects. Avoid the plain `ghcr.io/cloudnative-pg/postgresql:18` tag, which is an older system image that lags a minor release behind.
 
 #### Moving from the bundled PostgreSQL to CloudNativePG
 
