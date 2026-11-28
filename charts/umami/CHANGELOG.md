@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Chart changes
+
+- With `database.cnpg`, `DATABASE_URL` is now built from a `DATABASE_PASSWORD` variable read from the `<cluster>-app` Secret, matching the bundled PostgreSQL wiring. Switching an existing release from the bundled database to CloudNativePG no longer turns a value-based env entry into a Secret reference, which server-side apply rejected.
+
 ## 0.5.0
 
 ### Chart changes

@@ -18,7 +18,7 @@ helm install umami harish2k01/umami
 ## Install From OCI
 
 ```bash
-helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.5.0
+helm install umami oci://ghcr.io/harish2k01/helm-charts/umami --version 0.5.1
 ```
 
 ## Database Configuration

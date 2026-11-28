@@ -247,7 +247,7 @@
       "name": "Umami",
       "slug": "umami",
       "category": "Analytics",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "appVersion": "3.5.0",
       "description": "A Helm chart for Umami, a privacy-focused web analytics platform",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/umami.png"
