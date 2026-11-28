@@ -571,6 +571,386 @@
           }
         ]
       }
+    },
+    "database": {
+      "type": "object",
+      "description": "Database backend. Leave every section disabled for SQLite; enable at most one PostgreSQL section.",
+      "additionalProperties": false,
+      "properties": {
+        "postgresql": {
+          "type": "object",
+          "description": "Bundled single-pod PostgreSQL StatefulSet.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Deploy the bundled PostgreSQL StatefulSet and connect the application to it.",
+              "default": false
+            },
+            "image": {
+              "type": "object",
+              "description": "PostgreSQL image.",
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "description": "Image repository.",
+                  "default": "postgres"
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Pinned image tag.",
+                  "default": "16-alpine"
+                },
+                "pullPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "Always",
+                    "IfNotPresent",
+                    "Never"
+                  ],
+                  "default": "IfNotPresent"
+                }
+              }
+            },
+            "service": {
+              "type": "object",
+              "description": "Headless database Service.",
+              "additionalProperties": false,
+              "properties": {
+                "port": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535,
+                  "description": "Service port.",
+                  "default": 5432
+                }
+              }
+            },
+            "auth": {
+              "type": "object",
+              "description": "Database credentials.",
+              "additionalProperties": false,
+              "properties": {
+                "username": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Application role.",
+                  "default": "bazarr"
+                },
+                "password": {
+                  "type": "string",
+                  "description": "Password for testing; prefer existingSecret.",
+                  "default": ""
+                },
+                "existingSecret": {
+                  "type": "string",
+                  "description": "Existing Secret containing passwordKey.",
+                  "default": ""
+                },
+                "passwordKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Key in the password Secret.",
+                  "default": "db-password"
+                },
+                "database": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Main database name.",
+                  "default": "bazarr"
+                }
+              }
+            },
+            "persistence": {
+              "type": "object",
+              "description": "Database data volume.",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Use a persistent volume; false uses emptyDir.",
+                  "default": true
+                },
+                "storageClassName": {
+                  "type": "string",
+                  "description": "StorageClass; empty uses the cluster default.",
+                  "default": ""
+                },
+                "accessModes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "default": [
+                    "ReadWriteOnce"
+                  ]
+                },
+                "size": {
+                  "type": "string",
+                  "description": "Requested size.",
+                  "default": "2Gi"
+                },
+                "claimTemplateLabels": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "default": {},
+                  "description": "Pinned claim template labels for existing installs."
+                },
+                "existingClaim": {
+                  "type": "string",
+                  "description": "Existing PVC to reuse.",
+                  "default": ""
+                }
+              }
+            },
+            "resources": {
+              "type": "object",
+              "description": "Container resources.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "nodeSelector": {
+              "type": "object",
+              "description": "Node selector.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "tolerations": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "default": [],
+              "description": "Tolerations."
+            },
+            "affinity": {
+              "type": "object",
+              "description": "Affinity.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "podSecurityContext": {
+              "type": "object",
+              "description": "Pod security context.",
+              "additionalProperties": true,
+              "default": {}
+            }
+          }
+        },
+        "cnpg": {
+          "type": "object",
+          "description": "CloudNativePG Cluster (requires the CloudNativePG operator 1.25+).",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Create a CloudNativePG Cluster and connect the application to it.",
+              "default": false
+            },
+            "clusterName": {
+              "type": "string",
+              "description": "Cluster name; empty uses <fullname>-cnpg.",
+              "default": ""
+            },
+            "instances": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "PostgreSQL instances; 2+ enables failover.",
+              "default": 1
+            },
+            "imageName": {
+              "type": "string",
+              "description": "PostgreSQL operand image; empty uses the operator default.",
+              "default": "ghcr.io/cloudnative-pg/postgresql:16"
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Application role owning the databases.",
+              "default": "bazarr"
+            },
+            "database": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Main database name.",
+              "default": "bazarr"
+            },
+            "storage": {
+              "type": "object",
+              "description": "Instance storage.",
+              "additionalProperties": false,
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Requested size per instance.",
+                  "default": "2Gi"
+                },
+                "storageClass": {
+                  "type": "string",
+                  "description": "StorageClass; empty uses the cluster default.",
+                  "default": ""
+                }
+              }
+            },
+            "resources": {
+              "type": "object",
+              "description": "Instance resources.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "postgresql": {
+              "type": "object",
+              "description": "Cluster spec.postgresql.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "affinity": {
+              "type": "object",
+              "description": "Cluster spec.affinity.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "monitoring": {
+              "type": "object",
+              "description": "Monitoring.",
+              "additionalProperties": false,
+              "properties": {
+                "enablePodMonitor": {
+                  "type": "boolean",
+                  "description": "Create a PodMonitor (requires Prometheus Operator CRDs).",
+                  "default": false
+                }
+              }
+            },
+            "backup": {
+              "type": "object",
+              "description": "Cluster spec.backup.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "plugins": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "default": [],
+              "description": "Cluster spec.plugins."
+            },
+            "annotations": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {},
+              "description": "Cluster annotations."
+            },
+            "spec": {
+              "type": "object",
+              "description": "Extra Cluster spec merged over the generated spec.",
+              "additionalProperties": true,
+              "default": {}
+            }
+          }
+        },
+        "external": {
+          "type": "object",
+          "description": "Existing PostgreSQL server managed outside this chart.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Connect the application to an existing PostgreSQL server.",
+              "default": false
+            },
+            "host": {
+              "type": "string",
+              "description": "Server hostname.",
+              "default": ""
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535,
+              "description": "Server port.",
+              "default": 5432
+            },
+            "username": {
+              "type": "string",
+              "description": "Role name.",
+              "default": ""
+            },
+            "password": {
+              "type": "string",
+              "description": "Password for testing; prefer existingSecret.",
+              "default": ""
+            },
+            "existingSecret": {
+              "type": "string",
+              "description": "Existing Secret containing passwordKey.",
+              "default": ""
+            },
+            "passwordKey": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Key in the password Secret.",
+              "default": "db-password"
+            },
+            "database": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Main database name.",
+              "default": "bazarr"
+            }
+          }
+        },
+        "waitForDatabase": {
+          "type": "object",
+          "description": "Init container waiting for chart-managed PostgreSQL.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Wait for the postgresql or cnpg service before starting.",
+              "default": true
+            },
+            "image": {
+              "type": "object",
+              "description": "Wait image.",
+              "additionalProperties": false,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "description": "Image repository.",
+                  "default": "busybox"
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Image tag.",
+                  "default": "1.36"
+                },
+                "pullPolicy": {
+                  "type": "string",
+                  "enum": [
+                    "Always",
+                    "IfNotPresent",
+                    "Never"
+                  ],
+                  "default": "IfNotPresent"
+                }
+              }
+            },
+            "securityContext": {
+              "type": "object",
+              "description": "Init container security context.",
+              "additionalProperties": true,
+              "default": {}
+            }
+          }
+        }
+      }
     }
   }
 }

@@ -57,3 +57,37 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end -}}
 {{- toYaml (mergeOverwrite $labels (default dict .labels)) -}}
 {{- end }}
+
+{{/* Name of the CloudNativePG Cluster; its services and Secrets derive from it. */}}
+{{- define "umami.cnpgClusterName" -}}
+{{- default (printf "%s-cnpg" (include "umami.fullname" . | trunc 50 | trimSuffix "-")) .Values.database.cnpg.clusterName | trunc 50 | trimSuffix "-" -}}
+{{- end }}
+
+{{/* Bundled PostgreSQL connection used as a CloudNativePG import source. */}}
+{{- define "umami.cnpgImportBundledSource" -}}
+{{- $pg := .Values.database.postgresql -}}
+host: {{ printf "%s-db" (include "umami.fullname" .) | quote }}
+port: {{ $pg.service.port | toString | quote }}
+database: {{ $pg.auth.database | quote }}
+username: {{ $pg.auth.username | quote }}
+secretName: {{ default (printf "%s-db" (include "umami.fullname" .)) $pg.auth.existingSecret | quote }}
+passwordKey: {{ $pg.auth.passwordKey | quote }}
+{{- end }}
+
+{{/*
+Database the application connects to: postgresql, cnpg or external.
+database.postgresql may stay enabled next to database.cnpg only while it is
+the CloudNativePG import source.
+*/}}
+{{- define "umami.databaseMode" -}}
+{{- $db := .Values.database -}}
+{{- $count := 0 -}}
+{{- range list $db.postgresql.enabled $db.cnpg.enabled $db.external.enabled }}{{ if . }}{{ $count = add1 $count }}{{ end }}{{ end -}}
+{{- if and $db.postgresql.enabled $db.cnpg.enabled $db.cnpg.import.enabled (eq $db.cnpg.import.source "bundled") }}{{ $count = sub $count 1 }}{{ end -}}
+{{- if gt $count 1 -}}
+{{- fail "Enable only one database section: database.postgresql, database.cnpg or database.external (database.postgresql may stay enabled with database.cnpg only as its import source)" -}}
+{{- end -}}
+{{- if $db.cnpg.enabled }}cnpg{{ else if $db.postgresql.enabled }}postgresql{{ else if $db.external.enabled }}external{{ else -}}
+{{- fail "Umami requires PostgreSQL. Enable database.postgresql, database.cnpg or database.external." -}}
+{{- end -}}
+{{- end }}

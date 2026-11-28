@@ -14,3 +14,18 @@ test('Speedtest Tracker external DB credentials and application key remain Secre
   assert.equal(docs.some(d=>d.kind==='Secret'),false);
 });
 test('Speedtest Tracker rejects simultaneous managed database backends',()=>rejects('speedtest-tracker',['database.mysql.enabled=true','database.postgresql.enabled=true'],/Enable only one database/));
+test('Speedtest Tracker CloudNativePG mode uses pgsql with operator-generated credentials',()=>{
+  const docs=render('speedtest-tracker',['database.cnpg.enabled=true','speedtestTracker.secrets.existingSecret=runtime']);
+  const cluster=docs.find(d=>d.kind==='Cluster');assert.match(cluster.spec.imageName,/postgresql:18$/);
+  const c=container(docs,'speedtest-tracker');
+  assert.equal(env(c,'DB_CONNECTION').value,'pgsql');assert.equal(env(c,'DB_HOST').value,'contract-speedtest-tracker-cnpg-rw');
+  assert.deepEqual(env(c,'DB_PASSWORD').valueFrom.secretKeyRef,{name:'contract-speedtest-tracker-cnpg-app',key:'password'});
+  assert.equal(docs.some(d=>d.kind==='StatefulSet'),false);
+});
+test('Speedtest Tracker imports bundled PostgreSQL only; other engines stay exclusive with CloudNativePG',()=>{
+  const docs=render('speedtest-tracker',['database.postgresql.enabled=true','database.postgresql.auth.password=pw','database.cnpg.enabled=true','database.cnpg.import.enabled=true','speedtestTracker.secrets.existingSecret=runtime']);
+  assert.ok(docs.some(d=>d.kind==='StatefulSet'));
+  assert.equal(docs.find(d=>d.kind==='Cluster').spec.externalClusters[0].connectionParameters.host,'contract-speedtest-tracker-db');
+  assert.equal(env(container(docs,'speedtest-tracker'),'DB_HOST').value,'contract-speedtest-tracker-cnpg-rw');
+  rejects('speedtest-tracker',['database.mysql.enabled=true','database.cnpg.enabled=true','database.cnpg.import.enabled=true'],/Enable only one database/);
+});

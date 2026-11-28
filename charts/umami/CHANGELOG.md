@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+### Chart changes
+
+- Add `database.cnpg` to run PostgreSQL as a CloudNativePG `Cluster` (requires the CloudNativePG operator and CRDs). Credentials come from the operator-generated `<cluster>-app` Secret and `instances` > 1 adds automatic failover. Existing installs are unchanged.
+- Add `database.cnpg.import` for a one-time operator import of the bundled PostgreSQL (or another PostgreSQL server) during the cluster's first bootstrap. The bundled PostgreSQL may stay enabled alongside `database.cnpg` only as the import source.
+
 ## 0.4.0
 
 ### Application changes

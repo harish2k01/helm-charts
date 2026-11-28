@@ -20,7 +20,7 @@ helm install prowlarr harish2k01/prowlarr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.4.0
+helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.5.0
 ```
 
 ## Install With Gateway API HTTPRoute
@@ -57,6 +57,46 @@ If you deploy the `flaresolverr` chart in the same namespace, configure Prowlarr
 http://flaresolverr.<namespace>.svc.cluster.local:8191
 ```
 
+## Database
+
+Prowlarr uses SQLite in `/config` by default. Enable exactly one `database` section to use PostgreSQL instead; the chart sets the application's PostgreSQL environment variables for you. PostgreSQL avoids SQLite locking and corruption on network or replicated storage and enables proper database backups. Prowlarr still runs as a single replica because it schedules background jobs in-process.
+
+Switching backends does not copy existing data. The SQLite file stays in `/config`, so disabling PostgreSQL again returns to the previous SQLite state.
+
+Bundled PostgreSQL StatefulSet:
+
+```yaml
+database:
+  postgresql:
+    enabled: true
+    auth:
+      existingSecret: prowlarr-postgres   # key: db-password
+```
+
+CloudNativePG (requires the [CloudNativePG operator](https://cloudnative-pg.io/) 1.25 or newer). The chart creates a `Cluster` and a `Database` for the log database; the operator generates the password in the `<cluster>-app` Secret:
+
+```yaml
+database:
+  cnpg:
+    enabled: true
+    instances: 2          # streaming standby with automatic failover
+    storage:
+      size: 2Gi
+      storageClass: longhorn
+```
+
+Existing PostgreSQL server (the role and `prowlarr-main` and `prowlarr-log` databases must already exist):
+
+```yaml
+database:
+  external:
+    enabled: true
+    host: postgresql.database.svc
+    username: prowlarr
+    existingSecret: prowlarr-postgres
+    passwordKey: password
+```
+
 ## Values
 
 | Key | Type | Default | Description |
@@ -81,6 +121,21 @@ http://flaresolverr.<namespace>.svc.cluster.local:8191
 | `nodeSelector` | object | `{}` | Pod node selector |
 | `tolerations` | list | `[]` | Pod tolerations |
 | `affinity` | object | `{}` | Pod affinity |
+| `database.postgresql.enabled` | bool | `false` | Deploy a bundled PostgreSQL StatefulSet and use it |
+| `database.postgresql.auth.existingSecret` | string | `""` | Existing Secret with the bundled database password |
+| `database.postgresql.auth.database` | string | `prowlarr-main` | Main database name |
+| `database.postgresql.auth.logDatabase` | string | `prowlarr-log` | Log database created on first initialisation |
+| `database.postgresql.persistence.size` | string | `2Gi` | Bundled database volume size |
+| `database.cnpg.enabled` | bool | `false` | Create a CloudNativePG Cluster and use it |
+| `database.cnpg.instances` | int | `1` | PostgreSQL instances; 2+ adds failover |
+| `database.cnpg.imageName` | string | `ghcr.io/cloudnative-pg/postgresql:16` | PostgreSQL operand image |
+| `database.cnpg.storage.size` | string | `2Gi` | Storage per instance |
+| `database.cnpg.backup` | object | `{}` | Cluster `spec.backup`, passed through |
+| `database.cnpg.spec` | object | `{}` | Extra Cluster spec merged over the generated spec |
+| `database.external.enabled` | bool | `false` | Connect to an existing PostgreSQL server |
+| `database.external.host` | string | `""` | External server hostname |
+| `database.external.existingSecret` | string | `""` | Existing Secret with the external password |
+| `database.waitForDatabase.enabled` | bool | `true` | Wait for chart-managed PostgreSQL before starting |
 
 ### Additional configuration controls
 

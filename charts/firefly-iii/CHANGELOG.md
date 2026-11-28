@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0
+
+### Chart changes
+
+- Add `cnpg` to run PostgreSQL as a CloudNativePG `Cluster` (requires the CloudNativePG operator and CRDs). Credentials come from the operator-generated `<cluster>-app` Secret and `instances` > 1 adds automatic failover. Existing installs are unchanged.
+- Add `cnpg.import` for a one-time operator import of the bundled `postgres` database (or another PostgreSQL server) during the cluster's first bootstrap. The bundled `postgres` database may stay enabled alongside `cnpg` only as the import source.
+- Add `externalDatabase` for an existing PostgreSQL server. The password comes from `externalDatabase.existingSecret` or, when empty, `DB_PASSWORD` in `firefly.secrets`.
+- `postgres.enabled=false` is now supported when `cnpg` or `externalDatabase` is enabled.
+
 ## 0.2.3
 
 ### Chart changes

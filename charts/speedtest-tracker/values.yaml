@@ -197,6 +197,58 @@ database:
       retries: 5
       timeout: 5s
 
+  # CloudNativePG Cluster managed by the CloudNativePG operator. Requires the
+  # operator and its CRDs (postgresql.cnpg.io/v1) in the cluster. The operator
+  # generates the application password in the <cluster>-app Secret and provides
+  # failover when instances > 1. Disable the other database sections when enabling this,
+  # unless you are importing from it (see import below).
+  cnpg:
+    enabled: false
+    # Defaults to <fullname>-cnpg. Services are <name>-rw/-ro/-r.
+    clusterName: ""
+    # PostgreSQL instances. 2 or more adds a streaming standby with automatic
+    # failover; the application connects to the -rw primary service.
+    instances: 1
+    # PostgreSQL operand image. Pin the major version; empty uses the operator
+    # default, which can move to a newer major with operator upgrades.
+    imageName: ghcr.io/cloudnative-pg/postgresql:18
+    owner: speedtest_tracker
+    database: speedtest_tracker
+    storage:
+      size: 10Gi
+      storageClass: ""
+    resources: {}
+    # PostgreSQL configuration, for example parameters.max_connections.
+    postgresql: {}
+    # CNPG affinity settings (enablePodAntiAffinity, topologyKey, nodeSelector, tolerations).
+    affinity: {}
+    # Requires the Prometheus Operator PodMonitor CRD.
+    monitoring:
+      enablePodMonitor: false
+    # Cluster spec.backup (for example barmanObjectStore) and spec.plugins, passed through.
+    backup: {}
+    plugins: []
+    annotations: {}
+    # Extra Cluster spec fields merged over the generated spec (advanced).
+    spec: {}
+    # One-time copy of an existing PostgreSQL database into the new cluster. The
+    # operator runs it only during the cluster's first bootstrap; later changes
+    # to this section have no effect on an existing cluster.
+    import:
+      enabled: false
+      # bundled: copy from this chart's other database sections. Keep it enabled
+      #   alongside cnpg until the import finishes and the app works, then disable it.
+      # external: copy from the server below.
+      source: bundled
+      host: ""
+      port: 5432
+      database: ""
+      username: ""
+      # Existing Secret with the source password.
+      existingSecret: ""
+      passwordKey: password
+      sslMode: prefer
+
   external:
     enabled: false
     # Database driver for Speedtest Tracker: mariadb, mysql, or pgsql.

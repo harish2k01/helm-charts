@@ -32,6 +32,10 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "media-app.databaseWaitInitContainer" . }}
+      initContainers:
+        {{- . | trim | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
@@ -47,11 +51,18 @@ spec:
             {{- with .Values.extraContainerPorts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
-          {{- with .Values.env }}
+          {{- $databaseEnv := include "media-app.databaseEnv" . }}
+          {{- $managedEnv := include "media-app.databaseManagedKeys" . | fromYamlArray }}
+          {{- if or .Values.env $databaseEnv }}
           env:
-            {{- range $name, $value := . }}
+            {{- range $name, $value := .Values.env }}
+            {{- if not (has $name $managedEnv) }}
             - name: {{ $name }}
               value: {{ $value | quote }}
+            {{- end }}
+            {{- end }}
+            {{- with $databaseEnv }}
+            {{- . | trim | nindent 12 }}
             {{- end }}
           {{- end }}
           {{- with .Values.startupProbe }}
