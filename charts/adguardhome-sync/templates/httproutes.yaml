@@ -1,3 +1,6 @@
+{{- if hasKey .Values "httpRoute" -}}
+{{- fail "httpRoute has been removed; migrate to httpRoutes.<name> (see chart README)" -}}
+{{- end -}}
 {{- if include "adguardhome-sync.configured" . -}}
 {{- $root := . -}}
 {{- $fullName := include "adguardhome-sync.fullname" . -}}
