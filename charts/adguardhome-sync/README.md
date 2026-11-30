@@ -35,7 +35,7 @@ helm install adguardhome-sync harish2k01/adguardhome-sync --namespace adguard-ho
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.2.0
+helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.2.1
 ```
 
 ## Credentials
@@ -132,6 +132,6 @@ Set `api.metrics.enabled=true` to expose Prometheus metrics on the API port, and
 | `serviceMonitor.interval` | string | `1m` | Scrape interval |
 | `serviceMonitor.labels` | object | `{}` | Labels your Prometheus selects on |
 | `resources` | object | `{}` | Container resources |
-| `livenessProbe` / `readinessProbe` | object | `/livez` / `/readyz` on `http` | Health probes |
+| `livenessProbe` / `readinessProbe` | object | `/livez` / `/readyz` on `http` | Health probes; readiness logs in to every instance, so it allows 10 s every 30 s |
 | `extraVolumes` / `extraVolumeMounts` | list | `[]` | Extra mounts, e.g. a CA bundle |
 | `nodeSelector`, `tolerations`, `affinity` | | empty | Scheduling controls |
