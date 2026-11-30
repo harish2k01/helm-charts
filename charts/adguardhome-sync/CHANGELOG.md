@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+### Chart changes
+
+Add `httpRoutes` for Gateway API HTTPRoutes to the web UI, disabled by default. Each named route sets its own Gateway references, hostnames, annotations and rules; backends point at the chart's Service. The application version is unchanged.
+
 ## 0.1.1
 
 ### Chart changes

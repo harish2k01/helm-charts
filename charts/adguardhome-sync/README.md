@@ -35,7 +35,7 @@ helm install adguardhome-sync harish2k01/adguardhome-sync --namespace adguard-ho
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.1.1
+helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.2.0
 ```
 
 ## Credentials
@@ -77,6 +77,24 @@ sync:
       staticLeases: false
 ```
 
+## Web UI
+
+The web UI on the API port shows the last sync result and log, and can start a sync. It is served by the ClusterIP Service; to reach it through a Gateway API controller, enable a named route:
+
+```yaml
+httpRoutes:
+  main:
+    enabled: true
+    parentRefs:
+      - name: internal-gateway
+        namespace: ingress
+        sectionName: https
+    hostnames:
+      - adguardhome-sync.internal.example.com
+```
+
+Add `api-username` and `api-password` to the credentials Secret to require a login, or keep the route on an internal Gateway.
+
 ## Metrics
 
 Set `api.metrics.enabled=true` to expose Prometheus metrics on the API port, and `serviceMonitor.enabled=true` to create a Prometheus Operator ServiceMonitor. Metrics require the `api-…` keys to be unset or the scraper to authenticate.
@@ -109,6 +127,7 @@ Set `api.metrics.enabled=true` to expose Prometheus metrics on the API port, and
 | `api.metrics.scrapeInterval` | string | `30s` | Metric refresh interval as a duration (`30s`, `2m`); a bare integer is read as seconds |
 | `service.enabled` | bool | `true` | Create the ClusterIP Service |
 | `service.port` | int | `8080` | Service port |
+| `httpRoutes.<name>` | object | `main` disabled | Gateway API HTTPRoutes to the web UI: `enabled`, `annotations`, `parentRefs`, `hostnames`, `rules` (backends are set by the chart) |
 | `serviceMonitor.enabled` | bool | `false` | Create a ServiceMonitor (needs metrics and the Service) |
 | `serviceMonitor.interval` | string | `1m` | Scrape interval |
 | `serviceMonitor.labels` | object | `{}` | Labels your Prometheus selects on |
