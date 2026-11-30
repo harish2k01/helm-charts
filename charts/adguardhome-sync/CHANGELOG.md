@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+### Chart changes
+
+Initial chart for [adguardhome-sync](https://github.com/bakito/adguardhome-sync) v0.10.1 (`ghcr.io/bakito/adguardhome-sync:v0.10.1`).
+
+- Syncs an origin AdGuard Home instance to one or more replicas on a cron schedule, configured through environment variables.
+- Logins from an existing Secret, a chart-created Secret or a SealedSecret (`origin-*`, `replicaN-*`, optional `api-*` keys).
+- Per-feature sync toggles mirroring upstream's `FEATURES_*` settings.
+- ClusterIP Service for the web UI, `/livez` and `/readyz` probes, and an optional ServiceMonitor for Prometheus metrics.
+- Runs as non-root UID 1001 with a read-only root filesystem and all capabilities dropped.
+- Renders no workload until `sync.origin.url` and at least one replica are set.

@@ -101,6 +101,17 @@
       "changelogUrl": "https://github.com/cloudflare/cloudflared/releases"
     },
     {
+      "description": "Link adguardhome-sync image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/bakito/adguardhome-sync"
+      ],
+      "sourceUrl": "https://github.com/bakito/adguardhome-sync",
+      "changelogUrl": "https://github.com/bakito/adguardhome-sync/releases"
+    },
+    {
       "description": "Link feishin image proposals to the application release history.",
       "matchDatasources": [
         "docker"
