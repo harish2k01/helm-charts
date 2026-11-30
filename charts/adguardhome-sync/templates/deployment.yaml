@@ -61,7 +61,8 @@ spec:
               value: {{ .Values.api.metrics.enabled | quote }}
             {{- if .Values.api.metrics.enabled }}
             - name: API_METRICS_SCRAPE_INTERVAL
-              value: {{ .Values.api.metrics.scrapeInterval | quote }}
+              {{- $interval := .Values.api.metrics.scrapeInterval }}
+              value: {{ if kindIs "string" $interval }}{{ $interval | quote }}{{ else }}{{ printf "%ds" (int $interval) | quote }}{{ end }}
             {{- end }}
             {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "API_USERNAME" "key" "api-username" "optional" true) | nindent 12 }}
             {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "API_PASSWORD" "key" "api-password" "optional" true) | nindent 12 }}

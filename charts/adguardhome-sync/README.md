@@ -35,7 +35,7 @@ helm install adguardhome-sync harish2k01/adguardhome-sync --namespace adguard-ho
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.1.0
+helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.1.1
 ```
 
 ## Credentials
@@ -106,7 +106,7 @@ Set `api.metrics.enabled=true` to expose Prometheus metrics on the API port, and
 | `credentials.sealedSecret.enabled` | bool | `false` | Create a SealedSecret from `encryptedData` |
 | `api.port` | int | `8080` | Web UI, health and metrics port |
 | `api.metrics.enabled` | bool | `false` | Expose Prometheus metrics |
-| `api.metrics.scrapeInterval` | int | `30` | Seconds between metric refreshes from AdGuard Home |
+| `api.metrics.scrapeInterval` | string | `30s` | Metric refresh interval as a duration (`30s`, `2m`); a bare integer is read as seconds |
 | `service.enabled` | bool | `true` | Create the ClusterIP Service |
 | `service.port` | int | `8080` | Service port |
 | `serviceMonitor.enabled` | bool | `false` | Create a ServiceMonitor (needs metrics and the Service) |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+### Chart changes
+
+Fix startup with metrics enabled: `api.metrics.scrapeInterval` now defaults to `30s` and is passed to adguardhome-sync as a duration, which upstream requires. A bare integer is still accepted and read as seconds. The application version is unchanged.
+
 ## 0.1.0
 
 ### Chart changes

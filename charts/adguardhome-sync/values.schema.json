@@ -135,7 +135,7 @@
           "additionalProperties": true,
           "properties": {
             "enabled": {"type": "boolean", "default": false, "description": "Expose Prometheus metrics"},
-            "scrapeInterval": {"type": "integer", "minimum": 1, "default": 30, "description": "Seconds between metric refreshes from AdGuard Home"}
+            "scrapeInterval": {"oneOf": [{"type": "string", "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|ms|s|m|h))+$"}, {"type": "integer", "minimum": 1}], "default": "30s", "description": "Metric refresh interval as a Go duration (30s, 2m); a bare integer is seconds"}
           }
         }
       }
