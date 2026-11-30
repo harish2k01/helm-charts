@@ -41,6 +41,11 @@ test('AdGuard Home Sync Service, probes and metrics stay connected', () => {
   assert.equal(c.livenessProbe.httpGet.path, '/livez');
   assert.equal(c.readinessProbe.httpGet.path, '/readyz');
   assert.equal(value(c, 'API_METRICS_ENABLED'), 'true');
+  assert.equal(value(c, 'API_METRICS_SCRAPE_INTERVAL'), '30s');
+  const seconds = container(render('adguardhome-sync', [...configured, 'api.metrics.enabled=true', 'api.metrics.scrapeInterval=45']), 'adguardhome-sync');
+  assert.equal(value(seconds, 'API_METRICS_SCRAPE_INTERVAL'), '45s');
+  const minutes = container(render('adguardhome-sync', [...configured, 'api.metrics.enabled=true', 'api.metrics.scrapeInterval=2m']), 'adguardhome-sync');
+  assert.equal(value(minutes, 'API_METRICS_SCRAPE_INTERVAL'), '2m');
   const monitor = docs.find(d => d.kind === 'ServiceMonitor');
   assert.equal(monitor.metadata.labels.release, 'prometheus');
   assert.equal(monitor.spec.endpoints[0].port, 'http');
@@ -71,4 +76,5 @@ test('AdGuard Home Sync rejects incomplete configuration', () => {
   rejects('adguardhome-sync', [...configured, 'credentials.create=true'], /originUsername is required/);
   rejects('adguardhome-sync', [...configured, 'serviceMonitor.enabled=true'], /api.metrics.enabled/);
   rejects('adguardhome-sync', [...configured, 'replicaCount=2'], /replicaCount/);
+  rejects('adguardhome-sync', [...configured, 'api.metrics.scrapeInterval=thirty'], /scrapeInterval/);
 });

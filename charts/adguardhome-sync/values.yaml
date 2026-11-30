@@ -133,8 +133,9 @@ api:
   metrics:
     # Expose Prometheus metrics about sync runs and the instances.
     enabled: false
-    # Seconds between metric refreshes from the AdGuard Home instances.
-    scrapeInterval: 30
+    # How often metrics are refreshed from the AdGuard Home instances, as a
+    # duration such as 30s or 2m. A bare number is read as seconds.
+    scrapeInterval: 30s
 
 service:
   # ClusterIP Service for the web UI and metrics.
