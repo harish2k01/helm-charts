@@ -78,3 +78,17 @@ test('AdGuard Home Sync rejects incomplete configuration', () => {
   rejects('adguardhome-sync', [...configured, 'replicaCount=2'], /replicaCount/);
   rejects('adguardhome-sync', [...configured, 'api.metrics.scrapeInterval=thirty'], /scrapeInterval/);
 });
+
+test('AdGuard Home Sync named HTTPRoutes reach the web UI Service', () => {
+  const docs = render('adguardhome-sync', [...configured, 'httpRoutes.main.enabled=true', 'httpRoutes.main.parentRefs[0].name=gw', 'httpRoutes.main.parentRefs[0].sectionName=websecure', 'httpRoutes.main.hostnames[0]=sync.example.com', 'httpRoutes.main.annotations.team=dns']);
+  const route = docs.find(d => d.kind === 'HTTPRoute');
+  assert.equal(route.metadata.name, 'contract-adguardhome-sync-main');
+  assert.equal(route.metadata.annotations.team, 'dns');
+  assert.deepEqual(route.spec.parentRefs, [{name: 'gw', sectionName: 'websecure'}]);
+  assert.deepEqual(route.spec.hostnames, ['sync.example.com']);
+  assert.deepEqual(route.spec.rules[0].backendRefs, [{name: 'contract-adguardhome-sync', port: 8080, weight: 1}]);
+  assert.equal(route.spec.rules[0].matches[0].path.value, '/');
+  assert.equal(render('adguardhome-sync', ['httpRoutes.main.enabled=true', 'httpRoutes.main.parentRefs[0].name=gw', 'httpRoutes.main.hostnames[0]=x']).length, 0);
+  rejects('adguardhome-sync', [...configured, 'httpRoutes.main.enabled=true'], /parentRefs|hostnames/);
+  rejects('adguardhome-sync', [...configured, 'service.enabled=false', 'httpRoutes.main.enabled=true', 'httpRoutes.main.parentRefs[0].name=gw', 'httpRoutes.main.hostnames[0]=x'], /service.enabled/);
+});

@@ -144,6 +144,28 @@ service:
   port: 8080
   annotations: {}
 
+httpRoutes:
+  main:
+    # Gateway API route to the web UI. Keep disabled until you provide Gateway
+    # references and hostnames. Without api-username/api-password in the
+    # credentials Secret the UI has no login, so attach it to an internal Gateway.
+    # Additional entries default to enabled when their enabled field is omitted.
+    enabled: false
+    annotations: {}
+    parentRefs: []
+    #  - name: internal-gateway
+    #    namespace: ingress
+    #    sectionName: https
+    hostnames: []
+    #  - adguardhome-sync.internal.example.com
+    # Rules default to PathPrefix /. Backend references point at this chart's
+    # Service and are not supplied here.
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+
 serviceMonitor:
   # Create a Prometheus Operator ServiceMonitor (needs api.metrics.enabled and
   # service.enabled). Add the labels your Prometheus selects on, e.g. release.
