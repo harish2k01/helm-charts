@@ -182,11 +182,15 @@ livenessProbe:
     port: http
   periodSeconds: 30
 
+# /readyz logs in to the origin and every replica, so it can take seconds on
+# slow hosts such as a Raspberry Pi. Keep the timeout generous.
 readinessProbe:
   httpGet:
     path: /readyz
     port: http
-  periodSeconds: 10
+  timeoutSeconds: 10
+  periodSeconds: 30
+  failureThreshold: 3
 
 # Mount extra files, e.g. a CA bundle for an https origin with a private CA.
 extraVolumes: []

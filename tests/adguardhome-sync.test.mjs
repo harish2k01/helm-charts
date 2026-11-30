@@ -40,6 +40,7 @@ test('AdGuard Home Sync Service, probes and metrics stay connected', () => {
   const c = container(docs, 'adguardhome-sync');
   assert.equal(c.livenessProbe.httpGet.path, '/livez');
   assert.equal(c.readinessProbe.httpGet.path, '/readyz');
+  assert.equal(c.readinessProbe.timeoutSeconds, 10);
   assert.equal(value(c, 'API_METRICS_ENABLED'), 'true');
   assert.equal(value(c, 'API_METRICS_SCRAPE_INTERVAL'), '30s');
   const seconds = container(render('adguardhome-sync', [...configured, 'api.metrics.enabled=true', 'api.metrics.scrapeInterval=45']), 'adguardhome-sync');

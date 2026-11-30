@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1
+
+### Chart changes
+
+The readiness probe now allows 10 seconds every 30 seconds. `/readyz` logs in to the origin and each replica, which took longer than the previous 1-second timeout on slower replicas and kept the pod not ready. The application version is unchanged.
+
 ## 0.2.0
 
 ### Chart changes
