@@ -58,8 +58,9 @@ args: []
 # commands; --service/--update are host-service actions, not pod startup flags.
 # --local-frontend is for a mounted development frontend, not this release image
 # deployment. --help/--version print information and exit.
-# Deprecated: --host/--port (use --web-addr), --no-mem-optimization (no effect),
-# --no-etc-hosts (use clients.runtime_sources.hosts/dns.hostsfile_enabled).
+# Removed in v1.0: --host/--port (use --web-addr) and --no-mem-optimization are
+# ignored with a warning; --no-etc-hosts is migrated once into
+# dns.hostsfile_enabled/clients.runtime_sources.hosts and should then be dropped.
 
 # Service exposing the initial setup/admin UI and DNS ports. Use LoadBalancer,
 # MetalLB annotations, or externalTrafficPolicy when clients outside the cluster

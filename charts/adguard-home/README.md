@@ -153,7 +153,7 @@ persistence:
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of AdGuard Home replicas |
 | `image.repository` | string | `adguard/adguardhome` | Container image repository |
-| `image.tag` | string | `v0.107.80` | Container image tag |
+| `image.tag` | string | `v1.0.1` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `service.type` | string | `ClusterIP` | Kubernetes Service type |
 | `service.annotations` | object | `{}` | Service annotations |
