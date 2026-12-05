@@ -3,7 +3,7 @@ name: ghost
 description: Deploys Ghost publishing platform on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png
-version: 0.3.8
+version: 0.3.9
 appVersion: "6.81.2-alpine"
 home: https://ghost.org
 sources:

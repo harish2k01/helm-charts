@@ -18,7 +18,7 @@ helm install pve-exporter harish2k01/pve-exporter
 ## Install From OCI
 
 ```bash
-helm install pve-exporter oci://ghcr.io/harish2k01/helm-charts/pve-exporter --version 0.2.2
+helm install pve-exporter oci://ghcr.io/harish2k01/helm-charts/pve-exporter --version 0.3.1
 ```
 
 ## Proxmox Configuration

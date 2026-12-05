@@ -4,7 +4,7 @@
       "name": "AdGuard Home",
       "slug": "adguard-home",
       "category": "Network",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "appVersion": "v1.0.1",
       "description": "Deploys AdGuard Home DNS filtering on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png"
@@ -31,7 +31,7 @@
       "name": "BentoPDF",
       "slug": "bentopdf",
       "category": "Documents",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "appVersion": "2.8.12",
       "description": "A Helm chart for deploying BentoPDF on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/bentopdf.png"
@@ -76,7 +76,7 @@
       "name": "Ghost",
       "slug": "ghost",
       "category": "Publishing",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "appVersion": "6.81.2-alpine",
       "description": "Deploys Ghost publishing platform on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png"
@@ -130,7 +130,7 @@
       "name": "Pocket ID",
       "slug": "pocket-id",
       "category": "Security",
-      "version": "0.3.3",
+      "version": "0.3.4",
       "appVersion": "v2.19.3",
       "description": "Deploys Pocket ID passkey-based OIDC provider on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/pocket-id.png"
@@ -139,7 +139,7 @@
       "name": "Profilarr",
       "slug": "profilarr",
       "category": "Media",
-      "version": "0.2.2",
+      "version": "0.2.3",
       "appVersion": "2.3.1",
       "description": "Deploys Profilarr configuration management with optional release parsing for Radarr and Sonarr",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/profilarr.png"
@@ -157,7 +157,7 @@
       "name": "Proxmox VE Exporter",
       "slug": "pve-exporter",
       "category": "Monitoring",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "appVersion": "3.12.0",
       "description": "Deploys the prometheus-pve-exporter for scraping Proxmox VE metrics",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/proxmox.png"
@@ -265,7 +265,7 @@
       "name": "Uptime Kuma",
       "slug": "uptime-kuma",
       "category": "Monitoring",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "appVersion": "2.5.13-slim",
       "description": "A Helm chart for Uptime Kuma - a self-hosted monitoring tool",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/uptime-kuma.png"

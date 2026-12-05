@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+### Chart changes
+
+The README installation examples now reference chart 0.2.3. Application versions and workload configuration are unchanged.
+
 ## 0.2.2
 
 ### Chart changes

@@ -20,7 +20,7 @@ helm install bentopdf harish2k01/bentopdf
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install bentopdf oci://ghcr.io/harish2k01/helm-charts/bentopdf --version 0.3.2
+helm install bentopdf oci://ghcr.io/harish2k01/helm-charts/bentopdf --version 0.3.4
 ```
 
 ## Install With Ingress

@@ -3,7 +3,7 @@ name: pve-exporter
 description: Deploys the prometheus-pve-exporter for scraping Proxmox VE metrics
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/proxmox.png
-version: 0.3.0
+version: 0.3.1
 appVersion: "3.12.0"
 home: https://github.com/prometheus-pve/prometheus-pve-exporter
 sources:

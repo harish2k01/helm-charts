@@ -3,7 +3,7 @@ name: pocket-id
 description: Deploys Pocket ID passkey-based OIDC provider on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/pocket-id.png
-version: 0.3.3
+version: 0.3.4
 appVersion: "v2.19.3"
 home: https://pocket-id.org
 sources:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+### Chart changes
+
+The README installation examples now reference chart 0.3.1. The `image.tag` default in `values.schema.json` now matches `values.yaml` (3.12.0). Application versions and workload configuration are unchanged.
+
 ## 0.3.0
 
 ### Application changes
