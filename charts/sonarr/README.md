@@ -20,7 +20,7 @@ helm install sonarr harish2k01/sonarr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install sonarr oci://ghcr.io/harish2k01/helm-charts/sonarr --version 0.4.0
+helm install sonarr oci://ghcr.io/harish2k01/helm-charts/sonarr --version 0.4.1
 ```
 
 Deploy another Sonarr instance by using a different release name and values file:

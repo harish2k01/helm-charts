@@ -963,7 +963,7 @@
                 "tag": {
                   "type": "string",
                   "description": "Image tag.",
-                  "default": "1.36"
+                  "default": "1.38"
                 },
                 "pullPolicy": {
                   "type": "string",

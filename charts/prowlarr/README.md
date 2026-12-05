@@ -20,7 +20,7 @@ helm install prowlarr harish2k01/prowlarr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.5.1
+helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.5.2
 ```
 
 ## Install With Gateway API HTTPRoute

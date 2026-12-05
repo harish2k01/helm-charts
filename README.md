@@ -69,7 +69,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | --- | ---: | ---: | --- | --- |
 | [`adguard-home`](charts/adguard-home) | `0.3.0` | `v1.0.1` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.1` | `v0.10.1` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
-| [`bazarr`](charts/bazarr) | `0.4.0` | `1.6.2` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
+| [`bazarr`](charts/bazarr) | `0.4.1` | `1.6.2` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.3` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.4` | `2026.12.0` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
@@ -83,13 +83,13 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
 | [`pocket-id`](charts/pocket-id) | `0.3.3` | `v2.19.3` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.2.2` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
-| [`prowlarr`](charts/prowlarr) | `0.5.1` | `3.1.0` | Media | Deploys Prowlarr indexer management for media automation. |
+| [`prowlarr`](charts/prowlarr) | `0.5.2` | `3.1.0` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.0` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
 | [`qbittorrent`](charts/qbittorrent) | `0.3.3` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
-| [`radarr`](charts/radarr) | `0.5.0` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
+| [`radarr`](charts/radarr) | `0.5.1` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
 | [`scrutiny`](charts/scrutiny) | `0.3.2` | `v0.10.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
-| [`seerr`](charts/seerr) | `0.4.0` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
+| [`seerr`](charts/seerr) | `0.4.1` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.4.0` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
 | [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.0` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
 | [`syncthing`](charts/syncthing) | `0.3.2` | `2.1.7` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
