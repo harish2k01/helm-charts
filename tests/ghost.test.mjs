@@ -27,3 +27,6 @@ test('ActivityPub proxy preserves original Host for HTTPS upstreams',()=>{
   assert.equal(security.allowPrivilegeEscalation,false);
   assert.deepEqual(security.capabilities,{drop:['ALL']});
 });
+test('Ghost replaces its single RWO content pod with Recreate so rollouts cannot deadlock on the volume',()=>{
+  assert.equal(workload(render('ghost'),'ghost').spec.strategy.type,'Recreate');
+});

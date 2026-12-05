@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.3.8
+
+### Application changes
+
+Ghost 6.77.0-alpine → 6.81.2-alpine ([full comparison](https://github.com/TryGhost/Ghost/compare/v6.77.0...v6.81.2)).
+
+- [6.78.0](https://github.com/TryGhost/Ghost/releases/tag/v6.78.0): shipping address and phone collection in Stripe Checkout; fixes for gift redemption, card links, feature image captions and Analytics date presets.
+- [6.79.0](https://github.com/TryGhost/Ghost/releases/tag/v6.79.0): web/email visibility settings on media and content cards; fixes for sign-in emails after paid checkout, password reset not clearing the staff sign-in block, and invite-only site upgrades and gifts.
+- [6.80.0](https://github.com/TryGhost/Ghost/releases/tag/v6.80.0): comment analytics, social web Replies tab, site domain as Bluesky handle, negated filter groups; fixes for Stripe Checkout settings and custom fields missing from site exports, paid signups, partial Stripe refunds and animated PNG uploads.
+- [6.81.0](https://github.com/TryGhost/Ghost/releases/tag/v6.81.0): Node.js 26 added to the supported engines (`^22.23.5 || ^24.22.3 || ^26.13.1`; the image stays on Node 22), new Admin colours, Source theme 1.7.7; fixes for bulk unscheduling, recursive theme layouts and members keeping paid access after a gift ended.
+- [6.81.1](https://github.com/TryGhost/Ghost/releases/tag/v6.81.1) and [6.81.2](https://github.com/TryGhost/Ghost/releases/tag/v6.81.2): a scheduled post with an invalid date no longer stops Ghost from booting; fixes for `{{#get}}`/`{{recommendations}}` filters built with `concat` and repeated API filters.
+
+Database migrations run automatically on first start ([migrations](https://github.com/TryGhost/Ghost/tree/v6.81.2/ghost/core/server/data/migrations/versions)):
+
+- 6.78 adds `label_id` to automation trigger rules.
+- 6.79 adds the new authentication tables and copies every staff password hash into `user_accounts`, which becomes the password store; adds a `segments` table and moves saved member views into it; adds app installation manifest columns and clears the app installation tables; adds a comments index.
+- 6.80 adds member subscription browse indexes, a `members_products` expiry index, segment slugs, OAuth provider tables, automation step priority and a `pending_checkouts` table.
+- 6.81 adds a `(member_id, email_id, opened_at)` index on `email_recipients`, a `posts_segments` table, and moves members whose gift has ended to free.
+
+Index builds use online `ALGORITHM=INPLACE` DDL and can take a while on sites with large member or email histories. They are standard MySQL 8 DDL; 6.81.0 also fixes the 6.80 upgrade on Percona XtraDB Cluster ([#33689](https://github.com/TryGhost/Ghost/pull/33689)). The bundled/external `mysql:8` image is unchanged. Because 6.79 moves staff passwords to a new store, a downgrade is not possible after migrations: take a database and content backup first and restore both to roll back.
+
+Runtime config ([defaults.json](https://github.com/TryGhost/Ghost/blob/v6.81.2/ghost/core/shared/config/defaults.json)) adds `updateCheck.enabled` (default `true`), `bulkEmail.resumeMaxAgeMs` (24 hours) and the `presence_block`/`presence_leave_block` spam limiters. Nothing is removed or renamed.
+
+The official image ([6.81.2](https://github.com/docker-library/ghost/commit/a18515b4)) moved to `node:22-alpine3.24` ([Alpine 3.24](https://github.com/docker-library/ghost/commit/56ccd31c)) and Ghost CLI 1.35.0 ([6.80.0](https://github.com/docker-library/ghost/commit/731f82cd)). Entrypoint, port 2368, UID 1000 and `/var/lib/ghost/content` are unchanged. amd64 and arm64 are published.
+
+### Chart changes
+
+Synchronize app image metadata, schema default, README, catalog and the upstream defaults link. Add commented `updateCheck__enabled` and `bulkEmail__resumeMaxAgeMs` examples and list the new spam limiters in `values.yaml`. Recreate rollout and content PVC are unchanged; no new chart options.
+
 ## 0.3.7
 
 ### Application changes

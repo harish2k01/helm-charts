@@ -108,14 +108,17 @@ env:
   # members__importer__inlineThreshold: "500"
   # bulkEmail__batchSize: "1000"
   # bulkEmail__batchCreationConcurrency: "2"
+  # bulkEmail__resumeMaxAgeMs: "86400000" # Oldest interrupted newsletter send resumed after a restart.
+  # updateCheck__enabled: "false" # Stops the daily request to updates.ghost.org.
   # adapters__upgrade__active: NoopUpgradeAdapter
   # optimization__capListingLimit: "false"
   # optimization__maxLimit: "100" # Used when capListingLimit is enabled.
   # optimization__allowLimitAll: "false"
   # apps__trustedOrigins: '["https://app.example.com"]' # Skips app ownership checks; trust exact origins only.
   # Spam controls include upgrade_api_block, upgrade_block, staff_invite_block,
-  # member_email_update and send_verification_code_user (support_request_block
-  # no longer exists as of 6.77); see the upstream defaults for each block.
+  # member_email_update, send_verification_code_user, presence_block and
+  # presence_leave_block (support_request_block no longer exists as of 6.77);
+  # see the upstream defaults for each block.
   # spam__member_email_update__freeRetries: "4"
   # verifyRequestIntegrity: "true"
   # queryParameterFiltering__enabled: "false"
