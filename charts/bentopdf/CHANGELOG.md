@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.3
+
+### Application changes
+
+2.8.11 → 2.8.12 rebuilds the image with nginx 1.31.9, fixing the nginx CVEs published on November 18, 2026. Upstream recommends upgrading immediately, although the default setup does not use the affected nginx features. It also adds file-list sorting and fixes signature timestamp validation and workflows. The Dockerfile, nginx configuration, entrypoint and port 8080 are unchanged.
+
+Source: [upstream release](https://github.com/alam00000/BentoPDF/releases/tag/v2.8.12).
+
+### Chart changes
+
+Update the image, chart metadata, values schema and catalog. Workload configuration is unchanged.
+
 ## 0.3.2
 
 ### Chart changes
