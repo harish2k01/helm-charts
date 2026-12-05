@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.4
+
+### Application changes
+
+2.5.12-slim → 2.5.13-slim ([release](https://github.com/louislam/uptime-kuma/releases/tag/2.5.13), [source comparison](https://github.com/louislam/uptime-kuma/compare/2.5.12...2.5.13)).
+
+- SNMPv3 monitors now save and reuse the configured username ([#8070](https://github.com/louislam/uptime-kuma/pull/8070)). Re-check SNMPv3 monitors created on earlier 2.5.x releases.
+- Dependency security updates ([#8293](https://github.com/louislam/uptime-kuma/pull/8293), [#8226](https://github.com/louislam/uptime-kuma/pull/8226), [#8201](https://github.com/louislam/uptime-kuma/pull/8201)); the image's Chromium now rejects the distrusted eMudhra certificate, which mainly affects Real Browser monitors of sites using it.
+- No environment variable, port, probe, data path or database migration changes. Rollback to 2.5.12-slim is an image downgrade.
+
+### Chart changes
+
+Align the image, chart metadata, values schema and catalog. The bundled mariadb:11 image is unchanged. The Deployment keeps the Recreate strategy.
+
 ## 0.3.3
 
 ### Application changes

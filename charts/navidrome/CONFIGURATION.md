@@ -2,7 +2,7 @@
 
 This chart passes the existing/new supported runtime options through the extensible `env` map; 142 documented names are listed below. Optional examples in `values.yaml` are commented so they cannot enable a feature or override an existing application setting. All environment values must be quoted strings. Upstream defaults are distinct from chart defaults. Environment overrides take precedence over persisted app configuration.
 
-Sources: [target-version configuration](https://github.com/navidrome/navidrome/blob/v0.64.2/conf/configuration.go), [full application comparison](https://github.com/navidrome/navidrome/compare/v0.61.2...v0.64.2).
+Sources: [target-version configuration](https://github.com/navidrome/navidrome/blob/v0.65.0/conf/configuration.go), [full application comparison](https://github.com/navidrome/navidrome/compare/v0.61.2...v0.65.0).
 
 | Environment variable | Upstream default when unset | Purpose |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Sources: [target-version configuration](https://github.com/navidrome/navidrome/b
 | `ND_BASEURL` | _Empty_ | Base URL to configure Navidrome behind a proxy (examples: /music, https://music.example.com) |
 | `ND_PORT` | 4533 | HTTP port Navidrome will listen to |
 | `ND_ENABLEINSIGHTSCOLLECTOR` | true | Controls whether the server will run its Anonymous Data Collection feature to help improve the project. |
-| `ND_AGENTS` | "deezer,lastfm,listenbrainz" | Comma-separated list of metadata agents to use for retrieving artist information, biographies, and images. Available agents: lastfm, listenbrainz, and deezer. The order determines priority - agents are tried in the specified order until one succeeds. Only enabled and configured agents will be used. |
+| `ND_AGENTS` | "deezer,listenbrainz" | Comma-separated list of metadata agents to use for retrieving artist information, biographies, and images. Available agents: lastfm, listenbrainz, and deezer. The order determines priority - agents are tried in the specified order until one succeeds. Only enabled and configured agents will be used. |
 | `ND_ALBUMPLAYCOUNTMODE` | "absolute" | Change how album play count is computed. When set to "normalized", album play count will be divided by the number of album tracks |
 | `ND_AUTHREQUESTLIMIT` | 5 | How many login requests can be processed from a single IP during the AuthWindowLength. Set to 0 to disable the limit rater |
 | `ND_AUTHWINDOWLENGTH` | "20s" | Window Length for the authentication rate limit |
@@ -100,7 +100,7 @@ Sources: [target-version configuration](https://github.com/navidrome/navidrome/b
 | `ND_MPVPATH` | _Empty_ (search in PATH) | Path to mpv executable. Used for Jukebox mode |
 | `ND_MPVCMDTEMPLATE` | mpv --audio-device=%d --no-audio-display %f --input-ipc-server=%s | Cmd template used to construct the call of the mpv executable. Used for Jukebox mode |
 | `ND_PASSWORDENCRYPTIONKEY` | - | Passphrase used to encrypt passwords in the DB. Click here for details Secret/sensitive: use an existing Secret. |
-| `ND_PID_ALBUM` | albumartistid,album,albumversion,releasedate | Set the tag(s) to use as the Album ID. Click here for details |
+| `ND_PID_ALBUM` | musicbrainz_albumid\|albumartistid,album,albumversion | Set the tag(s) to use as the Album ID (new libraries only; existing libraries keep their previous spec as a per-library override) |
 | `ND_PID_TRACK` | albumid,discnumber,tracknumber,title | Set the tag(s) to use as the Track ID. Click here for details |
 | `ND_PLAYLISTSPATH` | _Empty_ (meaning any playlist files in your library will be imported) | Limit where to search for and import playlists from. Can be a list of folders/globs (separated by : (or ; on Windows). Paths **MUST** be relative to MusicFolder |
 | `ND_PLUGINS_ENABLED` | true | Enable the plugin system |
@@ -112,7 +112,12 @@ Sources: [target-version configuration](https://github.com/navidrome/navidrome/b
 | `ND_PROMETHEUS_ENABLED` | false | Enable extra endpoint with Prometheus metrics. |
 | `ND_PROMETHEUS_METRICSPATH` | "/metrics" | Custom path for Prometheus metrics. Useful for blocking unauthorized metrics requests. |
 | `ND_PROMETHEUS_PASSWORD` | _Empty_ (no password/authentication) | Enables Basic Auth protection for Prometheus endpoint. User will be navidrome. Leave empty to disable Basic Auth protection. Secret/sensitive: use an existing Secret. |
-| `ND_RECENTLYADDEDBYMODTIME` | false | Uses music files' modification time when sorting by "Recently Added". Otherwise use import time |
+| `ND_RECENTLYADDEDBY` | scan | Date that sets "Recently Added": scan, birth or modtime |
+| `ND_RECENTLYADDEDBYMODTIME` | false | Deprecated; use `ND_RECENTLYADDEDBY` (`true` maps to modtime) |
+| `ND_UIAPPENDREMIXERS` | true | Show remixers after track artists in the UI Artist column |
+| `ND_SCANNER_RESPECTNOMEDIA` | false | Skip folders containing a `.nomedia` file |
+| `ND_LASTFM_MINSCROBBLEDURATION` | 30s | Songs at or below this duration are not scrobbled to Last.fm |
+| `ND_PLUGINS_MAXTASKDURATION` | 1h | Upper limit for a plugin task run time |
 | `ND_SCANNER_ENABLED` | true | Enable/disable the scanner. Set to false to disable automatic scanning of the music library. |
 | `ND_SCANNER_SCHEDULE` | 0 (disabled) | Schedule for automatic scans. Use Cron syntax |
 | `ND_SCANNER_WATCHERWAIT` | "5s" | Time to wait after a file change is detected before starting a scan. Useful to avoid scanning incomplete files. Set it to 0 to disable the watcher |
