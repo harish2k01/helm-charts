@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.1
+
+### Chart changes
+
+- The default CloudNativePG image is now `ghcr.io/cloudnative-pg/postgresql:16-standard-trixie` instead of `ghcr.io/cloudnative-pg/postgresql:16`. The plain major tag is an older system image one minor release behind the bundled `postgres` image. Its `pg_dump` can export internal column options that the restore then rejects, which made bootstrap imports from the bundled database fail. Existing clusters that use the default image roll to the new image, which has a newer operating system base; set `imageName` explicitly to keep the current one.
+
+## 0.3.0
+
+### Chart changes
+
+- Add `cnpg` to run PostgreSQL as a CloudNativePG `Cluster` (requires the CloudNativePG operator and CRDs). Credentials come from the operator-generated `<cluster>-app` Secret and `instances` > 1 adds automatic failover. Existing installs are unchanged.
+- Add `cnpg.import` for a one-time operator import of the bundled `postgres` database (or another PostgreSQL server) during the cluster's first bootstrap. The bundled `postgres` database may stay enabled alongside `cnpg` only as the import source.
+- Add `externalDatabase` for an existing PostgreSQL server. The password comes from `externalDatabase.existingSecret` or, when empty, `DB_PASSWORD` in `firefly.secrets`.
+- `postgres.enabled=false` is now supported when `cnpg` or `externalDatabase` is enabled.
+
 ## 0.2.3
 
 ### Chart changes

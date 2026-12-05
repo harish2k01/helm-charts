@@ -1,0 +1,22 @@
+{{- if and .Values.service.enabled (include "adguardhome-sync.configured" .) }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "adguardhome-sync.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "adguardhome-sync.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    {{- include "adguardhome-sync.selectorLabels" . | nindent 4 }}
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+{{- end }}

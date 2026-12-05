@@ -265,3 +265,108 @@ readinessProbe:
 nodeSelector: {}
 tolerations: []
 affinity: {}
+
+# Database backend. Leave every section disabled to keep the built-in SQLite
+# database in /config. Enable exactly one section to use PostgreSQL instead.
+# PostgreSQL removes SQLite lock/corruption issues on network or replicated
+# storage and enables proper database backups. The application itself still
+# runs as a single replica: it schedules background jobs in-process.
+# Switching backends does not copy data; the SQLite file stays in /config, so
+# disabling PostgreSQL again returns to the previous SQLite state.
+database:
+  # Bundled single-pod PostgreSQL StatefulSet managed by this chart. Good for
+  # simple installs without a database operator.
+  postgresql:
+    enabled: false
+    image:
+      repository: postgres
+      pullPolicy: IfNotPresent
+      tag: "16-alpine"
+    service:
+      port: 5432
+    auth:
+      username: prowlarr
+      # Password for local testing only. Prefer existingSecret in production.
+      password: ""
+      # Existing Secret containing passwordKey.
+      existingSecret: ""
+      passwordKey: db-password
+      database: prowlarr-main
+      # Second database for application logs, created on first initialisation.
+      logDatabase: prowlarr-log
+    persistence:
+      enabled: true
+      storageClassName: ""
+      accessModes:
+        - ReadWriteOnce
+      size: 2Gi
+      # Immutable claim labels: pin the current template labels for existing installs.
+      claimTemplateLabels: {}
+      # Reuse a PVC created outside this chart.
+      existingClaim: ""
+    resources: {}
+    nodeSelector: {}
+    tolerations: []
+    affinity: {}
+    podSecurityContext: {}
+
+  # CloudNativePG Cluster managed by the CloudNativePG operator. Requires the
+  # operator and its CRDs (postgresql.cnpg.io/v1, operator 1.25 or newer) in
+  # the cluster. The operator generates the application password in the
+  # <cluster>-app Secret and provides failover when instances > 1.
+  cnpg:
+    enabled: false
+    # Defaults to <fullname>-cnpg. Services are <name>-rw/-ro/-r.
+    clusterName: ""
+    # PostgreSQL instances. 2 or more adds a streaming standby with automatic
+    # failover; the application still connects to the -rw primary service.
+    instances: 1
+    # PostgreSQL operand image. Pin the major version; empty uses the operator
+    # default, which can move to a newer major with operator upgrades.
+    imageName: ghcr.io/cloudnative-pg/postgresql:16
+    owner: prowlarr
+    database: prowlarr-main
+    # Second database owned by the same role, created with a CNPG Database resource.
+    logDatabase: prowlarr-log
+    storage:
+      size: 2Gi
+      storageClass: ""
+    resources: {}
+    # PostgreSQL configuration, for example parameters.max_connections.
+    postgresql: {}
+    # CNPG affinity settings (enablePodAntiAffinity, topologyKey, nodeSelector, tolerations).
+    affinity: {}
+    # Requires the Prometheus Operator PodMonitor CRD.
+    monitoring:
+      enablePodMonitor: false
+    # Cluster spec.backup (for example barmanObjectStore) and spec.plugins, passed through.
+    backup: {}
+    plugins: []
+    annotations: {}
+    # Extra Cluster spec fields merged over the generated spec (advanced).
+    spec: {}
+
+  # Existing PostgreSQL server managed outside this chart. The databases and
+  # role must already exist.
+  external:
+    enabled: false
+    host: ""
+    port: 5432
+    username: ""
+    # Password for local testing only. Prefer existingSecret in production.
+    password: ""
+    # Existing Secret containing passwordKey.
+    existingSecret: ""
+    passwordKey: db-password
+    database: prowlarr-main
+    logDatabase: prowlarr-log
+
+  # Init container that waits for the chart-managed (postgresql or cnpg)
+  # database service before the application starts.
+  waitForDatabase:
+    enabled: true
+    image:
+      repository: busybox
+      tag: "1.36"
+      pullPolicy: IfNotPresent
+    securityContext: {}

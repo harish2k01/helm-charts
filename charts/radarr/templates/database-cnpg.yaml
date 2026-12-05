@@ -1,0 +1,48 @@
+{{- if eq (include "media-app.databaseMode" .) "cnpg" }}
+{{- $cnpg := .Values.database.cnpg }}
+{{- $cluster := include "media-app.cnpgClusterName" . }}
+{{- $storage := dict "size" $cnpg.storage.size }}
+{{- if $cnpg.storage.storageClass }}{{ $_ := set $storage "storageClass" $cnpg.storage.storageClass }}{{ end }}
+{{- $spec := dict "instances" (int $cnpg.instances) "storage" $storage "bootstrap" (dict "initdb" (dict "database" $cnpg.database "owner" $cnpg.owner)) }}
+{{- if $cnpg.imageName }}{{ $_ := set $spec "imageName" $cnpg.imageName }}{{ end }}
+{{- with $cnpg.resources }}{{ $_ := set $spec "resources" (deepCopy .) }}{{ end }}
+{{- with $cnpg.postgresql }}{{ $_ := set $spec "postgresql" (deepCopy .) }}{{ end }}
+{{- with $cnpg.affinity }}{{ $_ := set $spec "affinity" (deepCopy .) }}{{ end }}
+{{- with $cnpg.backup }}{{ $_ := set $spec "backup" (deepCopy .) }}{{ end }}
+{{- with $cnpg.plugins }}{{ $_ := set $spec "plugins" (deepCopy .) }}{{ end }}
+{{- if $cnpg.monitoring.enablePodMonitor }}{{ $_ := set $spec "monitoring" (dict "enablePodMonitor" true) }}{{ end }}
+{{- $spec = mergeOverwrite $spec (deepCopy (default dict $cnpg.spec)) }}
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ $cluster }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+  {{- with $cnpg.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- toYaml $spec | nindent 2 }}
+{{- if $cnpg.logDatabase }}
+---
+# The application role owns a second database for logs. Retained in PostgreSQL
+# if this object is deleted.
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: {{ printf "%s-log" $cluster }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "media-app.labels" . | nindent 4 }}
+    app.kubernetes.io/component: database
+spec:
+  name: {{ $cnpg.logDatabase | quote }}
+  owner: {{ $cnpg.owner | quote }}
+  cluster:
+    name: {{ $cluster }}
+  databaseReclaimPolicy: retain
+{{- end }}
+{{- end }}

@@ -1,3 +1,4 @@
+{{- $db := include "firefly-iii.databaseConnection" . | fromYaml }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -41,18 +42,18 @@ spec:
             - until pg_isready -h "$PGHOST" -p "$PGPORT" -U "$PGUSER" -d "$PGDATABASE"; do sleep 2; done
           env:
             - name: PGHOST
-              value: {{ include "firefly-iii.postgresServiceName" . | quote }}
+              value: {{ $db.host | quote }}
             - name: PGPORT
-              value: {{ .Values.postgres.service.port | quote }}
+              value: {{ $db.port | quote }}
             - name: PGDATABASE
-              value: {{ .Values.postgres.auth.database | quote }}
+              value: {{ $db.database | quote }}
             - name: PGUSER
-              value: {{ .Values.postgres.auth.username | quote }}
+              value: {{ $db.username | quote }}
             - name: PGPASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "firefly-iii.fireflySecretName" . }}
-                  key: DB_PASSWORD
+                  name: {{ $db.secretName }}
+                  key: {{ $db.passwordKey }}
       containers:
         - name: firefly-iii
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -66,6 +67,15 @@ spec:
                 name: {{ include "firefly-iii.fullname" . }}
             - secretRef:
                 name: {{ include "firefly-iii.fireflySecretName" . }}
+          {{- if ne $db.secretName (include "firefly-iii.fireflySecretName" .) }}
+          # Database password from the CloudNativePG or external database Secret.
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $db.secretName }}
+                  key: {{ $db.passwordKey }}
+          {{- end }}
           ports:
             - name: http
               containerPort: {{ .Values.service.targetPort }}

@@ -57,3 +57,19 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end -}}
 {{- toYaml (mergeOverwrite $labels (default dict .labels)) -}}
 {{- end }}
+
+{{/* Name of the CloudNativePG Cluster; its services and Secrets derive from it. */}}
+{{- define "speedtest-tracker.cnpgClusterName" -}}
+{{- default (printf "%s-cnpg" (include "speedtest-tracker.fullname" . | trunc 50 | trimSuffix "-")) .Values.database.cnpg.clusterName | trunc 50 | trimSuffix "-" -}}
+{{- end }}
+
+{{/* Bundled PostgreSQL connection used as a CloudNativePG import source. */}}
+{{- define "speedtest-tracker.cnpgImportBundledSource" -}}
+{{- $pg := .Values.database.postgresql -}}
+host: {{ printf "%s-db" (include "speedtest-tracker.fullname" .) | quote }}
+port: {{ $pg.service.port | toString | quote }}
+database: {{ $pg.auth.database | quote }}
+username: {{ $pg.auth.username | quote }}
+secretName: {{ default (printf "%s-db" (include "speedtest-tracker.fullname" .)) $pg.auth.existingSecret | quote }}
+passwordKey: {{ $pg.auth.passwordKey | quote }}
+{{- end }}

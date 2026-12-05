@@ -14,10 +14,23 @@
           "type": "object",
           "additionalProperties": true,
           "description": "Recreate releases the upload volume before starting replacement pods. Override only when storage and application behavior support overlapping pods.",
-          "default": {"type": "Recreate"},
+          "default": {
+            "type": "Recreate"
+          },
           "properties": {
-            "type": {"type": "string", "enum": ["Recreate", "RollingUpdate"], "default": "Recreate"},
-            "rollingUpdate": {"type": "object", "additionalProperties": true, "description": "Native Kubernetes rolling update settings when type is RollingUpdate."}
+            "type": {
+              "type": "string",
+              "enum": [
+                "Recreate",
+                "RollingUpdate"
+              ],
+              "default": "Recreate"
+            },
+            "rollingUpdate": {
+              "type": "object",
+              "additionalProperties": true,
+              "description": "Native Kubernetes rolling update settings when type is RollingUpdate."
+            }
           }
         }
       }
@@ -178,7 +191,7 @@
       "properties": {
         "enabled": {
           "type": "boolean",
-          "description": "Whether to deploy the bundled PostgreSQL database.",
+          "description": "Deploy the bundled PostgreSQL database. Disable when using cnpg or externalDatabase, unless it is the cnpg import source.",
           "default": true
         },
         "image": {
@@ -1087,6 +1100,235 @@
             }
           }
         ]
+      }
+    },
+    "cnpg": {
+      "type": "object",
+      "description": "CloudNativePG Cluster (requires the CloudNativePG operator and CRDs).",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Create a CloudNativePG Cluster and connect the application to it.",
+          "default": false
+        },
+        "clusterName": {
+          "type": "string",
+          "description": "Cluster name; empty uses <fullname>-cnpg.",
+          "default": ""
+        },
+        "instances": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "PostgreSQL instances; 2+ enables failover.",
+          "default": 1
+        },
+        "imageName": {
+          "type": "string",
+          "description": "PostgreSQL operand image; empty uses the operator default.",
+          "default": "ghcr.io/cloudnative-pg/postgresql:16-standard-trixie"
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Application role owning the database.",
+          "default": "firefly"
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Application database name.",
+          "default": "firefly"
+        },
+        "storage": {
+          "type": "object",
+          "description": "Instance storage.",
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "string",
+              "description": "Requested size per instance.",
+              "default": "1Gi"
+            },
+            "storageClass": {
+              "type": "string",
+              "description": "StorageClass; empty uses the cluster default.",
+              "default": ""
+            }
+          }
+        },
+        "resources": {
+          "type": "object",
+          "description": "Instance resources.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "postgresql": {
+          "type": "object",
+          "description": "Cluster spec.postgresql.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "affinity": {
+          "type": "object",
+          "description": "Cluster spec.affinity.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "monitoring": {
+          "type": "object",
+          "description": "Monitoring.",
+          "additionalProperties": false,
+          "properties": {
+            "enablePodMonitor": {
+              "type": "boolean",
+              "description": "Create a PodMonitor (requires Prometheus Operator CRDs).",
+              "default": false
+            }
+          }
+        },
+        "backup": {
+          "type": "object",
+          "description": "Cluster spec.backup.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "plugins": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "default": [],
+          "description": "Cluster spec.plugins."
+        },
+        "annotations": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Cluster annotations."
+        },
+        "spec": {
+          "type": "object",
+          "description": "Extra Cluster spec merged over the generated spec.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "import": {
+          "type": "object",
+          "description": "One-time import of an existing PostgreSQL database during first bootstrap.",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Import an existing database when the cluster is first created.",
+              "default": false
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "bundled",
+                "external"
+              ],
+              "description": "bundled imports from this chart's bundled PostgreSQL; external uses the fields below.",
+              "default": "bundled"
+            },
+            "host": {
+              "type": "string",
+              "description": "External source hostname.",
+              "default": ""
+            },
+            "port": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65535,
+              "description": "External source port.",
+              "default": 5432
+            },
+            "database": {
+              "type": "string",
+              "description": "External source database.",
+              "default": ""
+            },
+            "username": {
+              "type": "string",
+              "description": "External source role.",
+              "default": ""
+            },
+            "existingSecret": {
+              "type": "string",
+              "description": "Secret containing the external source password.",
+              "default": ""
+            },
+            "passwordKey": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Key in existingSecret.",
+              "default": "password"
+            },
+            "sslMode": {
+              "type": "string",
+              "enum": [
+                "disable",
+                "allow",
+                "prefer",
+                "require",
+                "verify-ca",
+                "verify-full"
+              ],
+              "description": "libpq sslmode for the source connection.",
+              "default": "prefer"
+            }
+          }
+        }
+      }
+    },
+    "externalDatabase": {
+      "type": "object",
+      "description": "Existing PostgreSQL server managed outside this chart.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Connect Firefly III to an existing PostgreSQL server.",
+          "default": false
+        },
+        "host": {
+          "type": "string",
+          "description": "Server hostname.",
+          "default": ""
+        },
+        "port": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Server port.",
+          "default": 5432
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Database name.",
+          "default": "firefly"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Role name.",
+          "default": "firefly"
+        },
+        "existingSecret": {
+          "type": "string",
+          "description": "Secret containing passwordKey; empty uses DB_PASSWORD from firefly.secrets.",
+          "default": ""
+        },
+        "passwordKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Key in existingSecret.",
+          "default": "password"
+        }
       }
     }
   }

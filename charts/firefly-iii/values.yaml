@@ -104,9 +104,9 @@ persistence:
     size: 1Gi
     existingClaim: ""
 
-# Internal PostgreSQL database.
-# This chart currently expects postgres.enabled=true.
-# For production use, set a real DB_PASSWORD via firefly.secrets.existingSecret.
+# Bundled single-pod PostgreSQL database (the default). Enable exactly one of
+# postgres, cnpg or externalDatabase. For production use, set a real
+# DB_PASSWORD via firefly.secrets.existingSecret.
 postgres:
   enabled: true
   image:
@@ -130,6 +130,74 @@ postgres:
   resources: {}
   nodeSelector: {}
   podSecurityContext: {}
+
+# CloudNativePG Cluster managed by the CloudNativePG operator. Requires the
+# operator and its CRDs (postgresql.cnpg.io/v1) in the cluster. The operator
+# generates the application password in the <cluster>-app Secret and provides
+# failover when instances > 1. Disable the bundled postgres section when enabling this,
+# unless you are importing from it (see import below).
+cnpg:
+  enabled: false
+  # Defaults to <fullname>-cnpg. Services are <name>-rw/-ro/-r.
+  clusterName: ""
+  # PostgreSQL instances. 2 or more adds a streaming standby with automatic
+  # failover; the application connects to the -rw primary service.
+  instances: 1
+  # PostgreSQL operand image. Pin the major version; empty uses the operator
+  # default, which can move to a newer major with operator upgrades.
+  # Imports use this image's pg_dump, so it must be the same or a newer minor
+  # release than the source server. The <major>-standard-* tags track current
+  # minors; the plain <major> tags are older system images that lag behind.
+  imageName: ghcr.io/cloudnative-pg/postgresql:16-standard-trixie
+  owner: firefly
+  database: firefly
+  storage:
+    size: 1Gi
+    storageClass: ""
+  resources: {}
+  # PostgreSQL configuration, for example parameters.max_connections.
+  postgresql: {}
+  # CNPG affinity settings (enablePodAntiAffinity, topologyKey, nodeSelector, tolerations).
+  affinity: {}
+  # Requires the Prometheus Operator PodMonitor CRD.
+  monitoring:
+    enablePodMonitor: false
+  # Cluster spec.backup (for example barmanObjectStore) and spec.plugins, passed through.
+  backup: {}
+  plugins: []
+  annotations: {}
+  # Extra Cluster spec fields merged over the generated spec (advanced).
+  spec: {}
+  # One-time copy of an existing PostgreSQL database into the new cluster. The
+  # operator runs it only during the cluster's first bootstrap; later changes
+  # to this section have no effect on an existing cluster.
+  import:
+    enabled: false
+    # bundled: copy from this chart's bundled postgres section. Keep it enabled
+    #   alongside cnpg until the import finishes and the app works, then disable it.
+    # external: copy from the server below.
+    source: bundled
+    host: ""
+    port: 5432
+    database: ""
+    username: ""
+    # Existing Secret with the source password.
+    existingSecret: ""
+    passwordKey: password
+    sslMode: prefer
+
+# Existing PostgreSQL server managed outside this chart. Disable postgres when
+# enabling this. The database and role must already exist.
+externalDatabase:
+  enabled: false
+  host: ""
+  port: 5432
+  database: firefly
+  username: firefly
+  # Existing Secret containing passwordKey. Empty uses DB_PASSWORD from
+  # firefly.secrets.
+  existingSecret: ""
+  passwordKey: password
 
 # Firefly III requires its cron endpoint to be called periodically.
 # This CronJob calls /api/v1/cron/<STATIC_CRON_TOKEN> inside the cluster.
