@@ -166,8 +166,8 @@
       "name": "qBittorrent",
       "slug": "qbittorrent",
       "category": "Media",
-      "version": "0.3.2",
-      "appVersion": "5.3.0",
+      "version": "0.3.3",
+      "appVersion": "5.3.1",
       "description": "Deploys qBittorrent on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/qbittorrent.png"
     },
