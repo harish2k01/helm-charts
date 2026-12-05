@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {render, container, env, workload, rejects} from './helpers/render.mjs';
 
 // Media automation charts share one PostgreSQL contract: SQLite by default,
@@ -42,6 +43,11 @@ for (const app of apps) {
     assert.equal(env(c, k.db).value, app.main);
     assert.deepEqual(env(c, k.password).valueFrom.secretKeyRef, {name: `${fullname}-db`, key: 'db-password'});
     assert.match(workload(docs, app.chart).spec.template.spec.initContainers[0].command.at(-1), new RegExp(`nc -z ${fullname}-db 5432`));
+    const wait = workload(docs, app.chart).spec.template.spec.initContainers[0];
+    const waitImage = JSON.parse(readFileSync(`charts/${app.chart}/values.schema.json`, 'utf8')).properties.database.properties.waitForDatabase.properties.image.properties;
+    assert.equal(wait.image, `${waitImage.repository.default}:${waitImage.tag.default}`);
+    assert.equal(wait.image, 'busybox:1.38');
+    assert.deepEqual(wait.command.slice(0, 2), ['sh', '-c']);
     const init = docs.find(d => d.kind === 'ConfigMap' && d.metadata.name === `${fullname}-db-init`);
     if (app.log) {
       assert.match(Object.values(init.data)[0], new RegExp(`CREATE DATABASE "${app.log}" OWNER "${app.chart}"`));

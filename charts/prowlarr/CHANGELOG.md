@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.2
+
+### Chart changes
+
+- Update the `database.waitForDatabase` init container image from `busybox:1.36` to `busybox:1.38` ([BusyBox 1.37.0 and 1.38.0 release notes](https://busybox.net/news.html)). The init container only runs `sh`, `nc -z`, `echo` and `sleep`, whose behaviour is unchanged. It is used only when `database.postgresql` or `database.cnpg` is enabled.
+
 ## 0.5.0
 
 ### Chart changes

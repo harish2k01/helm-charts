@@ -3,7 +3,7 @@ name: radarr
 description: Deploys Radarr movie automation on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/radarr.png
-version: 0.5.0
+version: 0.5.1
 appVersion: "7.0.3"
 home: https://radarr.video
 sources:

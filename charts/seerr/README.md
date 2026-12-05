@@ -20,7 +20,7 @@ helm install seerr harish2k01/seerr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install seerr oci://ghcr.io/harish2k01/helm-charts/seerr --version 0.4.0
+helm install seerr oci://ghcr.io/harish2k01/helm-charts/seerr --version 0.4.1
 ```
 
 ## Install With Gateway API HTTPRoute
