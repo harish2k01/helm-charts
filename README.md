@@ -79,7 +79,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`homepage`](charts/homepage) | `0.4.0` | `2.8.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
-| [`navidrome`](charts/navidrome) | `0.3.1` | `0.64.2` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
+| [`navidrome`](charts/navidrome) | `0.4.0` | `0.65.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
 | [`pocket-id`](charts/pocket-id) | `0.3.3` | `v2.19.3` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.2.2` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
