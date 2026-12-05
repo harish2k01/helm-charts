@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.4
+
+### Application changes
+
+2026.11.1 → 2026.12.0 ([2026.11.2](https://github.com/cloudflare/cloudflared/releases/tag/2026.11.2), [2026.12.0](https://github.com/cloudflare/cloudflared/releases/tag/2026.12.0), [RELEASE_NOTES](https://github.com/cloudflare/cloudflared/blob/2026.12.0/RELEASE_NOTES), [source diff](https://github.com/cloudflare/cloudflared/compare/2026.11.1...2026.12.0)):
+
+- 2026.11.2, TUN-11362: tunnel streams read the whole protocol version. TUN-11396: `golang.org/x/net` and `golang.org/x/crypto` security updates. Distroless base image refreshed.
+- 2026.12.0, TUN-11062/TUN-11063: after an account region change the connector fetches fresh bootstrap data over HTTPS from `api.cftunnel.com` (`api.fed.cftunnel.com` for FedRAMP) before reconnecting, and edge rate-limit errors are handled separately. If egress is restricted, allow HTTPS to that host alongside the existing tunnel endpoints. New Prometheus metrics on the existing metrics endpoint: `cloudflared_bootstrap_attempts_total{outcome}` and `cloudflared_tunnel_region_change_restarts_total`. Updated websocket libraries and distroless base image (still `nonroot`).
+
+No new or renamed command-line flags or environment variables, and no port, readiness endpoint, container user or entrypoint changes. Rolling back to 2026.11.1 needs no migration.
+
+### Chart changes
+
+Align image, appVersion, Artifact Hub metadata, schema/README defaults and catalog. Workload configuration is unchanged.
+
 ## 0.2.3
 
 ### Application changes
