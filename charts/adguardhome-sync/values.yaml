@@ -1,0 +1,202 @@
+# One instance is enough: it syncs on a schedule. Two would sync the same
+# replicas twice and race each other.
+replicaCount: 1
+
+image:
+  repository: ghcr.io/bakito/adguardhome-sync
+  # Pin the tag so upgrades are deliberate (and Renovate-friendly). Empty uses
+  # the chart appVersion.
+  tag: "v0.10.1"
+  pullPolicy: IfNotPresent
+
+# Only needed when the image is mirrored to a private registry.
+imagePullSecrets: []
+# Override the chart name in resource names, or the whole generated name.
+nameOverride: ""
+fullnameOverride: ""
+
+# Extra annotations/labels for the pod, e.g. for log routing or policy tools.
+podAnnotations: {}
+podLabels: {}
+
+# The image is built FROM scratch and runs as UID 1001; it needs no root, no
+# writable root filesystem and no Linux capabilities.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1001
+  runAsGroup: 1001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+sync:
+  # Cron schedule for syncing. Leave empty to sync only once at startup
+  # (requires runOnStart: true); the pod then keeps serving its API.
+  cron: "*/10 * * * *"
+  # Sync immediately when the pod starts, without waiting for the schedule.
+  runOnStart: true
+  # Keep syncing the remaining replicas/features when one fails.
+  continueOnError: false
+
+  # The AdGuard Home instance whose configuration is copied. Must already be
+  # set up through the AdGuard Home installation wizard.
+  origin:
+    # e.g. http://adguard-home-web.adguard-home.svc.cluster.local
+    url: ""
+    # Optional browser URL shown in the sync web UI when it differs from url.
+    webURL: ""
+    # Accept a self-signed certificate on an https:// origin.
+    insecureSkipVerify: false
+
+  # Instances that receive the origin's configuration. Each needs a URL and
+  # credentials (see credentials below). Set autoSetup to let the tool run the
+  # installation wizard on a fresh instance; interfaceName/dhcpServerEnabled
+  # only matter when DHCP settings are synced.
+  replicas: []
+  # replicas:
+  #   - url: http://192.168.1.3
+  #     webURL: ""
+  #     insecureSkipVerify: false
+  #     autoSetup: false
+  #     interfaceName: ""
+  #     dhcpServerEnabled: false
+
+  # What to copy. Everything is synced by default (upstream default). Turn off
+  # what differs per instance, typically DHCP (only one DHCP server per network)
+  # and TLS (certificate paths differ).
+  features:
+    generalSettings: true
+    protectionStatus: true
+    queryLogConfig: true
+    statsConfig: true
+    clientSettings: true
+    services: true
+    theme: true
+    tlsConfig: true
+    dns:
+      accessLists: true
+      serverConfig: true
+      rewrites: true
+    dhcp:
+      serverConfig: true
+      staticLeases: true
+    filters:
+      blacklist: true
+      whitelist: true
+      userRules: true
+
+  # Additional upstream environment variables not covered above, e.g.
+  # LOG_LEVEL: debug or HTTP_CLIENT_TIMEOUT. Do not put credentials here.
+  extraEnv: {}
+  # Extra env from ConfigMaps/Secrets, for settings managed elsewhere.
+  envFrom: []
+
+# AdGuard Home logins. The Secret holds one key per value below; replica keys
+# are numbered from 1 in the order of sync.replicas. Use an existing Secret
+# (created by Sealed Secrets, External Secrets or by hand), let the chart create
+# one from values (fine for testing; keeps passwords in values), or let it
+# create a SealedSecret from encrypted data.
+credentials:
+  # Secret name. Empty uses "<release fullname>-credentials".
+  secretName: ""
+  # Create a plain Secret from the values below. Leave false for an existing
+  # Secret or a SealedSecret.
+  create: false
+  originUsername: ""
+  originPassword: ""
+  # One entry per sync.replicas item, in the same order.
+  replicas: []
+  # replicas:
+  #   - username: admin
+  #     password: ""
+  sealedSecret:
+    enabled: false
+    # Keys: origin-username, origin-password, replica1-username,
+    # replica1-password, ... and optionally api-username, api-password.
+    encryptedData: {}
+    annotations: {}
+    labels: {}
+
+api:
+  # Port of the sync tool's web UI, health checks (/livez, /readyz) and
+  # metrics. Health checks stay unauthenticated.
+  port: 8080
+  # Optional login for the web UI and API, read from the credentials Secret keys
+  # api-username and api-password when present. Without them the UI is open to
+  # anything that can reach the Service, so keep it internal.
+  metrics:
+    # Expose Prometheus metrics about sync runs and the instances.
+    enabled: false
+    # How often metrics are refreshed from the AdGuard Home instances, as a
+    # duration such as 30s or 2m. A bare number is read as seconds.
+    scrapeInterval: 30s
+
+service:
+  # ClusterIP Service for the web UI and metrics.
+  enabled: true
+  type: ClusterIP
+  port: 8080
+  annotations: {}
+
+httpRoutes:
+  main:
+    # Gateway API route to the web UI. Keep disabled until you provide Gateway
+    # references and hostnames. Without api-username/api-password in the
+    # credentials Secret the UI has no login, so attach it to an internal Gateway.
+    # Additional entries default to enabled when their enabled field is omitted.
+    enabled: false
+    annotations: {}
+    parentRefs: []
+    #  - name: internal-gateway
+    #    namespace: ingress
+    #    sectionName: https
+    hostnames: []
+    #  - adguardhome-sync.internal.example.com
+    # Rules default to PathPrefix /. Backend references point at this chart's
+    # Service and are not supplied here.
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+
+serviceMonitor:
+  # Create a Prometheus Operator ServiceMonitor (needs api.metrics.enabled and
+  # service.enabled). Add the labels your Prometheus selects on, e.g. release.
+  enabled: false
+  interval: 1m
+  labels: {}
+
+# The process is light; raise limits only if many replicas sync large lists.
+resources: {}
+
+livenessProbe:
+  httpGet:
+    path: /livez
+    port: http
+  periodSeconds: 30
+
+# /readyz logs in to the origin and every replica, so it can take seconds on
+# slow hosts such as a Raspberry Pi. Keep the timeout generous.
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: http
+  timeoutSeconds: 10
+  periodSeconds: 30
+  failureThreshold: 3
+
+# Mount extra files, e.g. a CA bundle for an https origin with a private CA.
+extraVolumes: []
+extraVolumeMounts: []
+
+# Scheduling controls, e.g. keep it off a node that runs AdGuard Home itself.
+nodeSelector: {}
+tolerations: []
+affinity: {}

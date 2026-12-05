@@ -1,0 +1,23 @@
+{{- if and .Values.serviceMonitor.enabled (include "adguardhome-sync.configured" .) }}
+{{- if not (and .Values.api.metrics.enabled .Values.service.enabled) }}
+{{- fail "serviceMonitor.enabled needs api.metrics.enabled=true and service.enabled=true" }}
+{{- end }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "adguardhome-sync.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "adguardhome-sync.labels" . | nindent 4 }}
+    {{- with .Values.serviceMonitor.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+spec:
+  selector:
+    matchLabels:
+      {{- include "adguardhome-sync.selectorLabels" . | nindent 6 }}
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: {{ .Values.serviceMonitor.interval }}
+{{- end }}
