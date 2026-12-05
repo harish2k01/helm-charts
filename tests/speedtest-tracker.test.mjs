@@ -31,8 +31,8 @@ test('Speedtest Tracker imports bundled PostgreSQL only; other engines stay excl
 });
 test('Speedtest Tracker recreates its single-writer pod by default and honours an explicit strategy',()=>{
   const deployment=docs=>docs.find(d=>d.kind==='Deployment');
-  assert.deepEqual(deployment(render('speedtest-tracker')).spec.strategy,{type:'Recreate'});
-  assert.deepEqual(deployment(render('speedtest-tracker',['speedtestTracker.persistence.existingClaim=operator-data'])).spec.strategy,{type:'Recreate'});
+  assert.deepEqual(deployment(render('speedtest-tracker')).spec.strategy,{type:'Recreate',rollingUpdate:null});
+  assert.deepEqual(deployment(render('speedtest-tracker',['speedtestTracker.persistence.existingClaim=operator-data'])).spec.strategy,{type:'Recreate',rollingUpdate:null});
   const rolling=deployment(render('speedtest-tracker',['strategy.type=RollingUpdate','strategy.rollingUpdate.maxSurge=0'])).spec.strategy;
   assert.deepEqual(rolling,{type:'RollingUpdate',rollingUpdate:{maxSurge:0}});
   rejects('speedtest-tracker',['strategy.type=Invalid'],/Recreate|RollingUpdate/);
