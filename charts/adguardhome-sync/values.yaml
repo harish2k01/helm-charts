@@ -6,7 +6,7 @@ image:
   repository: ghcr.io/bakito/adguardhome-sync
   # Pin the tag so upgrades are deliberate (and Renovate-friendly). Empty uses
   # the chart appVersion.
-  tag: "v0.10.1"
+  tag: "v0.10.2"
   pullPolicy: IfNotPresent
 
 # Only needed when the image is mirrored to a private registry.
