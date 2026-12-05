@@ -20,7 +20,7 @@ helm install adguard-home harish2k01/adguard-home
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguard-home oci://ghcr.io/harish2k01/helm-charts/adguard-home --version 0.2.2
+helm install adguard-home oci://ghcr.io/harish2k01/helm-charts/adguard-home --version 0.3.1
 ```
 
 ## First Run
