@@ -146,7 +146,7 @@ Database-related environment variables are managed by the chart when `database.m
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Uptime Kuma replicas |
 | `image.repository` | string | `louislam/uptime-kuma` | Container image repository |
-| `image.tag` | string | `2.5.12-slim` | Container image tag |
+| `image.tag` | string | `2.5.13-slim` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `service.type` | string | `ClusterIP` | Kubernetes Service type |
 | `service.port` | int | `3001` | Kubernetes Service port |
