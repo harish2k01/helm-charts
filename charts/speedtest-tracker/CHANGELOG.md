@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Chart changes
+
+When `strategy.type` is `Recreate` and no `rollingUpdate` block is given, the Deployment now renders `rollingUpdate: null`. Kubernetes keeps the defaulted `rollingUpdate` settings on an existing RollingUpdate Deployment, so upgrading an installation from chart 0.4.x or earlier to the 0.5.0 Recreate default was rejected ("may not be specified when strategy type is Recreate"). The rendered strategy is otherwise unchanged; workloads, values and images are the same as 0.5.0.
+
 ## 0.5.0
 
 ### Application changes

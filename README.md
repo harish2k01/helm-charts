@@ -91,7 +91,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`scrutiny`](charts/scrutiny) | `0.3.2` | `v0.10.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
 | [`seerr`](charts/seerr) | `0.4.1` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.4.1` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
-| [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.0` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
+| [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.1` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
 | [`syncthing`](charts/syncthing) | `0.3.2` | `2.1.7` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
 | [`tailscale`](charts/tailscale) | `0.1.9` | `v1.104.7` | Network | Deploys Tailscale as a Kubernetes subnet router and exit node. |
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |

@@ -47,6 +47,10 @@ spec:
   {{- with .Values.strategy }}
   strategy:
     {{- toYaml . | nindent 4 }}
+    {{- /* Clear the API-defaulted rollingUpdate block so an existing RollingUpdate Deployment can switch to Recreate. */}}
+    {{- if and (eq (toString .type) "Recreate") (not (hasKey . "rollingUpdate")) }}
+    rollingUpdate: null
+    {{- end }}
   {{- end }}
   selector:
     matchLabels:
