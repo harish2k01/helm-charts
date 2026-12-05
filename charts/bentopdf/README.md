@@ -64,7 +64,7 @@ httpRoutes:
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of BentoPDF replicas |
 | `image.repository` | string | `ghcr.io/alam00000/bentopdf-simple` | Container image repository |
-| `image.tag` | string | `2.8.11` | Container image tag |
+| `image.tag` | string | `2.8.12` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `service.type` | string | `ClusterIP` | Kubernetes Service type |
 | `service.port` | int | `80` | Kubernetes Service port |
