@@ -4,7 +4,7 @@ description: Deploys Prowlarr indexer manager on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/prowlarr.png
 version: 0.5.2
-appVersion: "3.0.2"
+appVersion: "3.1.0"
 home: https://prowlarr.com
 sources:
   - https://github.com/Prowlarr/Prowlarr
@@ -18,7 +18,7 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: prowlarr
-      image: lscr.io/linuxserver/prowlarr:3.0.2
+      image: lscr.io/linuxserver/prowlarr:3.1.0
     - name: postgresql
       image: postgres:16-alpine
 maintainers:

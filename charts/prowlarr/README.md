@@ -103,7 +103,7 @@ database:
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Prowlarr replicas |
 | `image.repository` | string | `lscr.io/linuxserver/prowlarr` | Container image repository |
-| `image.tag` | string | `3.0.2` | Container image tag |
+| `image.tag` | string | `3.1.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `env.PUID` | string | `3000` | LinuxServer user ID |
 | `env.PGID` | string | `3000` | LinuxServer group ID |

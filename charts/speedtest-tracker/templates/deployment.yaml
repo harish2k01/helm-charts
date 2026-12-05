@@ -44,6 +44,10 @@ metadata:
     {{- include "speedtest-tracker.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
+  {{- with .Values.strategy }}
+  strategy:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "speedtest-tracker.selectorLabels" . | nindent 6 }}

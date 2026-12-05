@@ -13,3 +13,9 @@ test('AdGuard reuses one existing claim for separate work and config directories
   const mounts=container(docs,'adguard-home').volumeMounts;
   assert.notEqual(mounts[0].subPath,mounts[1].subPath);
 });
+test('AdGuard v1 runs the pinned image with its default CMD and no removed legacy flags',()=>{
+  const c=container(render('adguard-home'),'adguard-home');
+  assert.equal(c.image,'adguard/adguardhome:v1.0.1');
+  assert.equal(c.command,undefined);
+  assert.equal(c.args,undefined);
+});

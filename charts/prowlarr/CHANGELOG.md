@@ -6,6 +6,24 @@
 
 - Update the `database.waitForDatabase` init container image from `busybox:1.36` to `busybox:1.38` ([BusyBox 1.37.0 and 1.38.0 release notes](https://busybox.net/news.html)). The init container only runs `sh`, `nc -z`, `echo` and `sleep`, whose behaviour is unchanged. It is used only when `database.postgresql` or `database.cnpg` is enabled.
 
+## 0.5.1
+
+### Application changes
+
+Prowlarr 3.0.2 → 3.1.0 ([v3.1.0.5799](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.1.0.5799)):
+
+- New per-indexer query timeout setting, configured in the UI for each indexer.
+- Multiple categories are supported in Cardigann definitions; MyAnonamouse parsing of numeric titles is fixed; history events are handled asynchronously.
+- Updated libraries include Npgsql and Dapper. No database schema migrations or new environment/runtime options were added ([comparison](https://github.com/Prowlarr/Prowlarr/compare/v3.0.2.5780...v3.1.0.5799)).
+
+Rollback: with no schema migration, the 3.0.2 image can read the 3.1.0 database; a per-indexer timeout set in 3.1.0 is not used by 3.0.2. Back up `/config` (and the PostgreSQL databases, if used) before upgrading.
+
+The LinuxServer container wrapper only changed bundled package versions ([docker-prowlarr comparison](https://github.com/linuxserver/docker-prowlarr/compare/3.0.2.5780-ls169...3.1.0.5799-ls171)); `/config`, port 9696, PUID/PGID handling and the amd64/arm64 image platforms are unchanged.
+
+### Chart changes
+
+- Default image tag is `3.1.0`.
+
 ## 0.5.0
 
 ### Chart changes
