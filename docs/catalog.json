@@ -10,6 +10,15 @@
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png"
     },
     {
+      "name": "Adguardhome Sync",
+      "slug": "adguardhome-sync",
+      "category": "Network",
+      "version": "0.2.1",
+      "appVersion": "v0.10.1",
+      "description": "Synchronizes AdGuard Home configuration from an origin instance to replicas on Kubernetes",
+      "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguardhome-sync.png"
+    },
+    {
       "name": "Bazarr",
       "slug": "bazarr",
       "category": "Media",

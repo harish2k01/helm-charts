@@ -1,0 +1,172 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "adguardhome-sync chart values",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "replicaCount": {"type": "integer", "minimum": 0, "maximum": 1, "default": 1, "description": "Sync pods. Keep 1; a second pod would sync the same replicas again."},
+    "image": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "repository": {"type": "string", "default": "ghcr.io/bakito/adguardhome-sync", "description": "Container image repository"},
+        "tag": {"type": "string", "default": "v0.10.1", "description": "Pinned image tag; empty uses appVersion"},
+        "pullPolicy": {"type": "string", "enum": ["Always", "IfNotPresent", "Never"], "default": "IfNotPresent", "description": "Image pull policy"}
+      }
+    },
+    "imagePullSecrets": {"type": "array", "default": [], "description": "Pull secrets for a private mirror"},
+    "nameOverride": {"type": "string", "default": "", "description": "Override the chart name in resource names"},
+    "fullnameOverride": {"type": "string", "default": "", "description": "Override the full resource name"},
+    "podAnnotations": {"type": "object", "additionalProperties": true, "default": {}, "description": "Pod annotations"},
+    "podLabels": {"type": "object", "additionalProperties": true, "default": {}, "description": "Pod labels"},
+    "podSecurityContext": {"type": "object", "additionalProperties": true, "description": "Pod security context"},
+    "securityContext": {"type": "object", "additionalProperties": true, "description": "Container security context"},
+    "sync": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "cron": {"type": "string", "default": "*/10 * * * *", "description": "Cron schedule; empty syncs once at startup"},
+        "runOnStart": {"type": "boolean", "default": true, "description": "Sync when the pod starts"},
+        "continueOnError": {"type": "boolean", "default": false, "description": "Continue with other replicas/features after an error"},
+        "origin": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "url": {"type": "string", "default": "", "description": "URL of the AdGuard Home instance to copy from"},
+            "webURL": {"type": "string", "default": "", "description": "Browser URL shown in the sync web UI"},
+            "insecureSkipVerify": {"type": "boolean", "default": false, "description": "Accept a self-signed certificate"}
+          }
+        },
+        "replicas": {
+          "type": "array",
+          "default": [],
+          "description": "AdGuard Home instances that receive the origin's configuration",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["url"],
+            "properties": {
+              "url": {"type": "string", "minLength": 1, "description": "URL of the replica"},
+              "webURL": {"type": "string", "description": "Browser URL shown in the sync web UI"},
+              "insecureSkipVerify": {"type": "boolean", "description": "Accept a self-signed certificate"},
+              "autoSetup": {"type": "boolean", "description": "Run the AdGuard Home setup wizard on a fresh replica"},
+              "interfaceName": {"type": "string", "description": "Network interface for DHCP settings"},
+              "dhcpServerEnabled": {"type": "boolean", "description": "Enable the replica's DHCP server when DHCP settings are synced"}
+            }
+          }
+        },
+        "features": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "generalSettings": {"type": "boolean", "default": true, "description": "Sync general settings"},
+            "protectionStatus": {"type": "boolean", "default": true, "description": "Sync protection on/off (needs generalSettings)"},
+            "queryLogConfig": {"type": "boolean", "default": true, "description": "Sync query log settings"},
+            "statsConfig": {"type": "boolean", "default": true, "description": "Sync statistics settings"},
+            "clientSettings": {"type": "boolean", "default": true, "description": "Sync persistent clients"},
+            "services": {"type": "boolean", "default": true, "description": "Sync blocked services"},
+            "theme": {"type": "boolean", "default": true, "description": "Sync the web UI theme"},
+            "tlsConfig": {"type": "boolean", "default": true, "description": "Sync TLS settings (not inline private keys)"},
+            "dns": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "accessLists": {"type": "boolean", "default": true, "description": "Sync DNS access lists"},
+                "serverConfig": {"type": "boolean", "default": true, "description": "Sync DNS server settings and upstreams"},
+                "rewrites": {"type": "boolean", "default": true, "description": "Sync DNS rewrites (local names)"}
+              }
+            },
+            "dhcp": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "serverConfig": {"type": "boolean", "default": true, "description": "Sync DHCP server settings"},
+                "staticLeases": {"type": "boolean", "default": true, "description": "Sync DHCP static leases"}
+              }
+            },
+            "filters": {
+              "type": "object",
+              "additionalProperties": true,
+              "properties": {
+                "blacklist": {"type": "boolean", "default": true, "description": "Sync block lists"},
+                "whitelist": {"type": "boolean", "default": true, "description": "Sync allow lists"},
+                "userRules": {"type": "boolean", "default": true, "description": "Sync custom filtering rules"}
+              }
+            }
+          }
+        },
+        "extraEnv": {"type": "object", "additionalProperties": {"type": ["string", "number", "boolean"]}, "default": {}, "description": "Extra upstream environment variables"},
+        "envFrom": {"type": "array", "default": [], "description": "Extra env from ConfigMaps/Secrets"}
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "secretName": {"type": "string", "default": "", "description": "Secret with the logins; empty uses <fullname>-credentials"},
+        "create": {"type": "boolean", "default": false, "description": "Create a plain Secret from these values"},
+        "originUsername": {"type": "string", "default": "", "description": "Origin login (create=true only)"},
+        "originPassword": {"type": "string", "default": "", "description": "Origin password (create=true only)"},
+        "replicas": {
+          "type": "array",
+          "default": [],
+          "description": "Replica logins in sync.replicas order (create=true only)",
+          "items": {"type": "object", "additionalProperties": true, "properties": {"username": {"type": "string"}, "password": {"type": "string"}}}
+        },
+        "sealedSecret": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {"type": "boolean", "default": false, "description": "Create a SealedSecret from encryptedData"},
+            "encryptedData": {"type": "object", "additionalProperties": {"type": "string"}, "default": {}, "description": "Sealed values keyed like the Secret"},
+            "annotations": {"type": "object", "additionalProperties": true, "default": {}, "description": "SealedSecret annotations"},
+            "labels": {"type": "object", "additionalProperties": true, "default": {}, "description": "SealedSecret labels"}
+          }
+        }
+      }
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535, "default": 8080, "description": "Web UI, health and metrics port"},
+        "metrics": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {"type": "boolean", "default": false, "description": "Expose Prometheus metrics"},
+            "scrapeInterval": {"oneOf": [{"type": "string", "pattern": "^([0-9]+(\\.[0-9]+)?(ns|us|ms|s|m|h))+$"}, {"type": "integer", "minimum": 1}], "default": "30s", "description": "Metric refresh interval as a Go duration (30s, 2m); a bare integer is seconds"}
+          }
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {"type": "boolean", "default": true, "description": "Create the Service"},
+        "type": {"type": "string", "enum": ["ClusterIP", "NodePort", "LoadBalancer"], "default": "ClusterIP", "description": "Service type"},
+        "port": {"type": "integer", "minimum": 1, "maximum": 65535, "default": 8080, "description": "Service port"},
+        "annotations": {"type": "object", "additionalProperties": true, "default": {}, "description": "Service annotations"}
+      }
+    },
+    "httpRoutes": {"type":"object","default":{"main":{"enabled":false,"annotations":{},"parentRefs":[],"hostnames":[],"rules":[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}},"description":"Named Gateway API HTTPRoutes to the web UI, each with its own Gateway references, hostnames, annotations and rules.","propertyNames":{"pattern":"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$","maxLength":40},"additionalProperties":{"type":"object","additionalProperties":true,"properties":{"enabled":{"type":"boolean","default":true,"description":"Create this named route."},"annotations":{"type":"object","additionalProperties":true,"description":"Annotations for this route."},"parentRefs":{"type":"array","items":{"type":"object","additionalProperties":true,"required":["name"],"properties":{"name":{"type":"string","minLength":1}}},"description":"Gateway and optional listener attachments for this route."},"hostnames":{"type":"array","items":{"type":"string","minLength":1},"description":"Explicit hostnames served by this route."},"rules":{"type":"array","minItems":1,"items":{"type":"object","additionalProperties":true},"description":"Gateway API rules and filters; backendRefs are supplied by the chart. Defaults to PathPrefix /."}},"allOf":[{"if":{"properties":{"enabled":{"const":false}},"required":["enabled"]},"then":{},"else":{"required":["parentRefs","hostnames"],"properties":{"parentRefs":{"minItems":1},"hostnames":{"minItems":1}}}}]}},
+    "serviceMonitor": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {"type": "boolean", "default": false, "description": "Create a ServiceMonitor"},
+        "interval": {"type": "string", "default": "1m", "description": "Scrape interval"},
+        "labels": {"type": "object", "additionalProperties": true, "default": {}, "description": "Labels your Prometheus selects on"}
+      }
+    },
+    "resources": {"type": "object", "additionalProperties": true, "default": {}, "description": "Container resources"},
+    "livenessProbe": {"type": "object", "additionalProperties": true, "description": "Liveness probe"},
+    "readinessProbe": {"type": "object", "additionalProperties": true, "description": "Readiness probe"},
+    "extraVolumes": {"type": "array", "default": [], "description": "Extra pod volumes"},
+    "extraVolumeMounts": {"type": "array", "default": [], "description": "Extra container volume mounts"},
+    "nodeSelector": {"type": "object", "additionalProperties": true, "default": {}, "description": "Node selector"},
+    "tolerations": {"type": "array", "default": [], "description": "Tolerations"},
+    "affinity": {"type": "object", "additionalProperties": true, "default": {}, "description": "Affinity rules"}
+  }
+}

@@ -8,11 +8,15 @@ import { parseAllDocuments } from 'yaml';
 
 const charts = readdirSync('charts').filter(name => existsSync(`charts/${name}/templates/httproutes.yaml`));
 const route = (gateway, host, extra = {}) => ({ parentRefs: [{ name: gateway, namespace: 'edge', sectionName: 'https' }], hostnames: [host], ...extra });
+// Charts that render nothing until required values are set get them here.
+const baseValues = {
+  'adguardhome-sync': { sync: { origin: { url: 'http://origin' }, replicas: [{ url: 'http://replica' }] } },
+};
 function render(chart, values = {}, extra = []) {
   const dir = mkdtempSync(join(tmpdir(), 'helm-http-routes-'));
   try {
     const file = join(dir, 'values.json');
-    writeFileSync(file, JSON.stringify(values));
+    writeFileSync(file, JSON.stringify({ ...baseValues[chart], ...values }));
     return execFileSync('helm', ['template', 'example', `charts/${chart}`, '--namespace', 'apps', '-f', file, ...extra], { encoding: 'utf8' });
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
