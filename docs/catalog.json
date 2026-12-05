@@ -220,8 +220,8 @@
       "name": "Speedtest Tracker",
       "slug": "speedtest-tracker",
       "category": "Monitoring",
-      "version": "0.4.1",
-      "appVersion": "1.15.1",
+      "version": "0.5.0",
+      "appVersion": "1.15.3",
       "description": "A Helm chart for deploying Speedtest Tracker on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/speedtest-tracker.png"
     },

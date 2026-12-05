@@ -1,5 +1,12 @@
 replicaCount: 1
 
+# Stop the old pod before the new one starts. The default /config PVC is
+# ReadWriteOnce (and holds the SQLite database), so an overlapping rolling update
+# can hang on a volume attach or run migrations from two pods at once. Use
+# RollingUpdate only with shared (RWX) storage and an external database.
+strategy:
+  type: Recreate
+
 image:
   repository: lscr.io/linuxserver/speedtest-tracker
   pullPolicy: IfNotPresent
