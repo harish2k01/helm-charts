@@ -20,7 +20,7 @@ helm install navidrome harish2k01/navidrome
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install navidrome oci://ghcr.io/harish2k01/helm-charts/navidrome --version 0.3.1
+helm install navidrome oci://ghcr.io/harish2k01/helm-charts/navidrome --version 0.4.0
 ```
 
 ## Web UI Access
@@ -86,7 +86,7 @@ persistence:
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Navidrome replicas |
 | `image.repository` | string | `deluan/navidrome` | Container image repository |
-| `image.tag` | string | `0.64.2` | Container image tag |
+| `image.tag` | string | `0.65.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `env.TZ` | string | `Asia/Kolkata` | Container timezone |
 | `env.ND_SCANNER_SCHEDULE` | string | `1h` | Music library scan schedule |

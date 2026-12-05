@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.4.0
+
+### Application changes
+
+Navidrome [v0.65.0](https://github.com/navidrome/navidrome/releases/tag/v0.65.0) fixes ten security vulnerabilities (reverse-proxy auth CSRF, stored XSS via artwork, SQL injection via user IDs, memory exhaustion via playlist import and Jellyfin WebSocket, and others). Upgrade promptly.
+
+**Back up the complete `/data` volume before upgrading.** Six new database migrations run on first start (player API keys, per-library Persistent ID columns, API grants, folder lyrics files, recently-added scan time). Rollback to 0.64.x requires restoring the matching database backup.
+
+Behaviour changes:
+
+- `lastfm` is removed from the default `Agents` (now `deezer,listenbrainz`). Last.fm scrobbling is unaffected. Set `env.ND_AGENTS` to re-add it if your key still has metadata access.
+- "Recently Added" now uses scan time by default (`ND_RECENTLYADDEDBY`: `scan`, `birth` or `modtime`). `ND_RECENTLYADDEDBYMODTIME` is deprecated; `true` maps to `modtime`.
+- The default album Persistent ID drops `releasedate` for new libraries only; existing libraries keep their album IDs.
+- Movement number/count tags need a full scan; `setRating` rejects values outside 0-5.
+- Images are also published as `navidrome/navidrome`; the chart keeps `deluan/navidrome`, which receives the same tags.
+
+New optional settings, all via `env`: `ND_RECENTLYADDEDBY`, `ND_UIAPPENDREMIXERS`, `ND_SCANNER_RESPECTNOMEDIA`, `ND_LASTFM_MINSCROBBLEDURATION`, `ND_PLUGINS_MAXTASKDURATION`.
+
+### Chart changes
+
+Update the commented configuration reference for the new and changed options. Workload templates, ports, probes and persistence paths are unchanged.
+
 ## 0.3.1
 
 ### Chart changes
