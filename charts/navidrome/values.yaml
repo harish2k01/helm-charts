@@ -51,8 +51,8 @@ env:
   # ND_PORT: "4533"
   # Controls whether the server will run its Anonymous Data Collection feature to help improve the project. Upstream default: true.
   # ND_ENABLEINSIGHTSCOLLECTOR: "true"
-  # Comma-separated list of metadata agents to use for retrieving artist information, biographies, and images. Available agents: lastfm, listenbrainz, and deezer. T Upstream default: "deezer,lastfm,listenbrainz".
-  # ND_AGENTS: "deezer,lastfm,listenbrainz"
+  # Comma-separated list of metadata agents to use for retrieving artist information, biographies, and images. Available agents: lastfm, listenbrainz, and deezer. Since 0.65 lastfm is no longer a default; add it back only if your Last.fm API key still has metadata access. Upstream default: "deezer,listenbrainz".
+  # ND_AGENTS: "deezer,listenbrainz"
   # Change how album play count is computed. When set to "normalized", album play count will be divided by the number of album tracks Upstream default: "absolute".
   # ND_ALBUMPLAYCOUNTMODE: "absolute"
   # How many login requests can be processed from a single IP during the AuthWindowLength. Set to 0 to disable the limit rater Upstream default: 5.
@@ -199,6 +199,8 @@ env:
   # ND_LASTFM_LANGUAGE: "en"
   # When enabled, only the first artist will be scrobbled for tracks with multiple artists, instead of the display artist or concatenated list Upstream default: false.
   # ND_LASTFM_SCROBBLEFIRSTARTISTONLY: "false"
+  # Songs at or below this duration are not scrobbled to Last.fm; 0 scrobbles all. Upstream default: 30s.
+  # ND_LASTFM_MINSCROBBLEDURATION: "30s"
   # Set this to override the default ListenBrainz base URL (useful with self-hosted solutions like Maloja\* Upstream default: https://api.listenbrainz.org/1/.
   # ND_LISTENBRAINZ_BASEURL: "https://api.listenbrainz.org/1/"
   # Set this to false to completely disable ListenBrainz integration Upstream default: true.
@@ -222,8 +224,8 @@ env:
   # Passphrase used to encrypt passwords in the DB. Click here for details Upstream default: -.
   # Secret value: supply using envFrom or a mounted Secret, not plaintext values.
   # ND_PASSWORDENCRYPTIONKEY: "-"
-  # Set the tag(s) to use as the Album ID. Click here for details Upstream default: albumartistid,album,albumversion,releasedate.
-  # ND_PID_ALBUM: "albumartistid,album,albumversion,releasedate"
+  # Set the tag(s) to use as the Album ID. Click here for details Since 0.65 the default omits releasedate for new libraries only; existing libraries keep their old spec as a per-library override. Upstream default: musicbrainz_albumid|albumartistid,album,albumversion.
+  # ND_PID_ALBUM: "musicbrainz_albumid|albumartistid,album,albumversion"
   # Set the tag(s) to use as the Track ID. Click here for details Upstream default: albumid,discnumber,tracknumber,title.
   # ND_PID_TRACK: "albumid,discnumber,tracknumber,title"
   # Limit where to search for and import playlists from. Can be a list of folders/globs (separated by : (or ; on Windows). Paths **MUST** be relative to MusicFolder Upstream default: _Empty_ (meaning any playlist files in your library will be imported).
@@ -238,6 +240,8 @@ env:
   # ND_PLUGINS_LOGLEVEL: ""
   # Size of the plugin compilation cache Upstream default: "200MB".
   # ND_PLUGINS_CACHESIZE: "200MB"
+  # Upper limit for the run time of a plugin task. Upstream default: 1h.
+  # ND_PLUGINS_MAXTASKDURATION: "1h"
   # Use Sort\_\* tags to sort columns in the UI. Upstream default: false.
   # ND_PREFERSORTTAGS: "false"
   # Enable extra endpoint with Prometheus metrics. Upstream default: false.
@@ -247,8 +251,12 @@ env:
   # Enables Basic Auth protection for Prometheus endpoint. User will be navidrome. Leave empty to disable Basic Auth protection. Upstream default: _Empty_ (no password/authentication).
   # Secret value: supply using envFrom or a mounted Secret, not plaintext values.
   # ND_PROMETHEUS_PASSWORD: ""
-  # Uses music files' modification time when sorting by "Recently Added". Otherwise use import time Upstream default: false.
+  # Date that sets "Recently Added" for albums/songs and Subsonic/Jellyfin created timestamps: scan, birth or modtime. Upstream default: scan.
+  # ND_RECENTLYADDEDBY: "scan"
+  # Deprecated in 0.65: use ND_RECENTLYADDEDBY ("true" maps to modtime).
   # ND_RECENTLYADDEDBYMODTIME: "false"
+  # Show remixers after the track artists in the UI Artist column. Upstream default: true.
+  # ND_UIAPPENDREMIXERS: "true"
   # Enable/disable the scanner. Set to false to disable automatic scanning of the music library. Upstream default: true.
   # ND_SCANNER_ENABLED: "true"
   # Time to wait after a file change is detected before starting a scan. Useful to avoid scanning incomplete files. Set it to 0 to disable the watcher Upstream default: "5s".
@@ -263,6 +271,8 @@ env:
   # ND_SCANNER_FOLLOWSYMLINKS: "true"
   # Whether to ignore folders whose name starts with a dot (e.g. .stfolder) when scanning. Set to false to index dot-prefixed folders Upstream default: true.
   # ND_SCANNER_IGNOREDOTFOLDERS: "true"
+  # Skip folders (and subfolders) containing a .nomedia file; adding/removing one needs a manual scan. Upstream default: false.
+  # ND_SCANNER_RESPECTNOMEDIA: "false"
   # Controls when missing files, albums, and artists are purged from the database during scans. Possible values: "never" (default, just mark as missing), "always" ( Upstream default: "never".
   # ND_SCANNER_PURGEMISSING: "never"
   # Select the search backend. fts uses FTS5 full-text search with BM25 ranking. legacy uses the previous search implementation Upstream default: "fts".
