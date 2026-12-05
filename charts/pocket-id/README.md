@@ -20,7 +20,7 @@ helm install pocket-id harish2k01/pocket-id
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.3.2
+helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.3.4
 ```
 
 ## Required Configuration

@@ -12,13 +12,13 @@ Deploys [Profilarr](https://github.com/Dictionarry-Hub/profilarr) for managing R
 ```bash
 helm repo add harish2k01 https://harish2k01.github.io/helm-charts
 helm repo update
-helm install profilarr harish2k01/profilarr --version 0.2.1
+helm install profilarr harish2k01/profilarr --version 0.2.3
 ```
 
 ## Install From OCI
 
 ```bash
-helm install profilarr oci://ghcr.io/harish2k01/helm-charts/profilarr --version 0.2.2
+helm install profilarr oci://ghcr.io/harish2k01/helm-charts/profilarr --version 0.2.3
 ```
 
 ## Gateway API HTTPRoute
