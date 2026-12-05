@@ -1,0 +1,19 @@
+{{- if not (include "adguardhome-sync.configured" .) }}
+Nothing is deployed yet: set sync.origin.url and at least one entry in
+sync.replicas (plus their logins, see credentials) to start syncing.
+{{- else }}
+adguardhome-sync copies AdGuard Home configuration from
+  {{ .Values.sync.origin.url }}
+to {{ len .Values.sync.replicas }} replica(s){{ if .Values.sync.cron }} on the schedule "{{ .Values.sync.cron }}"{{ end }}{{ if .Values.sync.runOnStart }}, starting now{{ end }}.
+
+Logins are read from the Secret "{{ include "adguardhome-sync.credentialsSecretName" . }}" (keys origin-username,
+origin-password, replicaN-username, replicaN-password). The pod waits until it exists.
+
+Check the last run:
+  kubectl -n {{ .Release.Namespace }} logs deploy/{{ include "adguardhome-sync.fullname" . }}
+{{- if .Values.service.enabled }}
+
+Open the sync web UI:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "adguardhome-sync.fullname" . }} {{ .Values.service.port }}
+{{- end }}
+{{- end }}

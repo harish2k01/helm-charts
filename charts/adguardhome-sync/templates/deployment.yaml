@@ -1,0 +1,182 @@
+{{- if include "adguardhome-sync.configured" . }}
+{{- $features := .Values.sync.features }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "adguardhome-sync.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "adguardhome-sync.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      {{- include "adguardhome-sync.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      {{- with .Values.podAnnotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        {{- include "adguardhome-sync.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: adguardhome-sync
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          # Configuration comes from environment variables; the image's default
+          # --config file is not used.
+          args:
+            - run
+          ports:
+            - name: http
+              containerPort: {{ .Values.api.port }}
+              protocol: TCP
+          env:
+            - name: CRON
+              value: {{ .Values.sync.cron | quote }}
+            - name: RUN_ON_START
+              value: {{ .Values.sync.runOnStart | quote }}
+            - name: CONTINUE_ON_ERROR
+              value: {{ .Values.sync.continueOnError | quote }}
+            - name: API_PORT
+              value: {{ .Values.api.port | quote }}
+            - name: API_METRICS_ENABLED
+              value: {{ .Values.api.metrics.enabled | quote }}
+            {{- if .Values.api.metrics.enabled }}
+            - name: API_METRICS_SCRAPE_INTERVAL
+              {{- $interval := .Values.api.metrics.scrapeInterval }}
+              value: {{ if kindIs "string" $interval }}{{ $interval | quote }}{{ else }}{{ printf "%ds" (int $interval) | quote }}{{ end }}
+            {{- end }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "API_USERNAME" "key" "api-username" "optional" true) | nindent 12 }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "API_PASSWORD" "key" "api-password" "optional" true) | nindent 12 }}
+            - name: ORIGIN_URL
+              value: {{ .Values.sync.origin.url | quote }}
+            {{- with .Values.sync.origin.webURL }}
+            - name: ORIGIN_WEB_URL
+              value: {{ . | quote }}
+            {{- end }}
+            - name: ORIGIN_INSECURE_SKIP_VERIFY
+              value: {{ .Values.sync.origin.insecureSkipVerify | quote }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "ORIGIN_USERNAME" "key" "origin-username") | nindent 12 }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" . "name" "ORIGIN_PASSWORD" "key" "origin-password") | nindent 12 }}
+            {{- range $index, $replica := .Values.sync.replicas }}
+            {{- $n := add1 $index }}
+            {{- if not $replica.url }}
+            {{- fail (printf "sync.replicas[%d].url is required" $index) }}
+            {{- end }}
+            - name: REPLICA{{ $n }}_URL
+              value: {{ $replica.url | quote }}
+            {{- with $replica.webURL }}
+            - name: REPLICA{{ $n }}_WEB_URL
+              value: {{ . | quote }}
+            {{- end }}
+            - name: REPLICA{{ $n }}_INSECURE_SKIP_VERIFY
+              value: {{ $replica.insecureSkipVerify | default false | quote }}
+            - name: REPLICA{{ $n }}_AUTO_SETUP
+              value: {{ $replica.autoSetup | default false | quote }}
+            {{- with $replica.interfaceName }}
+            - name: REPLICA{{ $n }}_INTERFACE_NAME
+              value: {{ . | quote }}
+            {{- end }}
+            {{- if hasKey $replica "dhcpServerEnabled" }}
+            - name: REPLICA{{ $n }}_DHCP_SERVER_ENABLED
+              value: {{ $replica.dhcpServerEnabled | quote }}
+            {{- end }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" $ "name" (printf "REPLICA%d_USERNAME" $n) "key" (printf "replica%d-username" $n)) | nindent 12 }}
+            {{- include "adguardhome-sync.secretEnv" (dict "ctx" $ "name" (printf "REPLICA%d_PASSWORD" $n) "key" (printf "replica%d-password" $n)) | nindent 12 }}
+            {{- end }}
+            - name: FEATURES_GENERAL_SETTINGS
+              value: {{ $features.generalSettings | quote }}
+            - name: FEATURES_PROTECTION_STATUS
+              value: {{ $features.protectionStatus | quote }}
+            - name: FEATURES_QUERY_LOG_CONFIG
+              value: {{ $features.queryLogConfig | quote }}
+            - name: FEATURES_STATS_CONFIG
+              value: {{ $features.statsConfig | quote }}
+            - name: FEATURES_CLIENT_SETTINGS
+              value: {{ $features.clientSettings | quote }}
+            - name: FEATURES_SERVICES
+              value: {{ $features.services | quote }}
+            - name: FEATURES_THEME
+              value: {{ $features.theme | quote }}
+            - name: FEATURES_TLS_CONFIG
+              value: {{ $features.tlsConfig | quote }}
+            - name: FEATURES_DNS_ACCESS_LISTS
+              value: {{ $features.dns.accessLists | quote }}
+            - name: FEATURES_DNS_SERVER_CONFIG
+              value: {{ $features.dns.serverConfig | quote }}
+            - name: FEATURES_DNS_REWRITES
+              value: {{ $features.dns.rewrites | quote }}
+            - name: FEATURES_DHCP_SERVER_CONFIG
+              value: {{ $features.dhcp.serverConfig | quote }}
+            - name: FEATURES_DHCP_STATIC_LEASES
+              value: {{ $features.dhcp.staticLeases | quote }}
+            - name: FEATURES_FILTERS_BLACKLIST
+              value: {{ $features.filters.blacklist | quote }}
+            - name: FEATURES_FILTERS_WHITELIST
+              value: {{ $features.filters.whitelist | quote }}
+            - name: FEATURES_FILTERS_USER_RULES
+              value: {{ $features.filters.userRules | quote }}
+            {{- range $name, $value := .Values.sync.extraEnv }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+          {{- with .Values.sync.envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          volumeMounts:
+            # Writable scratch space; the root filesystem is read-only.
+            - name: tmp
+              mountPath: /tmp
+            {{- with .Values.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+{{- end }}
