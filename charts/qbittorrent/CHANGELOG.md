@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.3.3
+
+### Application changes
+
+5.3.0 → 5.3.1 ([release notes](https://github.com/qbittorrent/qBittorrent/releases/tag/release-5.3.1), [source diff](https://github.com/qbittorrent/qBittorrent/compare/release-5.3.0...release-5.3.1)) is a bug-fix release:
+
+- A lockfile that names qBittorrent's own PID is treated as stale, so a restarted container whose process reuses the same PID no longer refuses to start.
+- File-based resume data is saved with a producer-consumer queue and queued jobs are finished before shutdown, reducing lost resume state on pod stop.
+- Fixes for magnet links with WebTorrent trackers, encoded `+` in HTTP queries, folder renames, content layout on deduplicated filenames and performance statistics units.
+- WebUI/WebAPI: web seed URLs are preserved when editing, search plugins can download their own results, translated strings are inserted as text, and torrent ID change events are handled. The WebAPI version stays 2.16.2, so API clients such as qbittorrent-exporter need no change.
+
+The LinuxServer image (`5.3.1_v2.1.3`) ships libtorrent [2.1.3](https://github.com/arvidn/libtorrent/releases/tag/v2.1.3), which fixes several pread disk I/O races and use-after-free bugs and hardens web seed and HTTP redirect handling. The LinuxServer wrapper only refreshed package versions ([docker-qbittorrent](https://github.com/linuxserver/docker-qbittorrent/commits/master)): `WEBUI_PORT`, `TORRENTING_PORT`, `PUID`/`PGID` and `/config` are unchanged. There are no new settings or configuration migrations; rolling back to 5.3.0 keeps the same configuration format. Back up `/config` before upgrading as usual.
+
+### Chart changes
+
+Align image, appVersion, Artifact Hub metadata, schema/README defaults and catalog. Workload configuration is unchanged.
+
 ## 0.3.2
 
 ### Chart changes

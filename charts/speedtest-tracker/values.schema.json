@@ -10,6 +10,29 @@
       "description": "Number of application pod replicas to run. Increase for horizontally scalable services when storage and application behavior allow multiple pods.",
       "default": 1
     },
+    "strategy": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Deployment rollout strategy. Recreate releases the ReadWriteOnce /config volume and SQLite database before the replacement pod starts. Use RollingUpdate only with shared storage and an external database.",
+      "default": {
+        "type": "Recreate"
+      },
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "Recreate",
+            "RollingUpdate"
+          ],
+          "default": "Recreate"
+        },
+        "rollingUpdate": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Native Kubernetes rolling update settings when type is RollingUpdate."
+        }
+      }
+    },
     "image": {
       "type": "object",
       "description": "Container image settings for the main application container.",
@@ -28,7 +51,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy. Pin this to a concrete version for repeatable installs and predictable upgrades.",
-          "default": "1.15.1"
+          "default": "1.15.3"
         }
       }
     },
