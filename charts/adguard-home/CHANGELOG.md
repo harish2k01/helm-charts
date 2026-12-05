@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0
+
+### Application changes
+
+v0.107.80 → v1.0.1 is the first release of the new AdGuard Home release line: a redesigned web interface, Go security updates and many DNS, DHCP and client-settings fixes. Minor releases may now contain backward-incompatible changes, so review release notes before moving between minor versions.
+
+- New installations default to Cloudflare DNS upstream/bootstrap servers instead of Quad9. Existing configurations are not changed; Quad9 restricts service in France from November 24, 2026, so affected users should change upstream, bootstrap and fallback servers.
+- Client settings: *Use global settings* now covers protection only; blocked services have a separate switch.
+- Removed deprecated HTTP APIs (for example `/control/querylog_info`, `/control/stats_info`, `/control/blocked_services/list`, `/control/safesearch/enable`) and deprecated response properties. API clients must use the current endpoints; adguardhome-sync v0.10.1 handles the v1.0 API changes.
+- Removed command-line flags `--host`, `--port`/`-p`, `--no-mem-optimization` and `--no-etc-hosts`. They are ignored with a warning; `--no-etc-hosts` is migrated into `dns.hostsfile_enabled: false` and `clients.runtime_sources.hosts: false`. `-h` now only means help.
+- Ports, data paths (`/opt/adguardhome/conf`, `/opt/adguardhome/work`) and the image entrypoint are unchanged.
+
+Sources: [v1.0.0](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0), [v1.0.1](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.1), [v1.0.0-b.1](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0-b.1), [v1.0.0-b.2](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.0-b.2).
+
+### Upgrade and rollback
+
+On first start v1.0 rewrites `AdGuardHome.yaml` on the PVC from `schema_version: 34` to `35` ([migration](https://github.com/AdguardTeam/AdGuardHome/blob/v1.0.1/internal/configmigrate/v35.go)). Without `--no-etc-hosts` only the version number changes. v0.107.x refuses to start with schema 35 (`unknown current schema version 35`).
+
+Before upgrading, back up `/opt/adguardhome/conf/AdGuardHome.yaml`. To roll back to v0.107.80, restore that backup, or set `schema_version` back to `34` in the file before starting the old image. Settings changed in the new web interface after upgrading remain in the file.
+
+### Chart changes
+
+Update the image, chart metadata, values schema and catalog. The deployment keeps the Recreate strategy, the existing PVC and probes.
+
 ## 0.2.2
 
 ### Chart changes
