@@ -1,0 +1,32 @@
+# Changelog
+
+## 0.2.1
+
+### Chart changes
+
+The readiness probe now allows 10 seconds every 30 seconds. `/readyz` logs in to the origin and each replica, which took longer than the previous 1-second timeout on slower replicas and kept the pod not ready. The application version is unchanged.
+
+## 0.2.0
+
+### Chart changes
+
+Add `httpRoutes` for Gateway API HTTPRoutes to the web UI, disabled by default. Each named route sets its own Gateway references, hostnames, annotations and rules; backends point at the chart's Service. The application version is unchanged.
+
+## 0.1.1
+
+### Chart changes
+
+Fix startup with metrics enabled: `api.metrics.scrapeInterval` now defaults to `30s` and is passed to adguardhome-sync as a duration, which upstream requires. A bare integer is still accepted and read as seconds. The application version is unchanged.
+
+## 0.1.0
+
+### Chart changes
+
+Initial chart for [adguardhome-sync](https://github.com/bakito/adguardhome-sync) v0.10.1 (`ghcr.io/bakito/adguardhome-sync:v0.10.1`).
+
+- Syncs an origin AdGuard Home instance to one or more replicas on a cron schedule, configured through environment variables.
+- Logins from an existing Secret, a chart-created Secret or a SealedSecret (`origin-*`, `replicaN-*`, optional `api-*` keys).
+- Per-feature sync toggles mirroring upstream's `FEATURES_*` settings.
+- ClusterIP Service for the web UI, `/livez` and `/readyz` probes, and an optional ServiceMonitor for Prometheus metrics.
+- Runs as non-root UID 1001 with a read-only root filesystem and all capabilities dropped.
+- Renders no workload until `sync.origin.url` and at least one replica are set.

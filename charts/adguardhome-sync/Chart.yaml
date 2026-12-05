@@ -1,0 +1,23 @@
+apiVersion: v2
+name: adguardhome-sync
+description: Synchronizes AdGuard Home configuration from an origin instance to replicas on Kubernetes
+type: application
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/adguardhome-sync.png
+version: 0.2.1
+appVersion: "v0.10.1"
+home: https://github.com/bakito/adguardhome-sync
+sources:
+  - https://github.com/bakito/adguardhome-sync
+keywords:
+  - adguard
+  - adguard-home
+  - dns
+  - sync
+  - replication
+annotations:
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/images: |
+    - name: adguardhome-sync
+      image: ghcr.io/bakito/adguardhome-sync:v0.10.1
+maintainers:
+  - name: harish2k01
