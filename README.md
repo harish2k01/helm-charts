@@ -70,7 +70,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`adguard-home`](charts/adguard-home) | `0.2.2` | `v0.107.80` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.1` | `v0.10.1` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.4.0` | `1.6.2` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
-| [`bentopdf`](charts/bentopdf) | `0.3.2` | `2.8.11` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
+| [`bentopdf`](charts/bentopdf) | `0.3.3` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.4` | `2026.12.0` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
 | [`firefly-iii`](charts/firefly-iii) | `0.3.1` | `version-6.6.6` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |

@@ -3,8 +3,8 @@ name: bentopdf
 description: A Helm chart for deploying BentoPDF on Kubernetes
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/bentopdf.png
 type: application
-version: 0.3.2
-appVersion: "2.8.11"
+version: 0.3.3
+appVersion: "2.8.12"
 home: https://github.com/alam00000/BentoPDF
 sources:
   - https://github.com/alam00000/BentoPDF
@@ -17,6 +17,6 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: bentopdf
-      image: ghcr.io/alam00000/bentopdf-simple:2.8.11
+      image: ghcr.io/alam00000/bentopdf-simple:2.8.12
 maintainers:
   - name: harish2k01
