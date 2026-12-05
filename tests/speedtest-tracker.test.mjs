@@ -29,3 +29,11 @@ test('Speedtest Tracker imports bundled PostgreSQL only; other engines stay excl
   assert.equal(env(container(docs,'speedtest-tracker'),'DB_HOST').value,'contract-speedtest-tracker-cnpg-rw');
   rejects('speedtest-tracker',['database.mysql.enabled=true','database.cnpg.enabled=true','database.cnpg.import.enabled=true'],/Enable only one database/);
 });
+test('Speedtest Tracker recreates its single-writer pod by default and honours an explicit strategy',()=>{
+  const deployment=docs=>docs.find(d=>d.kind==='Deployment');
+  assert.deepEqual(deployment(render('speedtest-tracker')).spec.strategy,{type:'Recreate'});
+  assert.deepEqual(deployment(render('speedtest-tracker',['speedtestTracker.persistence.existingClaim=operator-data'])).spec.strategy,{type:'Recreate'});
+  const rolling=deployment(render('speedtest-tracker',['strategy.type=RollingUpdate','strategy.rollingUpdate.maxSurge=0'])).spec.strategy;
+  assert.deepEqual(rolling,{type:'RollingUpdate',rollingUpdate:{maxSurge:0}});
+  rejects('speedtest-tracker',['strategy.type=Invalid'],/Recreate|RollingUpdate/);
+});

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.0
+
+### Application changes
+
+1.15.1 → 1.15.3 ([v1.15.2](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.15.2), [v1.15.3](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.15.3), [source diff](https://github.com/alexjustesen/speedtest-tracker/compare/v1.15.1...v1.15.3)):
+
+- 1.15.2: test webhook notifications report correct bandwidth values, and failed speedtests show the Ookla CLI's plain-text error (for example a rate-limit message) instead of a generic one. Laravel 13.44 and other dependency updates.
+- 1.15.3: Filament 5.12.2.
+
+No database migrations, new environment variables, ports, persistence paths or LinuxServer wrapper changes ([docker-speedtest-tracker](https://github.com/linuxserver/docker-speedtest-tracker/commits/main) only refreshed package versions). Rolling back to 1.15.1 needs no data migration. Back up `/config` (and the external database, if used) before upgrading as usual.
+
+### Chart changes
+
+- The Deployment now uses the `Recreate` rollout strategy by default (new `strategy` value). The default `/config` volume is ReadWriteOnce and holds the SQLite database, so the previous rolling update could leave the new pod stuck waiting for the volume on another node, or run two app instances against the same data. Upgrades now have a short downtime while the old pod stops. Set `strategy.type: RollingUpdate` only with shared storage and an external database.
+- Bundled MariaDB, MySQL and PostgreSQL images are unchanged.
+
 ## 0.4.1
 
 ### Chart changes
