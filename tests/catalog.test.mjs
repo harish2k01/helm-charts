@@ -43,3 +43,24 @@ test("catalog includes every chart with authoritative versions and icon URLs", a
     assert.ok(chart.category, `${source.name}: category`);
   }
 });
+
+test("root README catalog rows have five cells and match Chart.yaml versions", async () => {
+  const readme = await readFile(new URL("README.md", root), "utf8");
+  const entries = (
+    await readdir(new URL("charts/", root), { withFileTypes: true })
+  ).filter((e) => e.isDirectory());
+  for (const entry of entries) {
+    const source = parse(
+      await readFile(new URL(`charts/${entry.name}/Chart.yaml`, root), "utf8"),
+    );
+    const row = readme
+      .split(/\r?\n/)
+      .find((l) => l.startsWith(`| [\`${source.name}\`](charts/`));
+    assert.ok(row, `${source.name}: README catalog row`);
+    const cells = row.split("|").slice(1, -1).map((c) => c.trim());
+    assert.equal(cells.length, 5, `${source.name}: README row cells`);
+    assert.equal(cells[1], `\`${source.version}\``, `${source.name}: README chart version`);
+    assert.equal(cells[2], `\`${source.appVersion}\``, `${source.name}: README app version`);
+    assert.match(cells[3], /^[A-Z][A-Za-z &/-]*$/, `${source.name}: README category`);
+  }
+});
