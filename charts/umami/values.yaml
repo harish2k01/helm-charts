@@ -221,6 +221,7 @@ umami:
     # CLIENT_IP_HEADER: "X-Forwarded-For" # Trust only headers set by your proxy.
     # TRUSTED_PROXIES: "private" # IPs/CIDRs or loopback,linklocal,private presets skipped when reading proxy chains.
     # IGNORE_IP: "127.0.0.1" # Comma-separated addresses excluded from tracking.
+    # IGNORE_ASN: "45102,AS132203" # Comma-separated network ASNs excluded from tracking (3.5.1+).
     # REMOVE_TRAILING_SLASH: "1"
     # CORS_MAX_AGE: "86400"
     # ALLOWED_FRAME_URLS: "https://dashboard.example.com"
