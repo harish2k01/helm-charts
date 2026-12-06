@@ -12,7 +12,7 @@
     {
       "name": "Adguardhome Sync",
       "slug": "adguardhome-sync",
-      "category": "`v0.10.1`",
+      "category": "Network",
       "version": "0.2.2",
       "appVersion": "v0.10.2",
       "description": "Synchronizes AdGuard Home configuration from an origin instance to replicas on Kubernetes",
@@ -85,8 +85,8 @@
       "name": "Homepage",
       "slug": "homepage",
       "category": "Dashboard",
-      "version": "0.4.0",
-      "appVersion": "2.8.0",
+      "version": "0.4.1",
+      "appVersion": "2.9.1",
       "description": "Deploys Homepage dashboard on Kubernetes.",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/homepage.png"
     },
