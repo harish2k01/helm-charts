@@ -147,7 +147,7 @@
     {
       "name": "Prowlarr",
       "slug": "prowlarr",
-      "category": "`3.1.0`",
+      "category": "Media",
       "version": "0.5.2",
       "appVersion": "3.1.0",
       "description": "Deploys Prowlarr indexer manager on Kubernetes",
@@ -237,7 +237,7 @@
     {
       "name": "Tailscale",
       "slug": "tailscale",
-      "category": "`v1.104.7`",
+      "category": "Network",
       "version": "0.2.0",
       "appVersion": "v1.106.4",
       "description": "Deploys Tailscale as a Kubernetes subnet router and exit node",
