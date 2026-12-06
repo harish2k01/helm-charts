@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.5.3
+
+### Application changes
+
+Umami 3.5.0 → 3.5.1 ([release notes](https://github.com/umami-software/umami/releases/tag/v3.5.1)), a maintenance release:
+
+- New: strict-order funnels, maximized funnel/goal views, an Event properties board component, and `IGNORE_ASN` to exclude traffic from specific networks (the GeoLite2-ASN database is bundled at image build time).
+- Security: Next.js 16.4.6, Node 22.23.5 base image, board share tokens re-scoped per request, stricter access checks for saved reports, shares and team/website permission changes, API-key route normalisation and stricter link destination validation.
+- Tracker fixes for back/forward navigation and hash-only changes; custom events now count toward visit duration, so single-page visits with a custom event are no longer bounces.
+
+No database migration, port, probe or required environment changes. `APP_SECRET` must still be a non-placeholder value (enforced since 3.5.0).
+
+### Chart changes
+
+Add a commented `IGNORE_ASN` example to `umami.env`.
+
 ## 0.5.2
 
 ### Chart changes

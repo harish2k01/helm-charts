@@ -35,7 +35,7 @@ helm install adguardhome-sync harish2k01/adguardhome-sync --namespace adguard-ho
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.2.1
+helm install adguardhome-sync oci://ghcr.io/harish2k01/helm-charts/adguardhome-sync --version 0.2.2
 ```
 
 ## Credentials
@@ -105,7 +105,7 @@ Set `api.metrics.enabled=true` to expose Prometheus metrics on the API port, and
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Sync pods; keep 1 |
 | `image.repository` | string | `ghcr.io/bakito/adguardhome-sync` | Container image repository |
-| `image.tag` | string | `v0.10.1` | Versioned container image tag, suitable for Renovate updates |
+| `image.tag` | string | `v0.10.2` | Versioned container image tag, suitable for Renovate updates |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `podSecurityContext` | object | non-root UID 1001, RuntimeDefault seccomp | Pod security context |
 | `securityContext` | object | read-only root, no privilege escalation, all capabilities dropped | Container security context |

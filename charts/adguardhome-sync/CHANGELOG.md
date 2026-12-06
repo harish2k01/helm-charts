@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2
+
+### Application changes
+
+adguardhome-sync v0.10.1 → v0.10.2 ([release notes](https://github.com/bakito/adguardhome-sync/releases/tag/v0.10.2)): the blocked-services schedule is no longer re-sent to the first replica on every sync ([#1015](https://github.com/bakito/adguardhome-sync/pull/1015)); Go module dependency updates. No configuration, environment variable, port or probe changes.
+
 ## 0.2.1
 
 ### Chart changes

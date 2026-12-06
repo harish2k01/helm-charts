@@ -12,9 +12,9 @@
     {
       "name": "Adguardhome Sync",
       "slug": "adguardhome-sync",
-      "category": "Network",
-      "version": "0.2.1",
-      "appVersion": "v0.10.1",
+      "category": "`v0.10.1`",
+      "version": "0.2.2",
+      "appVersion": "v0.10.2",
       "description": "Synchronizes AdGuard Home configuration from an origin instance to replicas on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguardhome-sync.png"
     },
@@ -147,7 +147,7 @@
     {
       "name": "Prowlarr",
       "slug": "prowlarr",
-      "category": "Media",
+      "category": "`3.1.0`",
       "version": "0.5.2",
       "appVersion": "3.1.0",
       "description": "Deploys Prowlarr indexer manager on Kubernetes",
@@ -256,8 +256,8 @@
       "name": "Umami",
       "slug": "umami",
       "category": "Analytics",
-      "version": "0.5.2",
-      "appVersion": "3.5.0",
+      "version": "0.5.3",
+      "appVersion": "3.5.1",
       "description": "A Helm chart for Umami, a privacy-focused web analytics platform",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/umami.png"
     },
