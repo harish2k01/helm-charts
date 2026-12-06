@@ -15,7 +15,7 @@ test('Umami rejects missing or conflicting PostgreSQL choices',()=>{
 test('Umami 3.5 always receives a Secret-backed APP_SECRET and passes proxy settings through env',()=>{
   const c=container(render('umami',['umami.env.APP_SECRET=plain','umami.env.TRUSTED_PROXIES=private']),'umami');
   assert.equal(c.env.filter(e=>e.name==='APP_SECRET').length,1);assert.equal(env(c,'APP_SECRET').valueFrom.secretKeyRef.key,'APP_SECRET');
-  assert.equal(env(c,'TRUSTED_PROXIES').value,'private');assert.match(c.image,/:3\.5\.0$/);
+  assert.equal(env(c,'TRUSTED_PROXIES').value,'private');assert.match(c.image,/:3\.5\.1$/);
 });
 test('Umami CloudNativePG mode reads the operator connection URI and drops bundled resources',()=>{
   const docs=render('umami',['database.postgresql.enabled=false','database.cnpg.enabled=true','umami.secrets.existingSecret=runtime']);
