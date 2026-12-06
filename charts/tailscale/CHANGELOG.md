@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.0
+
+### Application changes
+
+v1.104.7 → v1.106.4 ([changelog](https://tailscale.com/changelog), [v1.106.3](https://github.com/tailscale/tailscale/releases/tag/v1.106.3), [v1.106.4](https://github.com/tailscale/tailscale/releases/tag/v1.106.4)). v1.106.0–v1.106.2 were release candidates.
+
+- WireGuard handshakes between peers on 1.106 or later use post-quantum ML-KEM-768 (`tailscale status --verbose` shows `hybrid-pq`). Older peers keep working.
+- Linux: better throughput with many concurrent peers.
+- Container (containerboot) v1.106.3: with `TS_ENABLE_HEALTH_CHECK=true` the local endpoint now also serves `/livez` (tailscaled answers LocalAPI requests) and `/readyz` (the node has tailnet IPs, plus serve config/certificates when `TS_SERVE_CONFIG` is set). `/healthz` is unchanged.
+- The container now exits when its device is deleted from the tailnet instead of running disconnected. On restart it logs in again, which fails if the auth key was single-use or has expired; use a reusable key or OAuth if devices may be removed.
+- If `ip6tables` is installed but cannot run, IPv6 through the tunnel is disabled instead of the container exiting.
+- No `TS_*` variables were renamed or removed; the state format is unchanged, so rolling back to v1.104.7 keeps existing state.
+
+### Chart changes
+
+The default liveness probe now uses `/livez` and the readiness probe `/readyz`. A pod that briefly loses its tailnet IPs is marked unready instead of being restarted. Set `livenessProbe.httpGet.path`/`readinessProbe.httpGet.path` back to `/healthz` when pinning an image older than v1.106.3.
+
 ## 0.1.9
 
 ### Application changes
