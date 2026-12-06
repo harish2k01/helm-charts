@@ -10,7 +10,13 @@ for (const row of readme.split(/\r?\n/)) {
   const match = row.match(
     /^\| \[`([^`]+)`\]\(charts\/[^)]+\) \|[^|]+\|[^|]+\|\s*([^|]+)\|/,
   );
-  if (match) categories.set(match[1], match[2].trim());
+  if (!match) continue;
+  const category = match[2].trim();
+  // A row with a stray extra cell shifts the columns and would publish e.g. a version as the category.
+  if (!/^[A-Z][A-Za-z &/-]*$/.test(category)) {
+    throw new Error(`README catalog row for ${match[1]} has an invalid category "${category}" (expected: chart | version | app | category | description)`);
+  }
+  categories.set(match[1], category);
 }
 const names = {
   "adguard-home": "AdGuard Home",
