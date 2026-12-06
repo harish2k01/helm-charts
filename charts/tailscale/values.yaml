@@ -173,18 +173,23 @@ extraVolumeMounts: []
 
 resources: {}
 
+# /livez passes while tailscaled answers LocalAPI requests, so a pod that temporarily
+# loses its tailnet IPs (for example while the control plane is unreachable) is not
+# restarted. Requires tailscale.enableHealthCheck and image v1.106.3 or later.
 livenessProbe:
   httpGet:
-    path: /healthz
+    path: /livez
     port: http
   initialDelaySeconds: 20
   periodSeconds: 30
   timeoutSeconds: 5
   failureThreshold: 3
 
+# /readyz passes once the node has tailnet IPs (and, with TS_SERVE_CONFIG, the serve
+# config and certificates are ready). /healthz remains available for older images.
 readinessProbe:
   httpGet:
-    path: /healthz
+    path: /readyz
     port: http
   initialDelaySeconds: 10
   periodSeconds: 10

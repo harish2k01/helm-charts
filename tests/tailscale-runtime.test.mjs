@@ -19,6 +19,13 @@ test('OAuth mode omits the auth-key Secret dependency and accepts an extended bo
   assert.equal(c.env.find(e => e.name === 'TS_BOOT_TIMEOUT').value,'90s');
   assert.ok(!docs.some(d => d.kind === 'Secret'));
 });
-test('default image matches the pinned v1.104.7 app version', () => {
-  assert.equal(container(render()).image, 'tailscale/tailscale:v1.104.7');
+test('default image matches the pinned v1.106.4 app version', () => {
+  assert.equal(container(render()).image, 'tailscale/tailscale:v1.106.4');
+});
+test('default probes use the containerboot liveness and readiness endpoints', () => {
+  const c = container(render());
+  assert.equal(c.env.find(e => e.name === 'TS_ENABLE_HEALTH_CHECK').value, 'true');
+  assert.equal(c.livenessProbe.httpGet.path, '/livez');
+  assert.equal(c.readinessProbe.httpGet.path, '/readyz');
+  assert.equal(c.livenessProbe.httpGet.port, 'http');
 });
