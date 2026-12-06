@@ -13,7 +13,7 @@ test('AdGuard Home Sync deploys nothing until an origin and a replica are set', 
 test('AdGuard Home Sync maps origin, replicas and logins to upstream environment variables', () => {
   const docs = render('adguardhome-sync', [...configured, 'sync.replicas[1].url=http://192.168.1.4', 'credentials.secretName=logins']);
   const c = container(docs, 'adguardhome-sync');
-  assert.equal(c.image, 'ghcr.io/bakito/adguardhome-sync:v0.10.1');
+  assert.equal(c.image, 'ghcr.io/bakito/adguardhome-sync:v0.10.2');
   assert.deepEqual(c.args, ['run']);
   assert.equal(value(c, 'ORIGIN_URL'), 'http://adguard-home:3000');
   assert.equal(value(c, 'REPLICA1_URL'), 'http://192.168.1.3');

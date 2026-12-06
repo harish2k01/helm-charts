@@ -10,7 +10,7 @@
       "additionalProperties": true,
       "properties": {
         "repository": {"type": "string", "default": "ghcr.io/bakito/adguardhome-sync", "description": "Container image repository"},
-        "tag": {"type": "string", "default": "v0.10.1", "description": "Pinned image tag; empty uses appVersion"},
+        "tag": {"type": "string", "default": "v0.10.2", "description": "Pinned image tag; empty uses appVersion"},
         "pullPolicy": {"type": "string", "enum": ["Always", "IfNotPresent", "Never"], "default": "IfNotPresent", "description": "Image pull policy"}
       }
     },
