@@ -29,7 +29,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy.",
-          "default": "v2.8.0"
+          "default": "v2.9.1"
         },
         "pullPolicy": {
           "type": "string",
