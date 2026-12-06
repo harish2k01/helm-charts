@@ -18,7 +18,7 @@ helm install homepage harish2k01/homepage
 ## Install From OCI
 
 ```bash
-helm install homepage oci://ghcr.io/harish2k01/helm-charts/homepage --version 0.4.0
+helm install homepage oci://ghcr.io/harish2k01/helm-charts/homepage --version 0.4.1
 ```
 
 ## Web UI Access
@@ -124,7 +124,7 @@ persistence:
 | `replicaCount` | int | `1` | Number of Homepage replicas |
 | `image.repository` | string | `ghcr.io/gethomepage/homepage` | Container image repository |
 | `strategy` | object | `{}` | Deployment strategy; empty selects Recreate when `persistence.config.enabled` |
-| `image.tag` | string | `v2.8.0` | Container image tag |
+| `image.tag` | string | `v2.9.1` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `serviceAccount.create` | bool | `true` | Create a ServiceAccount |
 | `serviceAccount.automount` | bool | `true` | Automount the ServiceAccount token |

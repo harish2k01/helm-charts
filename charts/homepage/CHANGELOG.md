@@ -1,5 +1,19 @@
 # Upgrade notes
 
+## 0.4.1 — Homepage 2.9.1
+
+Homepage 2.8.0 → 2.9.1 ([2.9.0 release notes](https://github.com/gethomepage/homepage/releases/tag/v2.9.0), [2.9.1 release notes](https://github.com/gethomepage/homepage/releases/tag/v2.9.1), [source comparison](https://github.com/gethomepage/homepage/compare/v2.8.0...v2.9.1)).
+
+### Application changes
+
+- 2.9.0: Arcane v3 API support ([#7359](https://github.com/gethomepage/homepage/pull/7359)); fixes for qBittorrent seeding counts, iCal recurrence rules and Beszel re-login after an expired token; Next.js 16.4.5 and `@kubernetes/client-node` 2.0.2.
+- 2.9.1: selfh.st fallback for removed Dashicons icons ([#7426](https://github.com/gethomepage/homepage/pull/7426)).
+- No changes to the port, `/app/config`, health endpoint or environment variables.
+
+### Chart changes
+
+Image and metadata update only.
+
 ## 0.4.0 — Homepage 2.8.0
 
 Homepage 2.7.0 → 2.8.0 ([release notes](https://github.com/gethomepage/homepage/releases/tag/v2.8.0), [source comparison](https://github.com/gethomepage/homepage/compare/v2.7.0...v2.8.0)).
