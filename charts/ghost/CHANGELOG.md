@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.10
+
+### Application changes
+
+Ghost 6.81.2 → 6.84.0 ([6.82.0](https://github.com/TryGhost/Ghost/releases/tag/v6.82.0), [6.83.0](https://github.com/TryGhost/Ghost/releases/tag/v6.83.0), [6.84.0](https://github.com/TryGhost/Ghost/releases/tag/v6.84.0)):
+
+- Security: the staff session is rotated when a device is verified; Node.js is updated to the December security releases.
+- New: member segments for emailing posts, up to four images in social web notes and replies, a "label added" automation trigger, changeable delivery details for scheduled gifts, editor presence and the editor lease.
+- Unknown API routes now always return 404, and API responses no longer vary on `Accept-Version`. Integrations that relied on other status codes for unknown routes should be checked.
+- Fixes for milestone emails, bulk unpublish, duplicate members with spaces around their email, Stripe donations, tag search ordering and subscriptions after a 3D Secure plan change.
+
+The database requirements, content path, port and environment variables are unchanged. Ghost runs its database migrations on start; back up the database before upgrading.
+
 ## 0.3.9
 
 ### Chart changes

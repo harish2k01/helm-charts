@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.3
+
+### Application changes
+
+Syncthing [2.1.7 → 2.2.0](https://github.com/syncthing/syncthing/releases/tag/v2.2.0):
+
+- **Security:** a trusted peer device could craft requests to receive block data recently sent to a different peer and folder, bypassing folder separation. Upgrading is recommended.
+- Files that are invalid on remote devices are no longer reported as available.
+- New maximum-size setting for the trash can and simple file versioners (configured per folder in the GUI).
+- `syncthing browse` can open the GUI with a one-time token.
+
+Configuration, ports, data paths and the container entrypoint are unchanged.
+
 ## 0.3.2
 
 ### Chart changes
