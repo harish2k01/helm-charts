@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.2
+
+### Application changes
+
+AdGuard Home [v1.0.1 → v1.0.2](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.2) is a security and bug-fix release:
+
+- Fixes an easily triggered panic and adds stronger protection against similar crashes ([GHSA-8xv2-p3c9-j63f](https://github.com/AdguardTeam/golibs/security/advisories/GHSA-8xv2-p3c9-j63f)).
+- Fixes request statistics in parallel mode when a `SERVFAIL` is received, and sets the TLS handshake timeout for HTTPS upstreams.
+
+Configuration format, ports, data paths and the image entrypoint are unchanged.
+
 ## 0.3.1
 
 ### Chart changes
