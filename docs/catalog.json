@@ -4,8 +4,8 @@
       "name": "AdGuard Home",
       "slug": "adguard-home",
       "category": "Network",
-      "version": "0.3.1",
-      "appVersion": "v1.0.1",
+      "version": "0.3.2",
+      "appVersion": "v1.0.2",
       "description": "Deploys AdGuard Home DNS filtering on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png"
     },
@@ -58,7 +58,7 @@
       "name": "Firefly III",
       "slug": "firefly-iii",
       "category": "Finance",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "appVersion": "version-6.6.6",
       "description": "A Helm chart for deploying Firefly III with PostgreSQL",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/firefly-iii.png"
@@ -76,8 +76,8 @@
       "name": "Ghost",
       "slug": "ghost",
       "category": "Publishing",
-      "version": "0.3.9",
-      "appVersion": "6.81.2-alpine",
+      "version": "0.3.10",
+      "appVersion": "6.84.0-alpine",
       "description": "Deploys Ghost publishing platform on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png"
     },
@@ -85,8 +85,8 @@
       "name": "Homepage",
       "slug": "homepage",
       "category": "Dashboard",
-      "version": "0.4.1",
-      "appVersion": "2.9.1",
+      "version": "0.4.2",
+      "appVersion": "2.10.0",
       "description": "Deploys Homepage dashboard on Kubernetes.",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/homepage.png"
     },
@@ -229,8 +229,8 @@
       "name": "Syncthing",
       "slug": "syncthing",
       "category": "Storage",
-      "version": "0.3.2",
-      "appVersion": "2.1.7",
+      "version": "0.3.3",
+      "appVersion": "2.2.0",
       "description": "Deploys Syncthing continuous file synchronization on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/syncthing.png"
     },
@@ -238,8 +238,8 @@
       "name": "Tailscale",
       "slug": "tailscale",
       "category": "Network",
-      "version": "0.2.0",
-      "appVersion": "v1.106.4",
+      "version": "0.2.1",
+      "appVersion": "v1.106.6",
       "description": "Deploys Tailscale as a Kubernetes subnet router and exit node",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/tailscale.png"
     },
