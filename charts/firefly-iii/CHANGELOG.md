@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+### Chart changes
+
+- The cron helper image is now `curlimages/curl:8.24.0` (from 8.23.0, [release notes](https://github.com/curl/curl/releases/tag/curl-8_24_0)). The CronJob runs the same `curl --fail --silent --show-error` request against the Firefly III cron endpoint, so behaviour is unchanged. The Firefly III application version is unchanged.
+
 ## 0.3.1
 
 ### Chart changes
