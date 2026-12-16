@@ -1,5 +1,17 @@
 # Upgrade notes
 
+## 0.4.2 — Homepage 2.10.0
+
+### Application changes
+
+Homepage [2.9.1 → 2.10.0](https://github.com/gethomepage/homepage/releases/tag/v2.10.0):
+
+- The Glances widget supports the Glances v5 API.
+- Quick launch search also matches service abbreviations.
+- The Minecraft widget shows latency, and the RomM widget supports authentication.
+
+Configuration files, environment variables, the port and the config path are unchanged.
+
 ## 0.4.1 — Homepage 2.9.1
 
 Homepage 2.8.0 → 2.9.1 ([2.9.0 release notes](https://github.com/gethomepage/homepage/releases/tag/v2.9.0), [2.9.1 release notes](https://github.com/gethomepage/homepage/releases/tag/v2.9.1), [source comparison](https://github.com/gethomepage/homepage/compare/v2.8.0...v2.9.1)).
