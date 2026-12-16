@@ -357,7 +357,7 @@
             "tag": {
               "type": "string",
               "description": "Container image tag.",
-              "default": "8.23.0"
+              "default": "8.24.0"
             }
           }
         },

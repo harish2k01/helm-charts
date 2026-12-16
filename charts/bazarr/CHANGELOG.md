@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.2
+
+### Application changes
+
+Bazarr [1.6.2 → 1.6.3](https://github.com/morpheus65535/bazarr/releases/tag/v1.6.3) (LinuxServer image [1.6.3-ls377](https://github.com/linuxserver/docker-bazarr/releases/tag/v1.6.3-ls377), no wrapper changes):
+
+- Security: fixes in authentication, subtitle tools, backup and updates; form login sessions can now be revoked server-side; API keys are masked fully in logs.
+- New optional Host header allowlist (`general.allowed_hosts`, under Settings → General) against DNS rebinding. It is empty by default, which keeps accepting any host name. If you fill it in, include the host names you reach Bazarr through (for example your Ingress or HTTPRoute host).
+- Socket.IO behind an HTTPS reverse proxy now trusts forwarded headers from the configured Trusted Networks.
+- New native OpenID Connect login, an OpenAI-compatible translator with fallback, LAPSE as a sync engine, enhanced language profiles, and the AltyaziDB provider. Gestdown is renamed to Subvault (migrated automatically); Subs4Free and Subs4Series are removed.
+- Many provider, translator, embedded-subtitle and sync fixes.
+
+Ports and the `/config` path are unchanged. New optional environment variables `NO_SIGNALR` and `BAZARR_OIDC_CLIENT_SECRET` are documented as commented examples in `values.yaml` and in CONFIGURATION.md.
+
 ## 0.4.1
 
 ### Chart changes

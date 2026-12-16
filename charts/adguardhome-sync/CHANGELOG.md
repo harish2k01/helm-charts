@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.3
+
+### Application changes
+
+adguardhome-sync [v0.10.2 → v0.10.3](https://github.com/bakito/adguardhome-sync/releases/tag/v0.10.3):
+
+- DHCP static lease updates are applied before additions, avoiding conflicts when a lease moves.
+- `--api-dark-mode` is registered as a boolean flag.
+- Release artifacts carry SLSA attestations; dependency updates.
+
+Configuration, environment variables, the API port and the entrypoint are unchanged.
+
 ## 0.2.2
 
 ### Application changes
