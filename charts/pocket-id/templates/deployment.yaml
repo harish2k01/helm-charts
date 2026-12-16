@@ -98,22 +98,55 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- if or .Values.persistence.data.enabled .Values.extraVolumeMounts }}
+          {{- if or .Values.persistence.data.enabled .Values.persistence.cache.enabled .Values.persistence.tmp.enabled .Values.extraVolumeMounts }}
           volumeMounts:
             {{- if .Values.persistence.data.enabled }}
             - name: data
               mountPath: {{ .Values.persistence.data.mountPath }}
             {{- end }}
+            {{- if .Values.persistence.cache.enabled }}
+            - name: cache
+              mountPath: {{ .Values.persistence.cache.mountPath }}
+            {{- end }}
+            {{- if .Values.persistence.tmp.enabled }}
+            - name: tmp
+              mountPath: {{ .Values.persistence.tmp.mountPath }}
+            {{- end }}
             {{- with .Values.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
           {{- end }}
-      {{- if or .Values.persistence.data.enabled .Values.extraVolumes }}
+      {{- if or .Values.persistence.data.enabled .Values.persistence.cache.enabled .Values.persistence.tmp.enabled .Values.extraVolumes }}
       volumes:
         {{- if .Values.persistence.data.enabled }}
         - name: data
           persistentVolumeClaim:
             claimName: {{ default (include "pocket-id.fullname" .) .Values.persistence.data.existingClaim }}
+        {{- end }}
+        {{- with .Values.persistence.cache }}
+        {{- if .enabled }}
+        - name: cache
+          {{- if .existingClaim }}
+          persistentVolumeClaim:
+            claimName: {{ .existingClaim }}
+          {{- else }}
+          emptyDir:
+            {{- if .sizeLimit }}
+            sizeLimit: {{ .sizeLimit }}
+            {{- else }} {}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- end }}
+        {{- with .Values.persistence.tmp }}
+        {{- if .enabled }}
+        - name: tmp
+          emptyDir:
+            {{- if .sizeLimit }}
+            sizeLimit: {{ .sizeLimit }}
+            {{- else }} {}
+            {{- end }}
+        {{- end }}
         {{- end }}
         {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}

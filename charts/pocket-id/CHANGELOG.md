@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.4.0
+
+### Application changes
+
+Pocket ID v2.19.3 → v3.1.0 ([v3.0.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.0.0), [v3.1.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.1.0), [upgrade guide](https://pocket-id.org/docs/setup/upgrade-to-v3)). This is a major release with a redesigned UI, reviewable and revocable sessions, a built-in MCP server, encrypted secret settings and many security fixes. **There is no rollback to v2 except restoring a backup.** See "Upgrading from Pocket ID v2" in the README before upgrading.
+
+- On first start v3 downloads its one-time upgrade tool from GitHub, verifies it and upgrades the database. The pod needs outbound HTTPS for that, and stays unready (503) until it finishes.
+- The image is now distroless, runs as UID/GID 65532 and no longer changes file owners. `PUID`/`PGID` are removed.
+- New `/app/cache` folder for files that can be downloaded or rendered again; it must allow running programs. New `francis.db` next to `pocket-id.db` in `/app/data`.
+- Renamed variables: `AUTO_CREATE_OIDC_CLIENT_SECRET` → `AUTO_CREATE_CLIENT_SECRET`, `EMAIL_VERIFICATION_ENABLED` → `EMAIL_VERIFICATION`, `EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED` → `EMAIL_LOGIN_CODES`. Removed: `ACCENT_COLOR`, `EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED`, and the email notification variables that became user preferences. `DB_CONNECTION_STRING` for SQLite is a folder.
+- App-setting variables now always override the UI. `SMTP_ENABLED` must be set with `UI_CONFIG_DISABLED=true`. Insecure `http://` callback URLs are refused unless `ALLOW_INSECURE_CALLBACK_URLS=true`. Admin API paths moved under `/api/admin/`.
+- v3.1.0 adds application images and the title font from files (`LOGO_LIGHT_PATH`, `FONT_PATH` and others) and dismissible reminders.
+
+### Chart changes
+
+- `podSecurityContext` defaults to `runAsNonRoot`, UID/GID 65532, `fsGroup: 65532` with `fsGroupChangePolicy: OnRootMismatch`, and the `RuntimeDefault` seccomp profile, so existing v2 data (owned by 1000:1000) becomes writable for v3 on the first start. `securityContext` defaults to a read-only root filesystem, no privilege escalation and no capabilities.
+- New `persistence.cache` (emptyDir at `/app/cache`, or an existing claim) and `persistence.tmp` (emptyDir at `/tmp`).
+- Probes use HTTP: startup and liveness on `/livez`, which answers during migrations, and readiness on `/healthz`. They replace the `pocket-id healthcheck` exec probes.
+- `env.PUID` and `env.PGID` are removed. The commented environment examples follow the v3 source: new process settings (cache path, S3, file-based images and font, audit log streaming, frame ancestors, FIDO metadata URLs) and app settings (`APPEARANCE`, `ENABLED_FEATURES`, `DEVICE_LOGIN_ENABLED`, `EMAIL_LOGIN_CODES`, `SMTP_ENABLED`, `WEBAUTHN_ATTESTATION` and others); removed names are dropped.
+- If you override `podSecurityContext`, `securityContext` or the probes, review your values against the new defaults.
+
 ## 0.3.4
 
 ### Chart changes

@@ -23,7 +23,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy.",
-          "default": "v2.19.3"
+          "default": "v3.1.0"
         },
         "pullPolicy": {
           "type": "string",
@@ -62,15 +62,34 @@
     },
     "podSecurityContext": {
       "type": "object",
-      "description": "Pod-level security context applied to all containers in the pod.",
+      "description": "Pod-level security context. Pocket ID v3 runs as UID/GID 65532; fsGroup grants that group write access to the data volume.",
       "additionalProperties": true,
-      "properties": {}
+      "properties": {},
+      "default": {
+        "runAsNonRoot": true,
+        "runAsUser": 65532,
+        "runAsGroup": 65532,
+        "fsGroup": 65532,
+        "fsGroupChangePolicy": "OnRootMismatch",
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      }
     },
     "securityContext": {
       "type": "object",
-      "description": "Container-level security context for the main application container.",
+      "description": "Container-level security context. The chart mounts every path Pocket ID writes to, so the root filesystem can be read-only.",
       "additionalProperties": true,
-      "properties": {}
+      "properties": {},
+      "default": {
+        "allowPrivilegeEscalation": false,
+        "readOnlyRootFilesystem": true,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        }
+      }
     },
     "env": {
       "type": "object",
@@ -86,16 +105,6 @@
           "type": "string",
           "description": "Trust proxy headers from false/true or a comma-separated list of IPs/CIDRs. Prefer an explicit proxy list.",
           "default": "false"
-        },
-        "PUID": {
-          "type": "string",
-          "description": "User ID used by the container process for mounted files.",
-          "default": "1000"
-        },
-        "PGID": {
-          "type": "string",
-          "description": "Group ID used by the container process for mounted files.",
-          "default": "1000"
         },
         "TZ": {
           "type": "string",
@@ -273,6 +282,55 @@
               "default": ""
             }
           }
+        },
+        "cache": {
+          "type": "object",
+          "description": "Cache folder for files Pocket ID can download or render again (GeoLite database, default profile pictures, the v2 to v3 upgrade tool). Needs no backup; must allow running programs.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Mount a cache volume at mountPath.",
+              "default": true
+            },
+            "mountPath": {
+              "type": "string",
+              "description": "Container path of the cache folder (Pocket ID CACHE_PATH defaults to /app/cache).",
+              "default": "/app/cache"
+            },
+            "existingClaim": {
+              "type": "string",
+              "description": "Existing PersistentVolumeClaim to keep the cache across restarts; empty uses an emptyDir.",
+              "default": ""
+            },
+            "sizeLimit": {
+              "type": "string",
+              "description": "Optional emptyDir size limit, such as 1Gi.",
+              "default": ""
+            }
+          }
+        },
+        "tmp": {
+          "type": "object",
+          "description": "Scratch space at /tmp, needed with a read-only root filesystem.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Mount an emptyDir at mountPath.",
+              "default": true
+            },
+            "mountPath": {
+              "type": "string",
+              "description": "Container path of the scratch volume.",
+              "default": "/tmp"
+            },
+            "sizeLimit": {
+              "type": "string",
+              "description": "Optional emptyDir size limit, such as 256Mi.",
+              "default": ""
+            }
+          }
         }
       }
     },
@@ -333,13 +391,31 @@
       "type": "object",
       "description": "Kubernetes liveness probe used to restart the container when it becomes unhealthy.",
       "additionalProperties": true,
-      "properties": {}
+      "properties": {},
+      "default": {
+        "httpGet": {
+          "path": "/livez",
+          "port": "http"
+        },
+        "periodSeconds": 30,
+        "timeoutSeconds": 5,
+        "failureThreshold": 3
+      }
     },
     "readinessProbe": {
       "type": "object",
       "description": "Kubernetes readiness probe used to decide when the pod can receive traffic.",
       "additionalProperties": true,
-      "properties": {}
+      "properties": {},
+      "default": {
+        "httpGet": {
+          "path": "/healthz",
+          "port": "http"
+        },
+        "periodSeconds": 10,
+        "timeoutSeconds": 5,
+        "failureThreshold": 3
+      }
     },
     "nodeSelector": {
       "type": "object",
@@ -361,18 +437,16 @@
     },
     "startupProbe": {
       "type": "object",
-      "description": "Binary healthcheck budget for initial database/actor migrations.",
+      "description": "Startup probe; /livez answers during the first-start v2 to v3 database upgrade and other migrations.",
       "additionalProperties": true,
       "default": {
-        "exec": {
-          "command": [
-            "/app/pocket-id",
-            "healthcheck"
-          ]
+        "httpGet": {
+          "path": "/livez",
+          "port": "http"
         },
-        "periodSeconds": 10,
+        "periodSeconds": 5,
         "timeoutSeconds": 5,
-        "failureThreshold": 120
+        "failureThreshold": 60
       }
     },
     "httpRoutes": {

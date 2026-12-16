@@ -20,7 +20,7 @@ helm install pocket-id harish2k01/pocket-id
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.3.4
+helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.4.0
 ```
 
 ## Required Configuration
@@ -112,18 +112,34 @@ persistence:
     existingClaim: pocket-id-data
 ```
 
+The SQLite databases (`pocket-id.db` and, since v3, `francis.db`) and uploads live in `/app/data`; back up the whole folder while Pocket ID is stopped. Keep it on block storage: Pocket ID warns that NFS, SMB and FUSE mounts can corrupt SQLite.
+
+`/app/cache` holds files Pocket ID can download or render again and is an emptyDir by default. It must allow running programs, because the v2 → v3 upgrade tool runs from it. `/tmp` is an emptyDir because the root filesystem is read-only.
+
+## Upgrading from Pocket ID v2
+
+Chart 0.4.0 moves to Pocket ID v3, which cannot be rolled back except by restoring a backup. Read the [upstream upgrade guide](https://pocket-id.org/docs/setup/upgrade-to-v3) first.
+
+1. **Back up `/app/data`** (scale the Deployment to 0 and copy the volume) and keep the same `ENCRYPTION_KEY`; v3 re-encrypts stored secrets with it.
+2. **File owner:** v3 runs as UID/GID 65532 and no longer changes file owners. The default `podSecurityContext.fsGroup: 65532` lets Kubernetes give that group write access to data written by v2 (as 1000:1000) on the first start. Volumes that ignore `fsGroup` (some hostPath or NFS setups) need `chown -R 65532:65532` first, or set `runAsUser`, `runAsGroup` and `fsGroup` to `1000` to keep the old owner.
+3. **First start:** v3 downloads the one-time upgrade tool from GitHub, checks its checksum and upgrades the database. The pod needs outbound HTTPS to GitHub (or mount the tool for offline clusters, see the guide). Until it finishes, `/healthz` returns 503 and the pod stays unready; `/livez` keeps liveness green, so the upgrade is not interrupted.
+4. **Environment variables:** `PUID`/`PGID` are removed (this chart no longer sets them). Renamed: `AUTO_CREATE_OIDC_CLIENT_SECRET` → `AUTO_CREATE_CLIENT_SECRET`, `EMAIL_VERIFICATION_ENABLED` → `EMAIL_VERIFICATION`, `EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED` → `EMAIL_LOGIN_CODES`. Removed: `ACCENT_COLOR` and `EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED`; `EMAIL_LOGIN_NOTIFICATION_MODE`, `EMAIL_LOGIN_NOTIFICATION_ENABLED` and `EMAIL_API_KEY_EXPIRATION_ENABLED` become user preferences (leave them set for the first start so the choice carries over, then remove them). `DB_CONNECTION_STRING` for SQLite now names a folder (`data`), not a file.
+5. **Settings from env:** every app-setting variable that is set now always wins over the UI and locks that field, even without `UI_CONFIG_DISABLED`. Remove any you do not mean to pin. With `UI_CONFIG_DISABLED=true`, set `SMTP_ENABLED=true` explicitly if you send email.
+6. **Callbacks and API:** plain `http://` callback URLs to non-loopback hosts are refused unless `ALLOW_INSECURE_CALLBACK_URLS=true`. Admin API paths moved under `/api/admin/`; sign-in endpoints such as `/api/oidc/token` are unchanged.
+7. After the first start, check the log for `Upgraded to Pocket ID v3` and for accounts that share an email address apart from letter case.
+
 ## Values
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Pocket ID replicas |
 | `image.repository` | string | `ghcr.io/pocket-id/pocket-id` | Container image repository |
-| `image.tag` | string | `v2.19.3` | Container image tag |
+| `image.tag` | string | `v3.1.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
+| `podSecurityContext` | object | `{runAsNonRoot: true, runAsUser: 65532, runAsGroup: 65532, fsGroup: 65532, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}` | Pod security context; Pocket ID v3 runs as 65532 |
+| `securityContext` | object | `{allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}` | Container security context |
 | `env.APP_URL` | string | `http://localhost:1411` | Public URL where users access Pocket ID |
 | `env.TRUST_PROXY` | string | `false` | Trust reverse proxy forwarding headers |
-| `env.PUID` | string | `1000` | Container user ID for mounted files |
-| `env.PGID` | string | `1000` | Container group ID for mounted files |
 | `env.TZ` | string | `Asia/Kolkata` | Container timezone |
 | `env.ANALYTICS_DISABLED` | string | `false` | Disable analytics heartbeat |
 | `env.VERSION_CHECK_DISABLED` | string | `false` | Disable automatic version checks |
@@ -142,18 +158,26 @@ persistence:
 | `persistence.data.existingClaim` | string | `""` | Existing PVC for `/app/data` |
 | `persistence.data.size` | string | `5Gi` | App data PVC size |
 | `persistence.data.storageClassName` | string | `""` | App data PVC storage class |
+| `persistence.cache.enabled` | bool | `true` | Mount a cache volume at `/app/cache` |
+| `persistence.cache.existingClaim` | string | `""` | Existing PVC for the cache; empty uses an emptyDir |
+| `persistence.cache.sizeLimit` | string | `""` | Optional emptyDir size limit |
+| `persistence.tmp.enabled` | bool | `true` | Mount an emptyDir at `/tmp` (the root filesystem is read-only) |
+| `persistence.tmp.sizeLimit` | string | `""` | Optional emptyDir size limit |
 | `extraVolumes` | list | `[]` | Additional pod volumes |
 | `extraVolumeMounts` | list | `[]` | Additional container volume mounts |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `resources` | object | `{}` | Container resource requests and limits |
+| `startupProbe` | object | HTTP `GET /livez`, every 5s, 60 failures | Startup probe; `/livez` answers during migrations |
+| `livenessProbe` | object | HTTP `GET /livez`, every 30s | Liveness probe |
+| `readinessProbe` | object | HTTP `GET /healthz`, every 10s | Readiness probe; `/healthz` answers once requests are served |
 | `nodeSelector` | object | `{}` | Pod node selector |
 | `tolerations` | list | `[]` | Pod tolerations |
 | `affinity` | object | `{}` | Pod affinity |
 
 ## Optional process and application configuration
 
-`values.yaml` lists commented process/runtime settings and UI-backed application settings from the exact target source. Keep UI-backed examples commented to preserve settings stored in the database. Use `env` for non-secret settings, `envFrom` for existing Secret/ConfigMap sources, and `secretEnv.existingSecret.keys` for individual Secret key mappings. TLS file paths and projected JWT files use `extraVolumes` and `extraVolumeMounts`. The public Service exposes only the OIDC/web listener; configure the embedded actor or experimental external runtime separately. See [CHANGELOG.md](CHANGELOG.md) for compatibility and migration details.
+`values.yaml` lists commented process/runtime settings and UI-backed application settings from the exact target source. Keep UI-backed examples commented to preserve settings stored in the database. Use `env` for non-secret settings, `envFrom` for existing Secret/ConfigMap sources, and `secretEnv.existingSecret.keys` for individual Secret key mappings. TLS file paths and projected JWT files use `extraVolumes` and `extraVolumeMounts`. The public Service exposes only the OIDC/web listener; high availability (`HA_ENABLED`, UDP port 1414) needs a shared database and file backend, which this single-replica SQLite chart does not set up. See [CHANGELOG.md](CHANGELOG.md) for compatibility and migration details.
 
 ## Multiple HTTPRoutes
 
