@@ -23,7 +23,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy. Pin this for repeatable installs.",
-          "default": "v1.0.1"
+          "default": "v1.0.2"
         },
         "pullPolicy": {
           "type": "string",
