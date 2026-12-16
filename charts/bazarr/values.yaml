@@ -57,6 +57,11 @@ env:
   # NO_UPDATE: "true"
   # Disables CLI parsing; leave unset with the LinuxServer startup command Upstream default: false.
   # NO_CLI: "false"
+  # Disable the SignalR connections to Sonarr and Radarr (Bazarr then relies on scheduled syncs) Upstream default: false.
+  # NO_SIGNALR: "true"
+  # OIDC client secret when Settings → General → OIDC is used without a secret file Upstream default: empty.
+  # Secret value: supply using envFrom or a mounted Secret, not plaintext values.
+  # BAZARR_OIDC_CLIENT_SECRET: ""
 
   # Optional LinuxServer image extensions; use trusted mods only (executes code).
   # DOCKER_MODS: ""
