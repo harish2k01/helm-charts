@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.1
+
+### Application changes
+
+Tailscale v1.106.4 → v1.106.6 ([changelog](https://tailscale.com/changelog)):
+
+- v1.106.5: the container image moves to Alpine 3.24 for several base-image CVE fixes; fixes a node acting as a connector without enforcing Tailnet Lock signing checks; `tailscale status --json` reports the post-quantum protocol of recent peer connections.
+- v1.106.6: fixes MagicSock reporting an error on IPv4-only networks.
+
+`TS_*` environment variables, the `/livez` and `/readyz` health endpoints and state storage are unchanged.
+
 ## 0.2.0
 
 ### Application changes
