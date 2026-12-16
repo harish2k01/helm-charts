@@ -17,37 +17,62 @@ fullnameOverride: ""
 podAnnotations: {}
 podLabels: {}
 
-# Set pod-level security defaults when your cluster policy requires them.
-podSecurityContext: {}
+# Pod-level security defaults. Pocket ID v3 runs as UID/GID 65532 and no longer
+# changes file owners itself. fsGroup lets Kubernetes give that group write access
+# to the data volume, including data written by Pocket ID v2 as 1000:1000; it only
+# re-walks the volume when the volume root has a different group. To keep the v2
+# owner instead, set runAsUser/runAsGroup/fsGroup to 1000.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  fsGroup: 65532
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
 
-# Container security context for the Pocket ID process.
-securityContext: {}
+# Container security context. Pocket ID only writes to /app/data, /app/cache and
+# /tmp, which the chart mounts, so the root filesystem can stay read-only.
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
 
 # Non-secret Pocket ID configuration. Set APP_URL to the public HTTPS URL used by
 # browsers; WebAuthn/passkeys require a secure context outside localhost.
 env:
   APP_URL: http://localhost:1411
   TRUST_PROXY: "false"
-  PUID: "1000"
-  PGID: "1000"
   TZ: Asia/Kolkata
   ANALYTICS_DISABLED: "false"
   VERSION_CHECK_DISABLED: "false"
-  # Optional process settings from the exact target env_config.go.
-  # These are examples, not active defaults. Coordinate HOST/PORT with Service/probes.
+  # Optional process settings from the target env_config.go. These are examples,
+  # not active defaults. Coordinate HOST/PORT with the Service and probes.
   # TRUST_PROXY accepts false, true, or a comma-separated list of proxy IPs/CIDRs.
   # PROXY_PROTOCOL is separate and needs a proxy that sends the PROXY protocol.
+  # Since v3, plain http:// callback URLs to non-loopback hosts are refused unless
+  # ALLOW_INSECURE_CALLBACK_URLS is true.
   # APP_ENV: ""
   # PROXY_PROTOCOL: ""
   # TRUSTED_PLATFORM: ""
-  # AUDIT_LOG_RETENTION_DAYS: ""
+  # LOCAL_IPV6_RANGES: ""
   # ALLOW_DOWNGRADE: "false"
   # ALLOW_INSECURE_CALLBACK_URLS: "false"
+  # ALLOWED_FRAME_ANCESTORS: ""
   # INTERNAL_APP_URL: ""
   # UI_CONFIG_DISABLED: "false"
   # DISABLE_RATE_LIMITING: "false"
-  # FILE_BACKEND: ""
+  # FILE_BACKEND: filesystem # filesystem, database, s3, shared-filesystem
   # UPLOAD_PATH: ""
+  # CACHE_PATH: "" # defaults to cache, mounted at /app/cache by persistence.cache
+  # S3_BUCKET: ""
+  # S3_REGION: ""
+  # S3_ENDPOINT: ""
+  # S3_ACCESS_KEY_ID: ""
+  # S3_FORCE_PATH_STYLE: "false"
+  # S3_DISABLE_DEFAULT_INTEGRITY_CHECKS: "false"
   # PORT: ""
   # HOST: ""
   # UNIX_SOCKET: ""
@@ -59,46 +84,63 @@ env:
   # GEOLITE_DB_URL: ""
   # CLOUDFLARE_LOCATION_HEADERS: "false"
   # ICON_LIBRARY_URL: "disabled"
-  # ACTORS_PORT: "1414"
-  # ACTORS_HOST: "0.0.0.0"
-  # EXPERIMENTAL_FRANCIS_HOST: embedded
-  # EXPERIMENTAL_FRANCIS_HOST_JWT_FILE: ""
-  # LOG_LEVEL: info
-  # LOG_JSON: "false"
-  # LOG_QUERY_ARGS: "false"
-  # DISMISS_SQLITE_STORAGE_WARNING: ""
-
-  # Optional UI-backed settings from AppConfigModel. Setting these in env can
-  # override persisted UI choices; leave commented unless declaratively managed.
-  # APP_NAME: ""
-  # SESSION_DURATION: ""
-  # HOME_PAGE_URL: ""
-  # EMAILS_VERIFIED: ""
-  # ACCENT_COLOR: ""
-  # DISABLE_ANIMATIONS: ""
-  # ALLOW_OWN_ACCOUNT_EDIT: ""
-  # ALLOW_USER_SIGNUPS: ""
-  # SIGNUP_DEFAULT_USER_GROUP_IDS: ""
-  # SIGNUP_DEFAULT_CUSTOM_CLAIMS: ""
-  # REQUIRE_USER_EMAIL: ""
-  # SMTP_HOST: ""
-  # SMTP_PORT: ""
-  # SMTP_FROM: ""
-  # SMTP_USER: ""
-  # SMTP_TLS: ""
-  # SMTP_SKIP_CERT_VERIFY: ""
-  # EMAIL_LOGIN_NOTIFICATION_MODE: disabled # disabled, always, ipAndUserAgent, browserRecognition
-  # EMAIL_ONE_TIME_ACCESS_AS_UNAUTHENTICATED_ENABLED: ""
-  # EMAIL_ONE_TIME_ACCESS_AS_ADMIN_ENABLED: ""
-  # EMAIL_API_KEY_EXPIRATION_ENABLED: ""
-  # EMAIL_VERIFICATION: disabled # disabled, optional, required
+  # FIDO_MDS_URL: ""
+  # FIDO_CMDS_URL: ""
+  # Application images and title font loaded from files (mount them with extraVolumes).
+  # LOGO_LIGHT_PATH: ""
+  # LOGO_DARK_PATH: ""
+  # FAVICON_PATH: ""
+  # BACKGROUND_IMAGE_PATH: ""
+  # EMAIL_LOGO_PATH: ""
+  # DEFAULT_PROFILE_PICTURE_PATH: ""
+  # FONT_PATH: ""
+  # Stream audit log events to an external collector (key via secretEnv).
+  # AUDIT_LOG_RETENTION_DAYS: "90"
+  # AUDIT_LOG_STREAM_URL: ""
+  # AUDIT_LOG_STREAM_FORMAT: ""
+  # AUDIT_LOG_STREAM_AUTH_HEADER: ""
   # Outbound allowlists accept comma-separated hosts/IPs/CIDRs or private,loopback,none.
+  # OUTBOUND_ALLOWED_HOSTS_APPLICATION_IMAGE: ""
   # OUTBOUND_ALLOWED_HOSTS_CLIENT_LOGO: ""
   # OUTBOUND_ALLOWED_HOSTS_CLIENT_METADATA: ""
   # OUTBOUND_ALLOWED_HOSTS_SCIM: private,loopback
   # OUTBOUND_ALLOWED_HOSTS_BACKCHANNEL_LOGOUT: private,loopback
   # OUTBOUND_ALLOWED_HOSTS_FEDERATED_JWKS: private,loopback
   # OUTBOUND_ALLOWED_HOSTS_LDAP_PICTURE: ""
+  # LOG_LEVEL: info
+  # LOG_JSON: "false"
+  # LOG_QUERY_ARGS: "false"
+  # Set to exactly "I accept the risks" to hide the SQLite storage warning.
+  # DISMISS_SQLITE_STORAGE_WARNING: ""
+  # This chart runs one replica with SQLite on a ReadWriteOnce volume, so
+  # HA_ENABLED, CLUSTER_ADDRESS, CLUSTER_PORT and FRANCIS_* are not used.
+
+  # Optional app settings from the target appconfig model. Since v3 every variable
+  # that is set always wins over the UI and locks that field there, with or without
+  # UI_CONFIG_DISABLED. Leave commented unless you manage the setting declaratively.
+  # APP_NAME: ""
+  # APPEARANCE: ""
+  # SESSION_DURATION: ""
+  # HOME_PAGE_URL: ""
+  # ENABLED_FEATURES: ""
+  # DEVICE_LOGIN_ENABLED: ""
+  # ALLOW_OWN_ACCOUNT_EDIT: ""
+  # ALLOW_USER_SIGNUPS: ""
+  # SIGNUP_DEFAULT_USER_GROUP_IDS: ""
+  # SIGNUP_DEFAULT_CUSTOM_CLAIMS: ""
+  # REQUIRE_USER_EMAIL: ""
+  # EMAILS_VERIFIED: ""
+  # EMAIL_VERIFICATION: disabled # disabled, optional, required
+  # EMAIL_LOGIN_CODES: "" # enabled, disabled, optIn
+  # EMAIL_LOGIN_CODES_FOR_ADMINS: ""
+  # SMTP_ENABLED is required with UI_CONFIG_DISABLED=true and needs SMTP_HOST and SMTP_FROM.
+  # SMTP_ENABLED: "false"
+  # SMTP_HOST: ""
+  # SMTP_PORT: ""
+  # SMTP_FROM: ""
+  # SMTP_USER: ""
+  # SMTP_TLS: ""
+  # SMTP_SKIP_CERT_VERIFY: ""
   # LDAP_ENABLED: ""
   # LDAP_URL: ""
   # LDAP_BIND_DN: ""
@@ -106,12 +148,14 @@ env:
   # LDAP_USER_SEARCH_FILTER: ""
   # LDAP_USER_GROUP_SEARCH_FILTER: ""
   # LDAP_SKIP_CERT_VERIFY: ""
+  # LDAP_ALLOW_PROFILE_PICTURE_OVERRIDE: ""
   # LDAP_ATTRIBUTE_USER_UNIQUE_IDENTIFIER: ""
   # LDAP_ATTRIBUTE_USER_USERNAME: ""
   # LDAP_ATTRIBUTE_USER_EMAIL: ""
   # LDAP_ATTRIBUTE_USER_FIRST_NAME: ""
   # LDAP_ATTRIBUTE_USER_LAST_NAME: ""
   # LDAP_ATTRIBUTE_USER_DISPLAY_NAME: ""
+  # LDAP_ATTRIBUTE_USER_LANGUAGE: ""
   # LDAP_ATTRIBUTE_USER_PROFILE_PICTURE: ""
   # LDAP_ATTRIBUTE_GROUP_MEMBER: ""
   # LDAP_ATTRIBUTE_GROUP_UNIQUE_IDENTIFIER: ""
@@ -121,8 +165,9 @@ env:
   # WEBAUTHN_USER_VERIFICATION: ""
   # WEBAUTHN_ALLOW_SYNCED_PASSKEYS: ""
   # WEBAUTHN_AUTHENTICATOR_ATTACHMENT: ""
+  # WEBAUTHN_ATTESTATION: ""
   # CIMD_URL_ALLOWLIST: ""
-  # AUTO_CREATE_OIDC_CLIENT_SECRET: ""
+  # AUTO_CREATE_CLIENT_SECRET: ""
 
   # OpenTelemetry replaces removed METRICS_ENABLED and TRACING_ENABLED.
   # OTEL_METRICS_EXPORTER: otlp
@@ -195,6 +240,20 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+  # Files Pocket ID can download or render again (GeoLite database, default
+  # profile pictures, the one-time v2 → v3 upgrade tool). It needs no backup and
+  # must allow running programs, so it is an emptyDir by default. Set
+  # existingClaim to keep it across restarts.
+  cache:
+    enabled: true
+    mountPath: /app/cache
+    existingClaim: ""
+    sizeLimit: ""
+  # Scratch space, needed because the root filesystem is read-only.
+  tmp:
+    enabled: true
+    mountPath: /tmp
+    sizeLimit: ""
 
 # Advanced volume hooks for mounted key files, external databases, or custom CA
 # bundles that are not covered by first-class values.
@@ -269,31 +328,29 @@ httpRoutes:
 
 resources: {}
 
+# /livez answers as soon as the process runs, also during the first-start v2 → v3
+# database upgrade and other long migrations, so liveness never restarts it there.
+# /healthz answers once Pocket ID serves requests (it returns 503 while starting).
 startupProbe:
-  exec:
-    command:
-      - /app/pocket-id
-      - healthcheck
-  periodSeconds: 10
+  httpGet:
+    path: /livez
+    port: http
+  periodSeconds: 5
   timeoutSeconds: 5
-  failureThreshold: 120
+  failureThreshold: 60
 
 livenessProbe:
-  exec:
-    command:
-      - /app/pocket-id
-      - healthcheck
-  initialDelaySeconds: 20
+  httpGet:
+    path: /livez
+    port: http
   periodSeconds: 30
   timeoutSeconds: 5
   failureThreshold: 3
 
 readinessProbe:
-  exec:
-    command:
-      - /app/pocket-id
-      - healthcheck
-  initialDelaySeconds: 10
+  httpGet:
+    path: /healthz
+    port: http
   periodSeconds: 10
   timeoutSeconds: 5
   failureThreshold: 3
