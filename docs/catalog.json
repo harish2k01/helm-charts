@@ -4,8 +4,8 @@
       "name": "AdGuard Home",
       "slug": "adguard-home",
       "category": "Network",
-      "version": "0.3.1",
-      "appVersion": "v1.0.1",
+      "version": "0.3.2",
+      "appVersion": "v1.0.2",
       "description": "Deploys AdGuard Home DNS filtering on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png"
     },
@@ -229,8 +229,8 @@
       "name": "Syncthing",
       "slug": "syncthing",
       "category": "Storage",
-      "version": "0.3.2",
-      "appVersion": "2.1.7",
+      "version": "0.3.3",
+      "appVersion": "2.2.0",
       "description": "Deploys Syncthing continuous file synchronization on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/syncthing.png"
     },

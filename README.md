@@ -67,7 +67,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 
 | Chart | Chart Version | App Version | Category | Description |
 | --- | ---: | ---: | --- | --- |
-| [`adguard-home`](charts/adguard-home) | `0.3.1` | `v1.0.1` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
+| [`adguard-home`](charts/adguard-home) | `0.3.2` | `v1.0.2` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.2` | `v0.10.2` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.4.1` | `1.6.2` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
@@ -92,7 +92,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`seerr`](charts/seerr) | `0.4.1` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.4.1` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
 | [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.1` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
-| [`syncthing`](charts/syncthing) | `0.3.2` | `2.1.7` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
+| [`syncthing`](charts/syncthing) | `0.3.3` | `2.2.0` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
 | [`tailscale`](charts/tailscale) | `0.2.0` | `v1.106.4` | Network | Deploys Tailscale as a Kubernetes subnet router and exit node. |
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
