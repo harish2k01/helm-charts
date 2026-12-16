@@ -3,8 +3,8 @@ name: bazarr
 description: Deploys Bazarr subtitle automation on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/bazarr.png
-version: 0.4.1
-appVersion: "1.6.2"
+version: 0.4.2
+appVersion: "1.6.3"
 home: https://www.bazarr.media
 sources:
   - https://github.com/morpheus65535/bazarr
@@ -18,7 +18,7 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: bazarr
-      image: lscr.io/linuxserver/bazarr:1.6.2
+      image: lscr.io/linuxserver/bazarr:1.6.3
     - name: postgresql
       image: postgres:16-alpine
 maintainers:
