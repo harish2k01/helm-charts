@@ -387,6 +387,16 @@
       "changelogUrl": "https://github.com/firefly-iii/firefly-iii/releases"
     },
     {
+      "description": "Firefly III tags releases as version-X.Y.Z, which the default docker versioning cannot order; parse only full release tags.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "fireflyiii/core"
+      ],
+      "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
       "description": "Link profilarr image proposals to the application release history.",
       "matchDatasources": [
         "docker"
