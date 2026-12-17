@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.4.0
+
+### Application changes
+
+Firefly III moves from 6.6.6 to [6.7.20](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20). The 6.7 series ([6.7.0 release notes](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.0)) brings:
+
+- A new user interface: new AdminLTE layout, Blade templates instead of Twig, new transaction forms and Bootstrap Icons. The old v1 and experimental v2 layouts are gone, so `FIREFLY_III_LAYOUT` no longer has any effect.
+- The rule engine's expression engine is now off by default. Turn it on again under `/settings` if your rules use expressions.
+- Cron jobs now run per user. The chart's CronJob uses `STATIC_CRON_TOKEN`, which still runs recurring transactions, auto-budgets, exchange rates, bill reminders and webhooks for every user.
+- New features: an all-transactions view, category colours, grouped accounts and categories, a rule action that changes the transaction date, "payment processor" expense and revenue accounts, a dashboard Sankey chart and in-app release notes.
+- Many security fixes, among them MFA bypasses, rule actions that could run commands on the server, preference overwrites, search-based denial of service and an access token being written to the log in full. The web UI now refuses to start with the public example `APP_KEY` values from `.env.example`.
+- PostgreSQL fixes that matter for this chart: preferences with mixed-case names (for example the front-page accounts and the date range) now persist ([6.7.18](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.18), [6.7.20](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.20)).
+
+The container now runs PHP 8.6.0 (from 8.5.7) with a 512M PHP memory limit (from 256M) and larger OPcache settings. If you set a memory limit in `firefly.resources`, allow for the higher PHP limit. The user (`www-data`), port 8080 and the `/health` endpoint used by the probes are unchanged.
+
+### Database
+
+Firefly III runs its migrations when the new pod starts. The only schema change in this range adds a nullable `color` column to `categories`; the other migration changes only make existing migrations safe to re-run. PostgreSQL 16, used by the bundled `postgres` and default `cnpg` images, remains supported.
+
+Take a database dump before upgrading. Going back to 6.6.6 is not supported by Firefly III: to roll back, restore the dump together with the previous chart version.
+
+### Chart changes
+
+- Remove `FIREFLY_III_LAYOUT` from `firefly.env` and `IPINFO_TOKEN` from `firefly.secrets.inline`. Firefly III no longer reads either value. Values you set yourself are still rendered.
+- Document `CACHE_STORE`, the current name for the cache driver setting. `CACHE_DRIVER` keeps working and stays the chart default.
+
 ## 0.3.2
 
 ### Chart changes

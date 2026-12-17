@@ -13,7 +13,7 @@ deployment:
 image:
   repository: fireflyiii/core
   pullPolicy: IfNotPresent
-  tag: "version-6.6.6"
+  tag: "version-6.7.20"
 
 imagePullSecrets: []
 nameOverride: ""
@@ -252,6 +252,7 @@ firefly:
 
     # Cache and session drivers. The defaults use local files.
     # If you switch either driver to redis, configure the Redis values below.
+    # CACHE_STORE is the newer name for CACHE_DRIVER and wins when both are set.
     CACHE_DRIVER: file
     SESSION_DRIVER: file
 
@@ -315,7 +316,6 @@ firefly:
     PUSHER_ID: ""
     DEMO_USERNAME: ""
     DEMO_PASSWORD: ""
-    FIREFLY_III_LAYOUT: v1
 
     # Public URL used by Firefly III when generating links and redirects.
     # Set this to your external HTTPS URL when using Ingress or HTTPRoute.
@@ -352,10 +352,11 @@ firefly:
       SPARKPOST_SECRET: ""
       MAILERSEND_API_KEY: ""
       PASSPORT_PRIVATE_KEY: ""
-      IPINFO_TOKEN: ""
       PUSHER_SECRET: ""
 
   # Pod settings for the Firefly III application container.
+  # The image sets PHP_MEMORY_LIMIT=512M; keep any memory limit above that, or
+  # lower PHP_MEMORY_LIMIT in firefly.env to match.
   resources: {}
   podAnnotations: {}
   podSecurityContext: {}
