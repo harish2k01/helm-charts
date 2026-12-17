@@ -58,7 +58,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy. Pin this to a concrete version for repeatable installs and predictable upgrades.",
-          "default": "version-6.6.6"
+          "default": "version-6.7.20"
         }
       }
     },
@@ -481,7 +481,7 @@
             },
             "CACHE_DRIVER": {
               "type": "string",
-              "description": "Environment variable CACHE_DRIVER passed to the application container.",
+              "description": "Cache driver (file, redis, ...). CACHE_STORE is the newer name and takes precedence when both are set.",
               "default": "file"
             },
             "SESSION_DRIVER": {
@@ -709,11 +709,6 @@
               "description": "Environment variable DEMO_PASSWORD passed to the application container.",
               "default": ""
             },
-            "FIREFLY_III_LAYOUT": {
-              "type": "string",
-              "description": "Environment variable FIREFLY_III_LAYOUT passed to the application container.",
-              "default": "v1"
-            },
             "APP_URL": {
               "type": "string",
               "description": "Public URL used when the application generates links and redirects.",
@@ -794,11 +789,6 @@
                 "PASSPORT_PRIVATE_KEY": {
                   "type": "string",
                   "description": "Inline secret value for PASSPORT_PRIVATE_KEY. Prefer an existing Kubernetes Secret for production.",
-                  "default": ""
-                },
-                "IPINFO_TOKEN": {
-                  "type": "string",
-                  "description": "Inline secret value for IPINFO_TOKEN. Prefer an existing Kubernetes Secret for production.",
                   "default": ""
                 },
                 "PUSHER_SECRET": {

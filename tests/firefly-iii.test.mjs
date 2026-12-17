@@ -49,3 +49,20 @@ test('Firefly CloudNativePG default image tracks the bundled PostgreSQL major on
   const bundled=docs.find(d=>d.kind==='StatefulSet').spec.template.spec.containers[0].image.match(/:(\d+)/)[1];
   assert.equal(docs.find(d=>d.kind==='Cluster').spec.imageName,`ghcr.io/cloudnative-pg/postgresql:${bundled}-standard-trixie`);
 });
+test('Firefly 6.7 defaults drop settings the application no longer reads but keep user-supplied ones',()=>{
+  const docs=render('firefly-iii');
+  const cm=docs.find(d=>d.kind==='ConfigMap').data;
+  assert.equal('FIREFLY_III_LAYOUT' in cm,false);
+  assert.equal(cm.CACHE_DRIVER,'file');
+  assert.equal('IPINFO_TOKEN' in docs.find(d=>d.kind==='Secret').data,false);
+  assert.match(container(docs,'firefly-iii').image,/^fireflyiii\/core:version-6\.7\.\d+$/);
+  const custom=render('firefly-iii',['firefly.env.CACHE_STORE=redis','firefly.env.PHP_MEMORY_LIMIT=768M']).find(d=>d.kind==='ConfigMap').data;
+  assert.equal(custom.CACHE_STORE,'redis');
+  assert.equal(custom.PHP_MEMORY_LIMIT,'768M');
+});
+test('Firefly cron job calls the static-token endpoint that still runs jobs for every user',()=>{
+  const cron=render('firefly-iii').find(d=>d.kind==='CronJob');
+  const c=cron.spec.jobTemplate.spec.template.spec.containers[0];
+  assert.match(JSON.stringify([c.command,c.args]),/\/api\/v1\/cron\//);
+  assert.ok(JSON.stringify(c.env).includes('STATIC_CRON_TOKEN'));
+});
