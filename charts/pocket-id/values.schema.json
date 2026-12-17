@@ -23,7 +23,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy.",
-          "default": "v3.1.0"
+          "default": "v3.2.0"
         },
         "pullPolicy": {
           "type": "string",
