@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.11
+
+### Application changes
+
+Ghost [6.84.0 → 6.84.1](https://github.com/TryGhost/Ghost/releases/tag/v6.84.1) ([compare](https://github.com/TryGhost/Ghost/compare/v6.84.0...v6.84.1)): fixes for minor bugs. No configuration, database or content path changes.
+
 ## 0.3.10
 
 ### Application changes

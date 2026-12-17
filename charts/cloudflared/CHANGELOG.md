@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.5
+
+### Application changes
+
+2026.12.0 → 2026.12.1 ([RELEASE_NOTES](https://github.com/cloudflare/cloudflared/blob/2026.12.1/RELEASE_NOTES), [source diff](https://github.com/cloudflare/cloudflared/compare/2026.12.0...2026.12.1)):
+
+- TUN-11524/TUN-11525/TUN-11526: the connector bootstraps before connecting to the edge, rolled out through DNS at startup, with bounded retry delays. TUN-11510: it fetches a root CA for regionalization. TUN-11642: startup pre-checks use the bootstrap TLS settings and honour cancellation. If egress is restricted, keep DNS and HTTPS to the tunnel endpoints open as before.
+- TUN-11629: tunnel token parsing adjusted. TUN-11565: negotiated edge TLS algorithms are reported. TUN-11518: QUIC moves to Cloudflare's quic-go fork. `golang.org/x/net` updated; distroless base image refreshed (still `nonroot`).
+
+Flags, environment variables, the metrics port and the health endpoint are unchanged.
+
 ## 0.2.4
 
 ### Application changes

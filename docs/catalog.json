@@ -40,8 +40,8 @@
       "name": "Cloudflared",
       "slug": "cloudflared",
       "category": "Network",
-      "version": "0.2.4",
-      "appVersion": "2026.12.0",
+      "version": "0.2.5",
+      "appVersion": "2026.12.1",
       "description": "Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/cloudflare.png"
     },
@@ -76,8 +76,8 @@
       "name": "Ghost",
       "slug": "ghost",
       "category": "Publishing",
-      "version": "0.3.10",
-      "appVersion": "6.84.0-alpine",
+      "version": "0.3.11",
+      "appVersion": "6.84.1-alpine",
       "description": "Deploys Ghost publishing platform on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png"
     },

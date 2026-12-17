@@ -71,11 +71,11 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.3` | `v0.10.3` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.4.2` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
-| [`cloudflared`](charts/cloudflared) | `0.2.4` | `2026.12.0` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
+| [`cloudflared`](charts/cloudflared) | `0.2.5` | `2026.12.1` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
 | [`firefly-iii`](charts/firefly-iii) | `0.4.0` | `version-6.7.20` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
-| [`ghost`](charts/ghost) | `0.3.10` | `6.84.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
+| [`ghost`](charts/ghost) | `0.3.11` | `6.84.1-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.4.2` | `2.10.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
