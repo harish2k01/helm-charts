@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1
+
+### Application changes
+
+Pocket ID [v3.1.0 → v3.2.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.2.0):
+
+- Signing in without "stay signed in" now ends the session when the browser closes; SCIM can sync users without groups; My apps shows up to 12 apps as tiles.
+- Fixes: passkey registration in Firefox on Windows, the update banner only for newer releases, SCIM email type, rejected (not dropped) API access a client can't hold.
+
+No new environment variables, paths, ports, UID or probe changes. Upgrading from v2 still follows "Upgrading from Pocket ID v2" in the README.
+
 ## 0.4.0
 
 ### Application changes

@@ -17,7 +17,7 @@ test('Pocket ID single-replica RWO data uses Recreate so rollouts cannot deadloc
 });
 test('Pocket ID v3 runs as 65532 with fsGroup so v2 data stays writable, and no PUID/PGID',()=>{
   const docs=render('pocket-id');const pod=workload(docs,'pocket-id').spec.template.spec;const c=container(docs,'pocket-id');
-  assert.equal(c.image,'ghcr.io/pocket-id/pocket-id:v3.1.0');
+  assert.equal(c.image,'ghcr.io/pocket-id/pocket-id:v3.2.0');
   assert.deepEqual([pod.securityContext.runAsUser,pod.securityContext.runAsGroup,pod.securityContext.fsGroup],[65532,65532,65532]);
   assert.equal(pod.securityContext.fsGroupChangePolicy,'OnRootMismatch');
   assert.equal(c.securityContext.readOnlyRootFilesystem,true);
