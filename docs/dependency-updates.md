@@ -17,7 +17,7 @@ node --test tests/renovate.test.mjs
 
 The weekly review checks all bot PRs, audits configuration and migration compatibility, and pushes reviewable changes back to the same branches. It does not merge or deploy. Chart metadata and `docs/catalog.json` are kept consistent through the repository generator; Renovate does not execute arbitrary post-upgrade shell tasks here.
 
-On a Renovate PR, `lint` first applies the mechanical release prep in the runner only (`scripts/preview-release-prep.mjs`): a patch version bump, appVersion, artifacthub image, schema default, README rows and catalog. Lint, catalog and tests then check the chart as it would ship, so a red `lint` on a bot PR is a real problem with the new image. `release-ready` checks the PR itself and stays red until the bump and a CHANGELOG entry are committed.
+On a Renovate PR, `lint` first applies the mechanical release prep in the runner only (`scripts/preview-release-prep.mjs`): a patch version bump, appVersion, artifacthub image, schema default, README rows and catalog. Lint, catalog and tests then check the chart as it would ship, so a red `lint` on a bot PR is a real problem with the new image. A green `lint` on a bot PR does not mean it is ready to merge: the bump and a CHANGELOG entry are committed when the PR is prepared for release.
 
 ## Shared runner and repository configuration
 
