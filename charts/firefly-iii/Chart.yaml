@@ -3,7 +3,7 @@ name: firefly-iii
 description: A Helm chart for deploying Firefly III with PostgreSQL
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/firefly-iii.png
-version: 0.4.0
+version: 0.4.1
 appVersion: "version-6.7.20"
 home: https://www.firefly-iii.org/
 sources:

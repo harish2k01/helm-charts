@@ -366,6 +366,35 @@
           "description": "CPU and memory requests and limits.",
           "additionalProperties": true,
           "properties": {}
+        },
+        "podSecurityContext": {
+          "type": "object",
+          "description": "Pod-level security context for CronJob pods. The default meets the Pod Security restricted profile.",
+          "additionalProperties": true,
+          "properties": {},
+          "default": {
+            "runAsNonRoot": true,
+            "runAsUser": 100,
+            "runAsGroup": 101,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          }
+        },
+        "securityContext": {
+          "type": "object",
+          "description": "Container security context for the CronJob curl container. The default meets the Pod Security restricted profile.",
+          "additionalProperties": true,
+          "properties": {},
+          "default": {
+            "allowPrivilegeEscalation": false,
+            "readOnlyRootFilesystem": true,
+            "capabilities": {
+              "drop": [
+                "ALL"
+              ]
+            }
+          }
         }
       }
     },
