@@ -66,3 +66,9 @@ test('Firefly cron job calls the static-token endpoint that still runs jobs for 
   assert.match(JSON.stringify([c.command,c.args]),/\/api\/v1\/cron\//);
   assert.ok(JSON.stringify(c.env).includes('STATIC_CRON_TOKEN'));
 });
+test('Firefly III cron pod meets the restricted Pod Security profile by default',()=>{
+  const cj=render('firefly-iii').find(d=>d.kind==='CronJob');const pod=cj.spec.jobTemplate.spec.template.spec;const c=pod.containers[0];
+  assert.deepEqual(pod.securityContext,{runAsNonRoot:true,runAsUser:100,runAsGroup:101,seccompProfile:{type:'RuntimeDefault'}});
+  assert.equal(pod.automountServiceAccountToken,false);
+  assert.deepEqual(c.securityContext,{allowPrivilegeEscalation:false,readOnlyRootFilesystem:true,capabilities:{drop:['ALL']}});
+});

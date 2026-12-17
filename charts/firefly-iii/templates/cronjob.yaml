@@ -18,6 +18,11 @@ spec:
             {{- include "firefly-iii.selectorLabels" . | nindent 12 }}
         spec:
           restartPolicy: {{ .Values.cronjob.restartPolicy }}
+          automountServiceAccountToken: false
+          {{- with .Values.cronjob.podSecurityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           containers:
             - name: cron
               image: "{{ .Values.cronjob.image.repository }}:{{ .Values.cronjob.image.tag }}"
@@ -32,6 +37,10 @@ spec:
                     secretKeyRef:
                       name: {{ include "firefly-iii.fireflySecretName" . }}
                       key: STATIC_CRON_TOKEN
+              {{- with .Values.cronjob.securityContext }}
+              securityContext:
+                {{- toYaml . | nindent 16 }}
+              {{- end }}
               {{- with .Values.cronjob.resources }}
               resources:
                 {{- toYaml . | nindent 16 }}

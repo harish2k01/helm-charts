@@ -20,7 +20,7 @@ helm install firefly-iii harish2k01/firefly-iii
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.4.0
+helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.4.1
 ```
 
 The default inline secrets are placeholders for evaluation only. For persistent or public deployments, provide your own Kubernetes Secret and set `firefly.secrets.existingSecret`.
@@ -165,6 +165,8 @@ The application uses `Recreate` upgrades so the old pod releases its upload PVC 
 | `externalDatabase.host` | string | `""` | External server hostname |
 | `postgres.persistence.enabled` | bool | `true` | Create PostgreSQL storage |
 | `cronjob.enabled` | bool | `true` | Enable the Firefly III cron endpoint runner |
+| `cronjob.podSecurityContext` | object | restricted, UID 100 | CronJob pod security context |
+| `cronjob.securityContext` | object | restricted | CronJob container security context |
 | `firefly.secrets.existingSecret` | string | `""` | Existing Secret containing Firefly secret keys |
 | `firefly.env.APP_URL` | string | `http://localhost` | External Firefly III URL |
 
