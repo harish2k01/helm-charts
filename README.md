@@ -188,7 +188,7 @@ helm verify bentopdf-0.1.3.tgz --keyring ./chart-signing-key.gpg
 
 ## Release Publishing
 
-Published chart versions are immutable. Changes anywhere inside a chart directory, including its README and schema, require a chart version bump. CI checks this on pull requests and pushes to main: on pull requests it is the `release-ready` check, separate from `lint`.
+Published chart versions are immutable. Changes anywhere inside a chart directory, including its README and schema, require a chart version bump. CI checks this on pull requests and pushes to main, and the release workflow checks it again before publishing.
 
 The release workflow reuses existing signed archives, packages new versions, and repairs incomplete GitHub release assets. Historical packages remain available through the Helm index. History downloads run four at a time, and any failed restoration stops deployment.
 

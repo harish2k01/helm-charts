@@ -1,7 +1,7 @@
 // Applies the mechanical part of a release to charts whose image tag changed without a chart
 // version bump, as Renovate PRs do. CI runs it in the runner only, so lint, catalog and tests
-// check the chart as it would ship. It never commits; the release-ready job still requires the
-// real bump (and a CHANGELOG entry written from the release notes) on the PR itself.
+// check the chart as it would ship. It never commits: the real bump and a CHANGELOG entry
+// written from the release notes are committed when the PR is prepared for release.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -63,7 +63,7 @@ export function previewReleasePrep(base, head = 'HEAD') {
     const current = parse(readFileSync(join(dir, 'Chart.yaml'), 'utf8'));
     if (String(previous.version) !== String(current.version)) continue; // already bumped by hand
     const changes = tagChanges(git('diff', '-U0', base, head, '--', `${dir}/values.yaml`));
-    if (!changes.length) continue; // not an image bump: leave it to release-ready
+    if (!changes.length) continue; // not an image bump: the version check below reports it
     const chart = dir.split('/')[1];
     const read = f => existsSync(f) ? readFileSync(f, 'utf8') : null;
     const files = { chartYaml: `${dir}/Chart.yaml`, schema: `${dir}/values.schema.json`, chartReadme: `${dir}/README.md`, rootReadme: 'README.md' };
