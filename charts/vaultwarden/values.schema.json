@@ -163,6 +163,442 @@
         }
       }
     },
+    "database": {
+      "type": "object",
+      "description": "Database configuration. Leave every section disabled to use SQLite in /data; enable exactly one to use PostgreSQL.",
+      "additionalProperties": true,
+      "properties": {
+        "postgresql": {
+          "type": "object",
+          "description": "Bundled PostgreSQL StatefulSet configuration.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Deploy a bundled PostgreSQL StatefulSet and connect Vaultwarden to it.",
+              "default": false
+            },
+            "image": {
+              "type": "object",
+              "description": "PostgreSQL image settings.",
+              "additionalProperties": true,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "description": "PostgreSQL image repository.",
+                  "default": "postgres"
+                },
+                "pullPolicy": {
+                  "type": "string",
+                  "description": "PostgreSQL image pull policy.",
+                  "default": "IfNotPresent"
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "PostgreSQL image tag.",
+                  "default": "17-alpine"
+                }
+              }
+            },
+            "service": {
+              "type": "object",
+              "description": "PostgreSQL service settings.",
+              "additionalProperties": true,
+              "properties": {
+                "port": {
+                  "type": "integer",
+                  "description": "PostgreSQL service port.",
+                  "default": 5432
+                }
+              }
+            },
+            "auth": {
+              "type": "object",
+              "description": "PostgreSQL authentication settings.",
+              "additionalProperties": true,
+              "properties": {
+                "database": {
+                  "type": "string",
+                  "description": "PostgreSQL database name.",
+                  "default": "vaultwarden"
+                },
+                "username": {
+                  "type": "string",
+                  "description": "PostgreSQL username.",
+                  "default": "vaultwarden"
+                },
+                "password": {
+                  "type": "string",
+                  "description": "Inline PostgreSQL password for evaluation; placed unencoded in DATABASE_URL, so use URL-safe characters. Prefer existingSecret.",
+                  "default": ""
+                },
+                "existingSecret": {
+                  "type": "string",
+                  "description": "Existing Secret containing the PostgreSQL password.",
+                  "default": ""
+                },
+                "passwordKey": {
+                  "type": "string",
+                  "description": "Secret key containing the PostgreSQL password.",
+                  "default": "db-password"
+                }
+              }
+            },
+            "persistence": {
+              "type": "object",
+              "description": "PostgreSQL persistent storage settings.",
+              "additionalProperties": true,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Enable persistent storage for PostgreSQL.",
+                  "default": true
+                },
+                "storageClassName": {
+                  "type": "string",
+                  "description": "StorageClass name. Empty uses the cluster default.",
+                  "default": ""
+                },
+                "accessModes": {
+                  "type": "array",
+                  "description": "PVC access modes.",
+                  "default": [
+                    "ReadWriteOnce"
+                  ],
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "size": {
+                  "type": "string",
+                  "description": "PVC storage request size.",
+                  "default": "5Gi"
+                },
+                "existingClaim": {
+                  "type": "string",
+                  "description": "Existing PVC to reuse instead of creating a volumeClaimTemplate.",
+                  "default": ""
+                },
+                "claimTemplateLabels": {
+                  "type": "object",
+                  "default": {},
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "Pinned labels merged into the immutable StatefulSet volume claim template. Preserve existing labels on upgrade; keep version labels fixed if migrating from older charts."
+                }
+              }
+            },
+            "resources": {
+              "type": "object",
+              "description": "PostgreSQL CPU and memory requests and limits.",
+              "additionalProperties": true,
+              "properties": {}
+            },
+            "nodeSelector": {
+              "type": "object",
+              "description": "PostgreSQL node selector.",
+              "additionalProperties": true,
+              "properties": {}
+            },
+            "tolerations": {
+              "type": "array",
+              "description": "PostgreSQL tolerations.",
+              "default": [],
+              "items": {}
+            },
+            "affinity": {
+              "type": "object",
+              "description": "PostgreSQL affinity rules.",
+              "additionalProperties": true,
+              "properties": {}
+            },
+            "podSecurityContext": {
+              "type": "object",
+              "description": "PostgreSQL pod security context.",
+              "additionalProperties": true,
+              "properties": {}
+            },
+            "healthcheck": {
+              "type": "object",
+              "description": "PostgreSQL probe timing settings.",
+              "additionalProperties": true,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Enable PostgreSQL probes.",
+                  "default": true
+                },
+                "interval": {
+                  "type": "string",
+                  "description": "Probe interval, expressed with an s suffix.",
+                  "default": "10s"
+                },
+                "retries": {
+                  "type": "integer",
+                  "description": "Probe failure threshold.",
+                  "default": 5
+                },
+                "timeout": {
+                  "type": "string",
+                  "description": "Probe timeout, expressed with an s suffix.",
+                  "default": "5s"
+                }
+              }
+            }
+          }
+        },
+        "external": {
+          "type": "object",
+          "description": "Existing PostgreSQL server, given as a DATABASE_URL.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Connect Vaultwarden to an existing PostgreSQL server.",
+              "default": false
+            },
+            "url": {
+              "type": "string",
+              "description": "Inline PostgreSQL connection URL. Prefer existingSecret for production.",
+              "default": ""
+            },
+            "existingSecret": {
+              "type": "string",
+              "description": "Existing Secret containing DATABASE_URL.",
+              "default": ""
+            },
+            "databaseUrlKey": {
+              "type": "string",
+              "description": "Secret key containing DATABASE_URL.",
+              "default": "DATABASE_URL"
+            }
+          }
+        },
+        "cnpg": {
+          "type": "object",
+          "description": "CloudNativePG Cluster (requires the CloudNativePG operator and CRDs).",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Create a CloudNativePG Cluster and connect the application to it.",
+              "default": false
+            },
+            "clusterName": {
+              "type": "string",
+              "description": "Cluster name; empty uses <fullname>-cnpg.",
+              "default": ""
+            },
+            "instances": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "PostgreSQL instances; 2+ enables failover.",
+              "default": 1
+            },
+            "imageName": {
+              "type": "string",
+              "description": "PostgreSQL operand image; empty uses the operator default.",
+              "default": "ghcr.io/cloudnative-pg/postgresql:17-standard-trixie"
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Application role owning the database.",
+              "default": "vaultwarden"
+            },
+            "database": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Application database name.",
+              "default": "vaultwarden"
+            },
+            "storage": {
+              "type": "object",
+              "description": "Instance storage.",
+              "additionalProperties": false,
+              "properties": {
+                "size": {
+                  "type": "string",
+                  "description": "Requested size per instance.",
+                  "default": "5Gi"
+                },
+                "storageClass": {
+                  "type": "string",
+                  "description": "StorageClass; empty uses the cluster default.",
+                  "default": ""
+                }
+              }
+            },
+            "resources": {
+              "type": "object",
+              "description": "Instance resources.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "postgresql": {
+              "type": "object",
+              "description": "Cluster spec.postgresql.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "affinity": {
+              "type": "object",
+              "description": "Cluster spec.affinity.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "monitoring": {
+              "type": "object",
+              "description": "Monitoring.",
+              "additionalProperties": false,
+              "properties": {
+                "enablePodMonitor": {
+                  "type": "boolean",
+                  "description": "Create a PodMonitor (requires Prometheus Operator CRDs).",
+                  "default": false
+                }
+              }
+            },
+            "backup": {
+              "type": "object",
+              "description": "Cluster spec.backup.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "plugins": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "default": [],
+              "description": "Cluster spec.plugins."
+            },
+            "annotations": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {},
+              "description": "Cluster annotations."
+            },
+            "spec": {
+              "type": "object",
+              "description": "Extra Cluster spec merged over the generated spec.",
+              "additionalProperties": true,
+              "default": {}
+            },
+            "import": {
+              "type": "object",
+              "description": "One-time import of an existing PostgreSQL database during first bootstrap.",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "description": "Import an existing database when the cluster is first created.",
+                  "default": false
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "bundled",
+                    "external"
+                  ],
+                  "description": "bundled imports from this chart's bundled PostgreSQL; external uses the fields below.",
+                  "default": "bundled"
+                },
+                "host": {
+                  "type": "string",
+                  "description": "External source hostname.",
+                  "default": ""
+                },
+                "port": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 65535,
+                  "description": "External source port.",
+                  "default": 5432
+                },
+                "database": {
+                  "type": "string",
+                  "description": "External source database.",
+                  "default": ""
+                },
+                "username": {
+                  "type": "string",
+                  "description": "External source role.",
+                  "default": ""
+                },
+                "existingSecret": {
+                  "type": "string",
+                  "description": "Secret containing the external source password.",
+                  "default": ""
+                },
+                "passwordKey": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Key in existingSecret.",
+                  "default": "password"
+                },
+                "sslMode": {
+                  "type": "string",
+                  "enum": [
+                    "disable",
+                    "allow",
+                    "prefer",
+                    "require",
+                    "verify-ca",
+                    "verify-full"
+                  ],
+                  "description": "libpq sslmode for the source connection.",
+                  "default": "prefer"
+                }
+              }
+            }
+          }
+        },
+        "waitForDatabase": {
+          "type": "object",
+          "description": "Init container that waits for a chart-managed PostgreSQL service before Vaultwarden starts.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Wait for the bundled or CloudNativePG database service.",
+              "default": true
+            },
+            "image": {
+              "type": "object",
+              "description": "Wait container image.",
+              "additionalProperties": true,
+              "properties": {
+                "repository": {
+                  "type": "string",
+                  "description": "Image repository; needs sh and nc.",
+                  "default": "busybox"
+                },
+                "tag": {
+                  "type": "string",
+                  "description": "Image tag.",
+                  "default": "1.38"
+                },
+                "pullPolicy": {
+                  "type": "string",
+                  "description": "Image pull policy.",
+                  "default": "IfNotPresent"
+                }
+              }
+            },
+            "securityContext": {
+              "type": "object",
+              "description": "Wait container security context.",
+              "additionalProperties": true,
+              "default": {}
+            }
+          }
+        }
+      }
+    },
     "ingress": {
       "type": "object",
       "additionalProperties": true

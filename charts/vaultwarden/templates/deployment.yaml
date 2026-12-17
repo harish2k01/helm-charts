@@ -1,3 +1,18 @@
+{{- $databaseMode := include "vaultwarden.databaseMode" . }}
+{{- if ne $databaseMode "sqlite" }}
+{{- $reserved := list "DATABASE_URL" "DATABASE_PASSWORD" }}
+{{- $configured := list }}
+{{- range $name, $value := .Values.env }}{{ if ne (toString $value) "" }}{{ $configured = append $configured $name }}{{ end }}{{ end }}
+{{- if .Values.secretEnv.create }}
+{{- range $name, $value := .Values.secretEnv.values }}{{ if ne (toString $value) "" }}{{ $configured = append $configured $name }}{{ end }}{{ end }}
+{{- end }}
+{{- range .Values.secretEnv.existingSecret.keys }}{{ $configured = append $configured .envName }}{{ end }}
+{{- range $reserved }}
+{{- if has . $configured }}
+{{- fail (printf "%s is set by the database section; remove it from env and secretEnv" .) }}
+{{- end }}
+{{- end }}
+{{- end }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -32,6 +47,10 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "vaultwarden.databaseWaitInitContainer" . }}
+      initContainers:
+        {{- . | nindent 8 }}
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
@@ -47,7 +66,7 @@ spec:
             {{- with .Values.extraContainerPorts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
-          {{- if or .Values.env .Values.secretEnv.create .Values.secretEnv.existingSecret.keys }}
+          {{- if or .Values.env .Values.secretEnv.create .Values.secretEnv.existingSecret.keys (ne $databaseMode "sqlite") }}
           env:
             {{- range $name, $value := .Values.env }}
             {{- if ne (toString $value) "" }}
@@ -73,6 +92,9 @@ spec:
                   name: {{ include "vaultwarden.secretName" $ }}
                   key: {{ .secretKey }}
                   optional: {{ default false .optional }}
+            {{- end }}
+            {{- with include "vaultwarden.databaseEnv" . }}
+            {{- . | nindent 12 }}
             {{- end }}
           {{- end }}
           {{- with .Values.livenessProbe }}
