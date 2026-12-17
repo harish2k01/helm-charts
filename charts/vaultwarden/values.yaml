@@ -54,8 +54,10 @@ service:
 
 extraContainerPorts: []
 
-# Persistent application data. This stores Vaultwarden's database, attachments,
-# sends, and related state.
+# Persistent application data: attachments, sends, the signing key
+# (rsa_key.pem), the icon cache and, with the default SQLite database,
+# db.sqlite3. Keep it enabled with a PostgreSQL database too; only the vault
+# data moves to PostgreSQL.
 persistence:
   config:
     enabled: true
@@ -65,6 +67,132 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+
+# Database. With every section disabled (the default), Vaultwarden uses SQLite
+# at /data/db.sqlite3. Enable exactly one section to use PostgreSQL instead.
+#
+# Switching an existing install does not move its data. Vaultwarden creates an
+# empty schema on first start against a new database; copy the SQLite data into
+# it with the upstream procedure before users sign in (see the README).
+database:
+  # Bundled single-pod PostgreSQL StatefulSet managed by this chart. Good for
+  # simple installs without a database operator.
+  postgresql:
+    enabled: false
+    image:
+      repository: postgres
+      pullPolicy: IfNotPresent
+      tag: "17-alpine"
+    service:
+      port: 5432
+    auth:
+      database: vaultwarden
+      username: vaultwarden
+      # Inline password for evaluation only; prefer existingSecret. It is placed
+      # in DATABASE_URL unencoded, so use only URL-safe characters.
+      password: ""
+      # Existing Secret containing passwordKey.
+      existingSecret: ""
+      passwordKey: db-password
+    persistence:
+      enabled: true
+      storageClassName: ""
+      accessModes:
+        - ReadWriteOnce
+      size: 5Gi
+      # Immutable claim labels: pin the current template labels for existing installs.
+      claimTemplateLabels: {}
+      # Reuse a PVC created outside this chart.
+      existingClaim: ""
+    resources: {}
+    nodeSelector: {}
+    tolerations: []
+    affinity: {}
+    podSecurityContext: {}
+    healthcheck:
+      enabled: true
+      interval: 10s
+      retries: 5
+      timeout: 5s
+
+  # CloudNativePG Cluster managed by the CloudNativePG operator. Requires the
+  # operator and its CRDs (postgresql.cnpg.io/v1) in the cluster. The operator
+  # generates the application password in the <cluster>-app Secret and provides
+  # failover when instances > 1.
+  cnpg:
+    enabled: false
+    # Defaults to <fullname>-cnpg. Services are <name>-rw/-ro/-r.
+    clusterName: ""
+    # PostgreSQL instances. 2 or more adds a streaming standby with automatic
+    # failover; Vaultwarden connects to the -rw primary service.
+    instances: 1
+    # PostgreSQL operand image. Pin the major version; empty uses the operator
+    # default, which can move to a newer major with operator upgrades.
+    # Imports use this image's pg_dump, so it must be the same or a newer minor
+    # release than the source server. The <major>-standard-* tags track current
+    # minors; the plain <major> tags are older system images that lag behind.
+    imageName: ghcr.io/cloudnative-pg/postgresql:17-standard-trixie
+    owner: vaultwarden
+    database: vaultwarden
+    storage:
+      size: 5Gi
+      storageClass: ""
+    resources: {}
+    # PostgreSQL configuration, for example parameters.max_connections or
+    # synchronous replication settings.
+    postgresql: {}
+    # CNPG affinity settings (enablePodAntiAffinity, topologyKey, nodeSelector, tolerations).
+    affinity: {}
+    # Requires the Prometheus Operator PodMonitor CRD.
+    monitoring:
+      enablePodMonitor: false
+    # Cluster spec.backup (for example barmanObjectStore) and spec.plugins, passed through.
+    backup: {}
+    plugins: []
+    annotations: {}
+    # Extra Cluster spec fields merged over the generated spec (advanced).
+    spec: {}
+    # One-time copy of an existing PostgreSQL database into the new cluster. The
+    # operator runs it only during the cluster's first bootstrap; later changes
+    # to this section have no effect on an existing cluster. It cannot read
+    # SQLite.
+    import:
+      enabled: false
+      # bundled: copy from this chart's bundled database.postgresql section. Keep it enabled
+      #   alongside cnpg until the import finishes and Vaultwarden works, then disable it.
+      # external: copy from the server below.
+      source: bundled
+      host: ""
+      port: 5432
+      database: ""
+      username: ""
+      # Existing Secret with the source password.
+      existingSecret: ""
+      passwordKey: password
+      sslMode: prefer
+
+  # Existing PostgreSQL server managed outside this chart. The database and
+  # role must already exist.
+  external:
+    enabled: false
+    # Full connection URL, for example
+    # postgresql://user:password@host:5432/vaultwarden. Percent-encode special
+    # characters in the password. Prefer existingSecret for production.
+    url: ""
+    # Existing Secret containing databaseUrlKey.
+    existingSecret: ""
+    databaseUrlKey: DATABASE_URL
+
+  # Init container that waits for a chart-managed (postgresql or cnpg)
+  # database service before Vaultwarden starts, instead of crash-looping while
+  # a new database comes up.
+  waitForDatabase:
+    enabled: true
+    image:
+      repository: busybox
+      tag: "1.38"
+      pullPolicy: IfNotPresent
+    securityContext: {}
 
 # Advanced volume hooks for custom mounts that are not covered above.
 extraVolumes: []
