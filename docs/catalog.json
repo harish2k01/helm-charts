@@ -58,8 +58,8 @@
       "name": "Firefly III",
       "slug": "firefly-iii",
       "category": "Finance",
-      "version": "0.3.2",
-      "appVersion": "version-6.6.6",
+      "version": "0.4.0",
+      "appVersion": "version-6.7.20",
       "description": "A Helm chart for deploying Firefly III with PostgreSQL",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/firefly-iii.png"
     },

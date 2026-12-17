@@ -28,3 +28,16 @@ test('every chart image has a Renovate rule linking proposals to upstream releas
   const missing=[...images].filter(i=>i.includes('/')||/^[a-z0-9-]+$/.test(i)).filter(i=>!linked.has(i)&&!['postgres','mysql','mariadb'].includes(i));
   assert.deepEqual(missing,[]);
 });
+test('Firefly III version- tags are parsed so new releases are proposed',()=>{
+  const rule=config.packageRules.find(r=>r.versioning&&r.matchPackageNames?.includes('fireflyiii/core'));
+  assert.ok(rule,'fireflyiii/core needs a versioning rule');
+  assert.deepEqual(rule.matchDatasources,['docker']);
+  const m=rule.versioning.match(/^regex:(.*)$/);
+  assert.ok(m,'regex versioning');
+  const re=new RegExp(m[1]);
+  for(const tag of ['version-6.6.6','version-6.7.20','version-7.0.0']){
+    const g=re.exec(tag)?.groups;assert.ok(g,tag);
+    assert.deepEqual([g.major,g.minor,g.patch].map(Number),tag.slice(8).split('.').map(Number));
+  }
+  for(const tag of ['latest','develop','version-6','version-6.7','version-6.7.20-beta.1','develop-20261216','6.7.20'])assert.equal(re.test(tag),false,tag);
+});
