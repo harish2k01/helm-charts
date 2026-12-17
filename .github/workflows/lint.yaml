@@ -56,8 +56,7 @@ jobs:
         run: npm ci --ignore-scripts
       # Renovate PRs only change an image tag. Apply the mechanical release prep in the
       # runner (nothing is pushed) so the checks below test the chart as it would ship.
-      # The bump itself is committed when the PR is prepared for release; the release
-      # workflow refuses to publish a changed chart without one.
+      # The release-ready job still requires the real bump on the PR.
       - name: Preview release prep for Renovate PRs
         if: startsWith(github.head_ref, 'renovate/')
         env:
@@ -71,3 +70,25 @@ jobs:
         run: npm run check:catalog
       - name: Verify chart rendering and catalog
         run: node --test tests/*.test.mjs
+
+  release-ready:
+    if: github.event_name == 'pull_request'
+    runs-on: helm-charts-runner
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Install catalog tooling
+        run: npm ci --ignore-scripts
+      - name: Require chart version bumps
+        env:
+          CHART_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node scripts/release-plan.mjs check-versions || {
+            echo "::error::Not releasable yet: bump the chart version, appVersion and CHANGELOG before merging. The lint check shows whether the chart passes once that is done."
+            exit 1
+          }
