@@ -20,7 +20,7 @@ helm install firefly-iii harish2k01/firefly-iii
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.3.2
+helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.4.0
 ```
 
 The default inline secrets are placeholders for evaluation only. For persistent or public deployments, provide your own Kubernetes Secret and set `firefly.secrets.existingSecret`.
@@ -126,6 +126,22 @@ Set `cnpg.import.source=external` with `host`, `database`, `username` and `exist
 
 With `cnpg` or an `externalDatabase.existingSecret`, `DB_PASSWORD` in `firefly.secrets` is no longer used by the application.
 
+## Upgrading
+
+Firefly III migrates its database when the new pod starts and does not support going back to an older version. Take a dump first, for example with CloudNativePG:
+
+```bash
+kubectl exec -n firefly-iii firefly-iii-cnpg-1 -c postgres -- pg_dumpall > firefly-iii.sql
+```
+
+To roll back, restore the dump and install the previous chart version. See the [CHANGELOG](CHANGELOG.md) for the changes in each release.
+
+### 0.4.0 (Firefly III 6.7)
+
+- Firefly III 6.7 has a new user interface. `FIREFLY_III_LAYOUT` no longer has an effect and was removed from the defaults.
+- The rule engine's expression engine is off by default after the upgrade. Turn it on again under `/settings` if your rules use expressions.
+- The image raises the PHP memory limit to 512M. Keep a `firefly.resources` memory limit above that, or set `PHP_MEMORY_LIMIT` in `firefly.env`.
+
 ## Values
 
 The application uses `Recreate` upgrades so the old pod releases its upload PVC before its replacement starts. This avoids a rolling update waiting indefinitely when a `ReadWriteOnce` volume must move between nodes. Upgrades have a brief interruption. Change `deployment.strategy` only when your storage and application setup support overlapping pods. Keep one replica with the default single-writer storage.
@@ -135,7 +151,7 @@ The application uses `Recreate` upgrades so the old pod releases its upload PVC 
 | `replicaCount` | int | `1` | Number of Firefly III replicas |
 | `deployment.strategy.type` | string | `Recreate` | Release the upload PVC before starting replacement pods |
 | `image.repository` | string | `fireflyiii/core` | Firefly III image repository |
-| `image.tag` | string | `version-6.6.6` | Firefly III image tag |
+| `image.tag` | string | `version-6.7.20` | Firefly III image tag |
 | `service.port` | int | `80` | Kubernetes Service port |
 | `service.targetPort` | int | `8080` | Firefly III container port |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
