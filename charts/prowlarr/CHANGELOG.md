@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.3
+
+### Application changes
+
+Prowlarr 3.1.0 → 3.2.1 ([v3.2.0.5840](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.2.0.5840), [v3.2.1.5871](https://github.com/Prowlarr/Prowlarr/releases/tag/v3.2.1.5871)):
+
+- The housekeeping task no longer runs while other tasks are running.
+- Telegram bot tokens and Slack webhook URLs are hidden in logs.
+- Multiple `Set-Cookie` response headers are kept separate, and Toloka sends its session cookies with search results.
+- HD-Torrents and SecretCinema are now YAML indexer definitions. If you use either, check it under Indexers after upgrading and add it again if it is reported as unavailable.
+- Indexer fixes and category updates for RuTracker.org, MyAnonamouse, NzbIndex, GGn, XSpeeds and SpeedApp. .NET moves to 10.0.16.
+
+No database schema migrations or new environment/runtime options were added ([comparison](https://github.com/Prowlarr/Prowlarr/compare/v3.1.0.5799...v3.2.1.5871)). Back up `/config` (and the PostgreSQL database, if used) before upgrading.
+
 ## 0.5.2
 
 ### Chart changes

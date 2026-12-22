@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.3
+
+### Application changes
+
+AdGuard Home [v1.0.2 → v1.0.3](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3) is a security and bug-fix release:
+
+- Fixes the contents of the DNS upstream file leaking to the web UI and logs ([GHSA-m4q5-2f42-6fcx](https://github.com/AdguardTeam/AdGuardHome/security/advisories/GHSA-m4q5-2f42-6fcx)), and updates Go to 1.27.5 for its security fixes.
+- ClientIDs in the allowed and disallowed client lists are no longer compared case-sensitively. Review these lists if entries differ from your clients only in letter case.
+- Adds support for ML-DSA certificates.
+- Fixes the blocked status of requests blocked by CNAME or IP, DNS rewrite switches, DHCP lease editing and IP address sorting in the web interface.
+
+Configuration format, ports, data paths and the image entrypoint are unchanged.
+
 ## 0.3.2
 
 ### Application changes
