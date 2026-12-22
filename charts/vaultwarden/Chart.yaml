@@ -3,8 +3,8 @@ name: vaultwarden
 description: Deploys Vaultwarden password manager on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/vaultwarden.png
-version: 0.3.0
-appVersion: "1.37.5"
+version: 0.4.0
+appVersion: "1.38.0"
 home: https://github.com/dani-garcia/vaultwarden
 sources:
   - https://github.com/dani-garcia/vaultwarden
@@ -19,7 +19,7 @@ annotations:
   artifacthub.io/license: MIT
   artifacthub.io/images: |
     - name: vaultwarden
-      image: vaultwarden/server:1.37.5
+      image: vaultwarden/server:1.38.0
     - name: postgresql
       image: postgres:17-alpine
 maintainers:

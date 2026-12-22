@@ -22,6 +22,10 @@ env:
   # FILL_ASSIST_RULES_URL: https://rules.example.com/rules.json # HTTPS required.
   # SSO_SIGNUPS_ALLOWED: "true" # Separate OIDC signup policy; review when using SSO.
   # TWO_FACTOR_REMEMBER_DAYS: "30" # Valid range: 1–90.
+  # ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY: "true" # false allows account recovery without the Single organization policy.
+  # SSO_TRUSTED_DEVICE_ENCRYPTION: "false" # true lets SSO users unlock the vault on trusted devices.
+  # EXPERIMENTAL_CUSTOM_ROLES: "false" # Granular organization permissions; still experimental upstream.
+  # PASSKEY_LOGIN_EXTRA_ORIGINS: "" # Extra origins allowed to log in with a passkey, comma-separated.
   TZ: Asia/Kolkata
   DOMAIN: ""
   SIGNUPS_ALLOWED: "false"
