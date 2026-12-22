@@ -8,8 +8,9 @@ Ghost 6.84.1 → 6.85.0 ([6.84.2](https://github.com/TryGhost/Ghost/releases/tag
 
 - Node.js moves to 26.15.1, which fixes a `JSON.parse` vulnerability.
 - Portal sign-up and sign-in support Cloudflare challenges.
+- Staff sign-in attempts are now also limited per email address: 9 free retries, then a wait of at least 10 minutes. Adjust it with the `spam__user_login_email__*` settings if needed.
 
-No configuration, database or content path changes.
+No database or content path changes.
 
 ## 0.3.11
 
