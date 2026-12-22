@@ -17,6 +17,8 @@ node --test tests/renovate.test.mjs
 
 The weekly review checks all bot PRs, audits configuration and migration compatibility, and pushes reviewable changes back to the same branches. It does not merge or deploy. Chart metadata and `docs/catalog.json` are kept consistent through the repository generator; Renovate does not execute arbitrary post-upgrade shell tasks here.
 
+On a Renovate PR, `lint` first applies the mechanical release prep in the runner only (`scripts/preview-release-prep.mjs`): a patch version bump, appVersion, artifacthub image, schema default, README rows and catalog. Lint, catalog and tests then check the chart as it would ship, so a red `lint` on a bot PR is a real problem with the new image. `release-ready` checks the PR itself and stays red until the bump and a CHANGELOG entry are committed.
+
 ## Shared runner and repository configuration
 
 The shared runner is configured by `homelab-ops/charts/renovate/values.yaml`, whose `renovate.config` JSON selects `harish2k01/helm-charts` and `harish2k01/homelab-ops`. Its shared rules disable automerging and automatic embedded PostgreSQL/MySQL/MariaDB bumps. The deployed `renovate-config` ConfigMap was checked against that source; it has no `force` configuration overriding repository rules. The deployed image at review time is Renovate 43.150.0.

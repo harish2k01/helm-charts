@@ -73,7 +73,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.5` | `2026.12.1` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
-| [`firefly-iii`](charts/firefly-iii) | `0.4.0` | `version-6.7.20` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
+| [`firefly-iii`](charts/firefly-iii) | `0.4.1` | `version-6.7.20` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
 | [`ghost`](charts/ghost) | `0.3.11` | `6.84.1-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.4.2` | `2.10.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
@@ -97,7 +97,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
 | [`uptime-kuma`](charts/uptime-kuma) | `0.3.5` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
-| [`vaultwarden`](charts/vaultwarden) | `0.2.2` | `1.37.5` | Security | Deploys Vaultwarden password management on Kubernetes. |
+| [`vaultwarden`](charts/vaultwarden) | `0.3.0` | `1.37.5` | Security | Deploys Vaultwarden password management on Kubernetes. |
 
 ## Media Automation Pattern
 
@@ -188,7 +188,7 @@ helm verify bentopdf-0.1.3.tgz --keyring ./chart-signing-key.gpg
 
 ## Release Publishing
 
-Published chart versions are immutable. Changes anywhere inside a chart directory, including its README and schema, require a chart version bump. CI checks this on pull requests and pushes to main.
+Published chart versions are immutable. Changes anywhere inside a chart directory, including its README and schema, require a chart version bump. CI checks this on pull requests and pushes to main: on pull requests it is the `release-ready` check, separate from `lint`.
 
 The release workflow reuses existing signed archives, packages new versions, and repairs incomplete GitHub release assets. Historical packages remain available through the Helm index. History downloads run four at a time, and any failed restoration stops deployment.
 

@@ -213,6 +213,20 @@ cronjob:
     pullPolicy: IfNotPresent
     tag: "8.24.0"
   resources: {}
+  # The defaults meet the Pod Security "restricted" profile. The curl image's
+  # curl_user is UID 100, GID 101; runAsNonRoot needs the numeric ID.
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 100
+    runAsGroup: 101
+    seccompProfile:
+      type: RuntimeDefault
+  securityContext:
+    allowPrivilegeEscalation: false
+    readOnlyRootFilesystem: true
+    capabilities:
+      drop:
+        - ALL
 
 firefly:
   # Non-secret Firefly III environment variables.

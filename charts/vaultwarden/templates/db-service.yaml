@@ -1,0 +1,18 @@
+{{- if .Values.database.postgresql.enabled -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "vaultwarden.databaseName" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "vaultwarden.databaseLabels" . | nindent 4 }}
+spec:
+  clusterIP: None
+  selector:
+    {{- include "vaultwarden.databaseSelectorLabels" . | nindent 4 }}
+  ports:
+    - port: {{ .Values.database.postgresql.service.port }}
+      targetPort: postgresql
+      protocol: TCP
+      name: postgresql
+{{- end }}

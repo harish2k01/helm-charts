@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+### Chart changes
+
+- The cron CronJob now runs under the Pod Security "restricted" profile: non-root as the curl image's `curl_user` (UID 100, GID 101), `RuntimeDefault` seccomp, no privilege escalation, all capabilities dropped and a read-only root filesystem. It no longer mounts a service account token. Configure it with the new `cronjob.podSecurityContext` and `cronjob.securityContext` values.
+
 ## 0.4.0
 
 ### Application changes
