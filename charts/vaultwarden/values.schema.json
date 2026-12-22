@@ -19,7 +19,7 @@
         },
         "tag": {
           "type": "string",
-          "default": "1.37.5"
+          "default": "1.38.0"
         },
         "pullPolicy": {
           "type": "string",

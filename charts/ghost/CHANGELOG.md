@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.12
+
+### Application changes
+
+Ghost 6.84.1 → 6.85.0 ([6.84.2](https://github.com/TryGhost/Ghost/releases/tag/v6.84.2), [6.85.0](https://github.com/TryGhost/Ghost/releases/tag/v6.85.0)):
+
+- Node.js moves to 26.15.1, which fixes a `JSON.parse` vulnerability.
+- Portal sign-up and sign-in support Cloudflare challenges.
+
+No configuration, database or content path changes.
+
 ## 0.3.11
 
 ### Application changes

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.0
+
+### Application changes
+
+Vaultwarden [1.37.5 → 1.38.0](https://github.com/dani-garcia/vaultwarden/releases/tag/1.38.0) is a security release with new features:
+
+- Fixes two medium-severity advisories, covering admin panel role changes (GHSA-mjm7-vhfm-hjp7) and account recovery enrollment (GHSA-9f85-5g8x-mrr8).
+- Required for Bitwarden clients 2026.12.0 and newer. The bundled web vault is now v2026.11.5.
+- New accounts use V2 encryption. Accounts created with 1.38.0, or upgraded to V2 encryption, can't be used with clients older than 2026.10.1 (2026.10.2 for the desktop app). Update clients before creating accounts.
+- `ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY` now defaults to `true`. Set it to `"false"` in `env` to keep the old behaviour.
+- Adds login with a passkey, My Items collections, Sends limited to specific people, and optional trusted device encryption for SSO and custom roles.
+
+Upgrading runs database migrations on the first start. Back up `/data` and the configured database first; to roll back, restore both together with the 1.37.5 image. Don't roll back by changing only the image tag.
+
+### Chart changes
+
+- Document the new optional settings `ENFORCE_SINGLE_ORG_WITH_RESET_PW_POLICY`, `SSO_TRUSTED_DEVICE_ENCRYPTION`, `EXPERIMENTAL_CUSTOM_ROLES` and `PASSKEY_LOGIN_EXTRA_ORIGINS` as commented examples under `env`.
+
 ## 0.3.0
 
 ### Chart changes

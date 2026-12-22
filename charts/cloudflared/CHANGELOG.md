@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.6
+
+### Application changes
+
+2026.12.1 → 2026.12.2 ([RELEASE_NOTES](https://github.com/cloudflare/cloudflared/blob/2026.12.2/RELEASE_NOTES), [source diff](https://github.com/cloudflare/cloudflared/compare/2026.12.1...2026.12.2)):
+
+- **Breaking:** TUN-11733: connections to the Cloudflare edge require TLS 1.3. If egress goes through a TLS-inspecting proxy or firewall, make sure it allows TLS 1.3 before upgrading.
+- TUN-11732: the tunnel bootstrap is always used when `TUNNEL_POST_QUANTUM` is `"true"`. TUN-11734: the draft Kyber curve is no longer offered to the edge.
+- TUN-11701: Go 1.27.5, with a patch for TLS 1.3 handshakes to origins that only have ML-DSA certificates.
+
+The metrics port and the health endpoint are unchanged. The new bootstrap URL flags are hidden upstream and don't need to be set.
+
 ## 0.2.5
 
 ### Application changes
