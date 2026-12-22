@@ -40,8 +40,8 @@
       "name": "Cloudflared",
       "slug": "cloudflared",
       "category": "Network",
-      "version": "0.2.5",
-      "appVersion": "2026.12.1",
+      "version": "0.2.6",
+      "appVersion": "2026.12.2",
       "description": "Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/cloudflare.png"
     },

@@ -41,7 +41,7 @@ cloudflared:
   #   TUNNEL_REGION: "" # Default global edge region; set us for US region.
   #   TUNNEL_EDGE_BIND_ADDRESS: "" # Default OS choice; bind outgoing edge IP.
   #   TUNNEL_TRANSPORT_PROTOCOL: auto # Default auto; quic or http2 if needed.
-  #   TUNNEL_POST_QUANTUM: "false" # Default false; require PQ with QUIC.
+  #   TUNNEL_POST_QUANTUM: "false" # Default false; require PQ with QUIC, enables tunnel bootstrap.
   #   TUNNEL_NO_PRECHECKS: "false" # Default false; skip diagnostic prechecks if true.
   #   TUNNEL_DISABLE_PATH_NORMALIZATION: "false" # Upstream true; false enables Access path canonicalization.
   #   TUNNEL_RETRIES: "5" # Default 5 connection/protocol retries.
