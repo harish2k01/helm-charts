@@ -88,7 +88,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`qbittorrent`](charts/qbittorrent) | `0.3.3` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
 | [`radarr`](charts/radarr) | `0.5.1` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
-| [`scrutiny`](charts/scrutiny) | `0.3.2` | `v0.10.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
+| [`scrutiny`](charts/scrutiny) | `0.3.3` | `v0.11.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
 | [`seerr`](charts/seerr) | `0.4.1` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.4.1` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
 | [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.1` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
