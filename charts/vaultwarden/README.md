@@ -20,7 +20,7 @@ helm install vaultwarden harish2k01/vaultwarden
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install vaultwarden oci://ghcr.io/harish2k01/helm-charts/vaultwarden --version 0.3.0
+helm install vaultwarden oci://ghcr.io/harish2k01/helm-charts/vaultwarden --version 0.4.0
 ```
 
 ## Example Values
@@ -150,7 +150,7 @@ The SQLite file stays in `/data` unchanged. To roll back, disable the database s
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Vaultwarden replicas |
 | `image.repository` | string | `vaultwarden/server` | Container image repository |
-| `image.tag` | string | `1.37.5` | Container image tag |
+| `image.tag` | string | `1.38.0` | Container image tag |
 | `env.DOMAIN` | string | `""` | Public Vaultwarden URL |
 | `env.SIGNUPS_ALLOWED` | string | `false` | Enable or disable public signups |
 | `secretEnv.create` | bool | `false` | Create a Secret from `secretEnv.values` |
