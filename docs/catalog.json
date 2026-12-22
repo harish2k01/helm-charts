@@ -4,8 +4,8 @@
       "name": "AdGuard Home",
       "slug": "adguard-home",
       "category": "Network",
-      "version": "0.3.2",
-      "appVersion": "v1.0.2",
+      "version": "0.3.3",
+      "appVersion": "v1.0.3",
       "description": "Deploys AdGuard Home DNS filtering on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguard-home.png"
     },
