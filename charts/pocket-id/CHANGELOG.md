@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.2
+
+### Application changes
+
+Pocket ID [v3.2.0 → v3.3.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.3.0):
+
+- Disabling a user now ends their sessions and grants. Guessing device flow user codes is rate-limited, and SCIM requests never follow redirects.
+- Admin access is required to turn on login codes for admins, and to change CIMD clients that may use Pocket ID's API. CIMD redirect URIs must match exactly.
+- New tokens, API keys and client secrets start with `pid`. The resource URI of an API can be changed.
+- With `PROXY_PROTOCOL` set, peers outside the trusted proxies can connect directly; a PROXY header they send is not trusted.
+- The v2 upgrade tool runs from `/tmp` first and falls back to `CACHE_PATH`.
+
+No new environment variables, database migrations, paths, ports, UID or probe changes. Upgrading from v2 still follows "Upgrading from Pocket ID v2" in the README.
+
 ## 0.4.1
 
 ### Application changes
