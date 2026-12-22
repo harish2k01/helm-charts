@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.3.3
+
+### Application changes
+
+Scrutiny [v0.10.0 → v0.11.0](https://github.com/AnalogJ/scrutiny/releases/tag/v0.11.0) ([source diff](https://github.com/AnalogJ/scrutiny/compare/v0.10.0...v0.11.0)):
+
+- SMART attribute thresholds can be overridden per device with `devices[].attribute_overrides` in `scrutiny.yaml`. The drive's own SMART failure verdict is never suppressed.
+- The default duration of the dashboard temperature chart is configurable in the dashboard settings, and the chart now opens on that range (default: week) instead of the whole history.
+- Collector errors count as uploads for missed-upload notifications, SCSI temperatures are read from environmental reports, and unknown temperatures no longer add a history point.
+- A `scrutiny_uuid` listed twice under `devices` is rejected at startup.
+
+One automatic SQLite migration adds the temperature chart setting. Back up the config volume before upgrading. InfluxDB is unchanged.
+
+To use attribute overrides, edit `/opt/scrutiny/config/scrutiny.yaml` in the config volume: the chart only seeds this file on first startup and keeps an existing one.
+
 ## 0.3.2
 
 ### Chart changes

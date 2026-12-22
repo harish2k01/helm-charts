@@ -193,8 +193,8 @@
       "name": "Scrutiny",
       "slug": "scrutiny",
       "category": "Monitoring",
-      "version": "0.3.2",
-      "appVersion": "v0.10.0-web",
+      "version": "0.3.3",
+      "appVersion": "v0.11.0-web",
       "description": "Scrutiny web/API hub for remote S.M.A.R.T collectors",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/scrutiny.png"
     },
