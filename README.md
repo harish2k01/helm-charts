@@ -67,7 +67,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 
 | Chart | Chart Version | App Version | Category | Description |
 | --- | ---: | ---: | --- | --- |
-| [`adguard-home`](charts/adguard-home) | `0.3.2` | `v1.0.2` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
+| [`adguard-home`](charts/adguard-home) | `0.3.3` | `v1.0.3` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.3` | `v0.10.3` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.4.2` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
@@ -75,15 +75,15 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
 | [`firefly-iii`](charts/firefly-iii) | `0.4.1` | `version-6.7.20` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
-| [`ghost`](charts/ghost) | `0.3.11` | `6.84.1-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
+| [`ghost`](charts/ghost) | `0.3.12` | `6.85.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.4.2` | `2.10.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
 | [`navidrome`](charts/navidrome) | `0.4.0` | `0.65.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
-| [`pocket-id`](charts/pocket-id) | `0.4.1` | `v3.2.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
+| [`pocket-id`](charts/pocket-id) | `0.4.2` | `v3.3.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.2.3` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
-| [`prowlarr`](charts/prowlarr) | `0.5.2` | `3.1.0` | Media | Deploys Prowlarr indexer management for media automation. |
+| [`prowlarr`](charts/prowlarr) | `0.5.3` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.1` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
 | [`qbittorrent`](charts/qbittorrent) | `0.3.3` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
@@ -97,7 +97,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
 | [`uptime-kuma`](charts/uptime-kuma) | `0.3.5` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
-| [`vaultwarden`](charts/vaultwarden) | `0.3.0` | `1.37.5` | Security | Deploys Vaultwarden password management on Kubernetes. |
+| [`vaultwarden`](charts/vaultwarden) | `0.4.0` | `1.38.0` | Security | Deploys Vaultwarden password management on Kubernetes. |
 
 ## Media Automation Pattern
 
