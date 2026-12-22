@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.2
+
+### Application changes
+
+Firefly III 6.7.20 → 6.7.23 ([6.7.21](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.21), [6.7.22](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.22), [6.7.23](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.23)):
+
+- Security: search terms and piggy bank names in audit logs are escaped, rule engine sanitization and preference name filtering are corrected, and OAuth device grants are disabled. Clients that sign in with the device flow must use another grant or a personal access token.
+- Rules set to "when a transaction is created" no longer run on edits, and rules can no longer change the amount of reconciled transactions.
+- Monthly summaries update when a transaction moves to another month. Filters and sorting stay applied after a page refresh.
+- Dashboard charts can be hidden.
+
+No database migrations or new environment variables.
+
 ## 0.4.1
 
 ### Chart changes

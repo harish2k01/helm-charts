@@ -58,7 +58,7 @@
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy. Pin this to a concrete version for repeatable installs and predictable upgrades.",
-          "default": "version-6.7.20"
+          "default": "version-6.7.23"
         }
       }
     },
