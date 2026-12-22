@@ -20,7 +20,7 @@ helm install pocket-id harish2k01/pocket-id
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.4.1
+helm install pocket-id oci://ghcr.io/harish2k01/helm-charts/pocket-id --version 0.4.2
 ```
 
 ## Required Configuration
@@ -134,7 +134,7 @@ Chart 0.4.0 moves to Pocket ID v3, which cannot be rolled back except by restori
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of Pocket ID replicas |
 | `image.repository` | string | `ghcr.io/pocket-id/pocket-id` | Container image repository |
-| `image.tag` | string | `v3.2.0` | Container image tag |
+| `image.tag` | string | `v3.3.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `podSecurityContext` | object | `{runAsNonRoot: true, runAsUser: 65532, runAsGroup: 65532, fsGroup: 65532, fsGroupChangePolicy: OnRootMismatch, seccompProfile: {type: RuntimeDefault}}` | Pod security context; Pocket ID v3 runs as 65532 |
 | `securityContext` | object | `{allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}` | Container security context |

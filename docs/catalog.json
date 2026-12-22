@@ -130,8 +130,8 @@
       "name": "Pocket ID",
       "slug": "pocket-id",
       "category": "Security",
-      "version": "0.4.1",
-      "appVersion": "v3.2.0",
+      "version": "0.4.2",
+      "appVersion": "v3.3.0",
       "description": "Deploys Pocket ID passkey-based OIDC provider on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/pocket-id.png"
     },
