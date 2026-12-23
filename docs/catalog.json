@@ -85,8 +85,8 @@
       "name": "Homepage",
       "slug": "homepage",
       "category": "Dashboard",
-      "version": "0.4.2",
-      "appVersion": "2.10.0",
+      "version": "0.4.3",
+      "appVersion": "2.11.0",
       "description": "Deploys Homepage dashboard on Kubernetes.",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/homepage.png"
     },
