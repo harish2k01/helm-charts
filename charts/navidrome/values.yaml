@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: deluan/navidrome
-  tag: "0.65.0"
+  tag: "0.66.0"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
@@ -129,6 +129,8 @@ env:
   # ND_ENABLENOWPLAYING: "true"
   # Enable ReplayGain options in the UI Upstream default: true.
   # ND_ENABLEREPLAYGAIN: "true"
+  # Allow the Subsonic API to send real file paths to non-admin users whose player has "Report Real Path" on. Set to false to never send them. Upstream default: true.
+  # ND_ENABLEREPORTREALPATHS: "true"
   # Every 30 minutes, check if the database query statistics are more than 24 hours old or were marked stale by a database change, and refresh them with SQLite's AN Upstream default: true.
   # ND_ENABLESCHEDULEDDBANALYZE: "true"
   # Enable/disable scrobble history Upstream default: true.
@@ -149,6 +151,12 @@ env:
   # ND_EXTAUTH_USERHEADER: "Remote-User"
   # URL to redirect users to after logout when using externalized authentication. Allows completing logout from the external auth provider (SSO, OIDC, etc.) Upstream default: _Empty_.
   # ND_EXTAUTH_LOGOUTURL: ""
+  # The one header to read the client IP from, when the request comes from a proxy in ND_EXTAUTH_TRUSTEDSOURCES. Empty uses X-Forwarded-For, then X-Real-IP, then True-Client-IP. Upstream default: _Empty_.
+  # ND_CLIENTIPHEADER: ""
+  # Let plugin logins and external authentication create users that do not exist yet. Set to false to allow only existing users. Upstream default: true.
+  # ND_AUTOCREATEUSERS: "true"
+  # Hide the username and password form on the login page. Password logins through the API still work, and /app/#/login?password still shows the form. Upstream default: false.
+  # ND_HIDEPASSWORDLOGIN: "false"
   # Path to ffmpeg executable. Use it when Navidrome cannot find it, or you want to use a specific version Upstream default: _Empty_ (search in the PATH).
   # ND_FFMPEGPATH: ""
   # Send basic info to your own Google Analytics account. Must be in the format UA-XXXXXXXX Upstream default: _Empty_ (disabled).
