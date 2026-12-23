@@ -1,5 +1,17 @@
 # Upgrade notes
 
+## 0.4.3 — Homepage 2.11.0
+
+### Application changes
+
+Homepage [2.10.0 → 2.11.0](https://github.com/gethomepage/homepage/releases/tag/v2.11.0):
+
+- The Bookorbit widget supports Bookorbit 3.13.0, and the Omada widget supports controller 6.4.
+- An unreachable TrueNAS host no longer crashes Homepage when the TrueNAS widget uses its websocket API.
+- Fixes for the Tracearr, SABnzbd and GameDig widgets.
+
+Configuration files, environment variables, the port and the config path are unchanged.
+
 ## 0.4.2 — Homepage 2.10.0
 
 ### Application changes
