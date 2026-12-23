@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.5.0
+
+### Application changes
+
+Navidrome [v0.66.0](https://github.com/navidrome/navidrome/releases/tag/v0.66.0) fixes nine security vulnerabilities, two of them rated High (memory exhaustion without a login through the Subsonic login limiter and through compressed responses). Upgrade promptly.
+
+**Back up the complete `/data` volume before upgrading.** The first start converts every date in the database to a new format, which can take some time on a large library. Older versions cannot read the converted database, so rollback to 0.65.x requires restoring that backup.
+
+Behaviour changes:
+
+- Behind a reverse proxy, `X-Forwarded-For` now wins over `X-Real-IP` and `True-Client-IP`. If your proxy sets only one of these headers, set `env.ND_CLIENTIPHEADER` to that header (it only takes effect with `env.ND_EXTAUTH_TRUSTEDSOURCES`).
+- Remote artwork and plugins can no longer reach addresses that are not routable on the internet, including `100.64.0.0/10` (used by Tailscale).
+- `ND_ENABLEDOWNLOADS: "false"` now also blocks downloads through the Jellyfin API.
+- Smart playlists sorted by title, album, artist or date added may change order.
+- Run a full scan after the upgrade to correct artist sizes, codec names and tags that are not valid UTF-8.
+- Deezer may close its public API as soon as January 2027. It is first in the default `Agents` and is the only built-in source of artist images.
+
+New optional settings, all via `env`: `ND_HIDEPASSWORDLOGIN`, `ND_AUTOCREATEUSERS`, `ND_CLIENTIPHEADER`, `ND_ENABLEREPORTREALPATHS`.
+
+### Chart changes
+
+Add the new options to the commented configuration reference. Workload templates, ports, probes and persistence paths are unchanged.
+
 ## 0.4.0
 
 ### Application changes

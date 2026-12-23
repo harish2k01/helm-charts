@@ -1,8 +1,8 @@
 # navidrome runtime configuration
 
-This chart passes the existing/new supported runtime options through the extensible `env` map; 142 documented names are listed below. Optional examples in `values.yaml` are commented so they cannot enable a feature or override an existing application setting. All environment values must be quoted strings. Upstream defaults are distinct from chart defaults. Environment overrides take precedence over persisted app configuration.
+This chart passes the existing/new supported runtime options through the extensible `env` map; 151 documented names are listed below. Optional examples in `values.yaml` are commented so they cannot enable a feature or override an existing application setting. All environment values must be quoted strings. Upstream defaults are distinct from chart defaults. Environment overrides take precedence over persisted app configuration.
 
-Sources: [target-version configuration](https://github.com/navidrome/navidrome/blob/v0.65.0/conf/configuration.go), [full application comparison](https://github.com/navidrome/navidrome/compare/v0.61.2...v0.65.0).
+Sources: [target-version configuration](https://github.com/navidrome/navidrome/blob/v0.66.0/conf/configuration.go), [full application comparison](https://github.com/navidrome/navidrome/compare/v0.61.2...v0.66.0).
 
 | Environment variable | Upstream default when unset | Purpose |
 | --- | --- | --- |
@@ -55,6 +55,7 @@ Sources: [target-version configuration](https://github.com/navidrome/navidrome/b
 | `ND_ENABLENATURALSORTING` | false | Sort names containing numbers in human order (Foo 2 before Foo 10). Off by default because it can slow down large libraries, see #6015 |
 | `ND_ENABLENOWPLAYING` | true | Enable/disable the Now Playing feature that tracks what songs users are currently listening to. When disabled, the "Now Playing" functionality and admin panel will be unavailable |
 | `ND_ENABLEREPLAYGAIN` | true | Enable ReplayGain options in the UI |
+| `ND_ENABLEREPORTREALPATHS` | true | Allow the Subsonic API to send real file paths to non-admin users whose player has "Report Real Path" on. Set to false to never send them |
 | `ND_ENABLESCHEDULEDDBANALYZE` | true | Every 30 minutes, check if the database query statistics are more than 24 hours old or were marked stale by a database change, and refresh them with SQLite's ANALYZE. Navidrome skips the check while a scan runs. Stale statistics can make queries slow on large libraries |
 | `ND_ENABLESCROBBLEHISTORY` | true | Enable/disable scrobble history |
 | `ND_ENABLESHARING` | true | Enable the Sharing feature |
@@ -65,6 +66,9 @@ Sources: [target-version configuration](https://github.com/navidrome/navidrome/b
 | `ND_EXTAUTH_TRUSTEDSOURCES` | _Empty_ | Comma separated list of IP CIDRs (or when listening on a UNIX socket the special value @) which are allowed to use reverse proxy authentication. Empty means "deny all". Click here for details. Note: This option is unnecessary for most reverse proxy setups, only for _authenticating_ reverse proxies. |
 | `ND_EXTAUTH_USERHEADER` | "Remote-User" | HTTP header containing the user name from an authenticating proxy. Click here for details. |
 | `ND_EXTAUTH_LOGOUTURL` | _Empty_ | URL to redirect users to after logout when using externalized authentication. Allows completing logout from the external auth provider (SSO, OIDC, etc.) |
+| `ND_CLIENTIPHEADER` | _Empty_ | The one header to read the client IP from, when the request comes from a proxy in ND_EXTAUTH_TRUSTEDSOURCES. Empty uses X-Forwarded-For, then X-Real-IP, then True-Client-IP |
+| `ND_AUTOCREATEUSERS` | true | Let plugin logins and external authentication create users that do not exist yet. Set to false to allow only existing users |
+| `ND_HIDEPASSWORDLOGIN` | false | Hide the username and password form on the login page. Password logins through the API still work, and /app/#/login?password still shows the form |
 | `ND_FFMPEGPATH` | _Empty_ (search in the PATH) | Path to ffmpeg executable. Use it when Navidrome cannot find it, or you want to use a specific version |
 | `ND_GATRACKINGID` | _Empty_ (disabled) | Send basic info to your own Google Analytics account. Must be in the format UA-XXXXXXXX |
 | `ND_HTTPHEADERS_FRAMEOPTIONS` | "DENY" | Allows the X-Frame-Options header value to be set with a custom value. Ex: "SAMEORIGIN" |
