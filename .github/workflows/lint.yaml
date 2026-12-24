@@ -54,7 +54,7 @@ jobs:
       - name: Setup Helm
         uses: azure/setup-helm@v5
         with:
-          version: v4.3.1
+          version: v4.3.3
 
       - name: Lint charts
         run: helm lint charts/*
