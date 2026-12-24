@@ -39,7 +39,9 @@ env:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    # charts.harish2k01.in answers GitHub-hosted runners with 403, so the published history
+    # can only be restored from the home network.
+    runs-on: helm-charts-runner
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -58,11 +60,6 @@ jobs:
           token: ${{ steps.app-token.outputs.token }}
           persist-credentials: false
           fetch-depth: 0
-
-      - name: Setup Helm
-        uses: azure/setup-helm@v5
-        with:
-          version: v4.3.1
 
       - name: Setup Node.js
         uses: actions/setup-node@v7
