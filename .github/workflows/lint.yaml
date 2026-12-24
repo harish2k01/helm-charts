@@ -44,12 +44,17 @@ on:
 
 jobs:
   lint:
-    runs-on: helm-charts-runner
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v5
+        with:
+          version: v4.3.1
 
       - name: Lint charts
         run: helm lint charts/*
@@ -77,7 +82,7 @@ jobs:
 
   release-ready:
     if: github.event_name == 'pull_request'
-    runs-on: helm-charts-runner
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
