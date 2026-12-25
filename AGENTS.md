@@ -170,7 +170,7 @@ Keep the catalog sorted consistently with the surrounding table.
 
 ## Catalog website
 
-The site in `docs/` uses `docs/index.html`, `docs/assets/catalog.css`, and `docs/assets/catalog.js`. `docs/assets/homelab-mark.svg` is Harish's H/home/server mark and favicon.
+The site in `docs/` uses `docs/index.html`, `docs/assets/catalog.css`, `docs/assets/catalog.js`, and `docs/assets/analytics.js` (Umami crawler filter and outbound link events). `docs/assets/homelab-mark.svg` is Harish's H/home/server mark and favicon.
 
 After adding, removing, renaming, or updating a chart, update the root README catalog row and run:
 
