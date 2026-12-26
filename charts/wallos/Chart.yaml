@@ -1,0 +1,23 @@
+apiVersion: v2
+name: wallos
+description: Deploys Wallos subscription and recurring payment tracking on Kubernetes
+type: application
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/wallos.png
+version: 0.1.0
+appVersion: "6.2.1"
+home: https://wallosapp.com
+sources:
+  - https://github.com/ellite/Wallos
+  - https://hub.docker.com/r/bellamy/wallos
+keywords:
+  - wallos
+  - subscriptions
+  - finance
+  - budget
+annotations:
+  artifacthub.io/license: GPL-3.0
+  artifacthub.io/images: |
+    - name: wallos
+      image: bellamy/wallos:6.2.1
+maintainers:
+  - name: harish2k01

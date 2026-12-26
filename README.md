@@ -73,13 +73,16 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.6` | `2026.12.2` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
+| [`filebrowser-quantum`](charts/filebrowser-quantum) | `0.1.0` | `2.1.1-stable` | Storage | Deploys the FileBrowser Quantum web file manager for existing file shares. |
 | [`firefly-iii`](charts/firefly-iii) | `0.4.2` | `version-6.7.23` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
+| [`freshrss`](charts/freshrss) | `0.1.0` | `1.31.1` | Reading | Deploys the FreshRSS feed reader with scheduled refresh and mobile app APIs. |
 | [`ghost`](charts/ghost) | `0.3.12` | `6.85.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.4.3` | `2.11.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
 | [`navidrome`](charts/navidrome) | `0.5.0` | `0.66.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
+| [`ntfy`](charts/ntfy) | `0.1.0` | `v2.39.0` | Notifications | Deploys the ntfy push notification server with private topics by default. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
 | [`pocket-id`](charts/pocket-id) | `0.4.2` | `v3.3.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.2.3` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
@@ -98,6 +101,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
 | [`uptime-kuma`](charts/uptime-kuma) | `0.3.5` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
 | [`vaultwarden`](charts/vaultwarden) | `0.4.0` | `1.38.0` | Security | Deploys Vaultwarden password management on Kubernetes. |
+| [`wallos`](charts/wallos) | `0.1.0` | `6.2.1` | Finance | Deploys Wallos subscription tracking with persistent data and optional OIDC login. |
 
 ## Media Automation Pattern
 
