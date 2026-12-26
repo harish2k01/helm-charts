@@ -10,7 +10,7 @@ strategy:
 image:
   repository: lscr.io/linuxserver/speedtest-tracker
   pullPolicy: IfNotPresent
-  tag: "1.15.3"
+  tag: "1.16.1"
 
 imagePullSecrets: []
 nameOverride: ""
