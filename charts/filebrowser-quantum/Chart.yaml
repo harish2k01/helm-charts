@@ -1,0 +1,24 @@
+apiVersion: v2
+name: filebrowser-quantum
+description: Deploys the FileBrowser Quantum web file manager on Kubernetes
+type: application
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/filebrowser-quantum.png
+version: 0.1.0
+appVersion: "2.1.1-stable"
+home: https://filebrowserquantum.com
+sources:
+  - https://github.com/gtsteffaniak/filebrowser
+  - https://hub.docker.com/r/gtstef/filebrowser
+keywords:
+  - filebrowser
+  - filebrowser-quantum
+  - files
+  - storage
+  - nas
+annotations:
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/images: |
+    - name: filebrowser-quantum
+      image: gtstef/filebrowser:2.1.1-stable
+maintainers:
+  - name: harish2k01

@@ -1,0 +1,23 @@
+apiVersion: v2
+name: ntfy
+description: Deploys the ntfy push notification server on Kubernetes
+type: application
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/ntfy.png
+version: 0.1.0
+appVersion: "v2.39.0"
+home: https://ntfy.sh
+sources:
+  - https://github.com/binwiederhier/ntfy
+  - https://hub.docker.com/r/binwiederhier/ntfy
+keywords:
+  - ntfy
+  - notifications
+  - push
+  - alerts
+annotations:
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/images: |
+    - name: ntfy
+      image: binwiederhier/ntfy:v2.39.0
+maintainers:
+  - name: harish2k01

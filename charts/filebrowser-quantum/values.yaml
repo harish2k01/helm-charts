@@ -1,0 +1,272 @@
+# Number of pods. FileBrowser Quantum keeps its data in SQLite on one volume, so use 1, or 0 to
+# stop it for a backup.
+replicaCount: 1
+
+# Container image. Pin the tag for repeatable rollouts.
+image:
+  repository: gtstef/filebrowser
+  tag: "2.1.1-stable"
+  pullPolicy: IfNotPresent
+
+# Use imagePullSecrets when pulling from a private registry mirror.
+imagePullSecrets: []
+
+# Override generated resource names when integrating with existing naming rules.
+nameOverride: ""
+fullnameOverride: ""
+
+# Extra pod metadata for backup, reload, policy, or observability controllers.
+podAnnotations: {}
+podLabels: {}
+
+# Pod-level security defaults. The image runs as UID/GID 1000; fsGroup gives that user
+# write access to the data volume. Change runAsUser/runAsGroup when your file share
+# belongs to another user, and keep fsGroup in step with them.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+  seccompProfile:
+    type: RuntimeDefault
+
+# Container security context. FileBrowser Quantum needs no Linux capabilities.
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+# Extra non-secret environment variables. The chart sets FILEBROWSER_CONFIG itself.
+env:
+  TZ: UTC
+
+# FileBrowser Quantum configuration, written to a ConfigMap as config.yaml. Any
+# upstream option can be added: https://filebrowserquantum.com/en/docs/configuration/
+# Never put passwords or keys here; use secretEnv. The pod restarts when it changes.
+config:
+  http:
+    # Keep in step with containerPorts. Ports below 1024 need extra privileges.
+    port: 8080
+    baseURL: /
+    # Public URL used in share links.
+    # externalUrl: https://files.example.com
+    # Reverse proxies whose X-Forwarded-* headers are trusted.
+    # trustProxyHeaders: true
+    # trustedProxies:
+    #   - 10.0.0.0/8
+  server:
+    # Thumbnails, uploads in progress and the search index. Mounted by
+    # persistence.cache.
+    cacheDir: /cache
+    database:
+      path: /home/filebrowser/data/database.sqlite
+    # Folders shown in the UI. Each path must be mounted, by persistence.files or by
+    # extraVolumes/extraVolumeMounts.
+    sources:
+      - path: /srv
+        name: Files
+        config:
+          # Give new users access to this source.
+          defaultEnabled: true
+          # Block every change from the UI, WebDAV and the API.
+          # readOnly: true
+    logging:
+      - levels: info|warning|error
+  auth:
+    methods:
+      password:
+        enabled: true
+        # Set the password with secretEnv (FILEBROWSER_ADMIN_PASSWORD).
+        adminUsername: admin
+        minLength: 12
+        signup: false
+      # oidc:
+      #   enabled: true
+      #   issuerUrl: https://id.example.com
+      #   scopes: openid email profile groups
+      #   adminGroup: filebrowser_admin
+
+# Additional environment sources, such as an existing Secret or ConfigMap. Entries in
+# env and secretEnv take precedence.
+envFrom: []
+
+# Sensitive environment variables. Prefer existingSecret with keys that map your own
+# Secret. create: true stores the values below in a chart-managed Secret, which suits
+# test installs only.
+secretEnv:
+  create: false
+  # Name of the chart-managed Secret. Defaults to <fullname>-secret.
+  name: ""
+  values:
+    FILEBROWSER_ADMIN_PASSWORD: ""
+    FILEBROWSER_JWT_TOKEN_SECRET: ""
+    FILEBROWSER_TOTP_SECRET: ""
+    FILEBROWSER_OIDC_CLIENT_ID: ""
+    FILEBROWSER_OIDC_CLIENT_SECRET: ""
+  existingSecret:
+    name: ""
+    keys: []
+    #  - envName: FILEBROWSER_ADMIN_PASSWORD
+    #    secretKey: filebrowser-admin-password
+    #    optional: false
+
+# Override the image entrypoint or arguments only for debugging or advanced setups.
+command: []
+args: []
+
+# Service for the Web UI and API.
+service:
+  type: ClusterIP
+  annotations: {}
+  port: 80
+  targetPort: http
+  portName: http
+  extraPorts: []
+
+# Container ports. Change the number together with the application's listen setting.
+containerPorts:
+  - name: http
+    containerPort: 8080
+    protocol: TCP
+
+# Persistent application data in one claim:
+# /home/filebrowser/data: users, shares and settings database
+persistence:
+  data:
+    enabled: true
+    mountPath: /home/filebrowser/data
+    # Reuse a claim you manage instead of creating one.
+    existingClaim: ""
+    accessModes:
+      - ReadWriteOnce
+    size: 1Gi
+    # Empty uses the cluster's default storage class. Use block storage, not NFS.
+    storageClassName: ""
+    # Extra claim annotations, for example to keep the claim on uninstall
+    # (helm.sh/resource-policy: keep).
+    annotations: {}
+  # Existing claim with the files to browse. Disabled, /srv is an empty folder.
+  files:
+    enabled: false
+    mountPath: /srv
+    existingClaim: ""
+    # Mount one folder of the claim instead of its root.
+    subPath: ""
+    # Set false only when users should upload, change or delete files.
+    readOnly: true
+  # Thumbnails, uploads in progress and the search index. An emptyDir is rebuilt after a
+  # restart; set existingClaim to keep it for large libraries.
+  cache:
+    enabled: true
+    mountPath: /cache
+    existingClaim: ""
+    sizeLimit: ""
+  # Scratch space at /tmp.
+  tmp:
+    enabled: true
+    mountPath: /tmp
+    sizeLimit: ""
+
+# Advanced volume hooks for more file shares that are not covered above.
+extraVolumes: []
+extraVolumeMounts: []
+
+# Optional Kubernetes Ingress for exposing the web UI.
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts: []
+  tls: []
+
+# Optional Gateway API HTTPRoute for exposing the web UI.
+# Gateway API routing. Requires Gateway API CRDs and a compatible controller.
+# Map keys (main, internal, external, etc.) are names you choose, not access policies.
+# Every enabled entry creates one HTTPRoute named <app-fullname>-<key>.
+httpRoutes:
+  main:
+    # Keep disabled until you provide Gateway references and application hostnames.
+    # Additional entries default to enabled when their enabled field is omitted.
+    enabled: false
+    # Per-route metadata, for example controller-specific annotations.
+    annotations: {}
+    # Attach this route to one or more Gateways/listeners. The Gateway must allow
+    # routes from this app's namespace. Omit namespace for a same-namespace Gateway;
+    # omit sectionName to target compatible listeners on that Gateway.
+    parentRefs: []
+    #  - name: internal-gateway
+    #    namespace: ingress
+    #    sectionName: https
+    #  - name: second-internal-gateway
+    #    namespace: ingress
+    #    sectionName: https
+    # Requests can match ANY hostname below, on ANY compatible parent above.
+    # These lists do not pair hostnames with individual Gateways by position.
+    hostnames: []
+    #  - app.internal.example.com
+    #  - app-alias.internal.example.com
+    # Match request paths/headers/methods and optionally apply Gateway API filters.
+    # Rules default to PathPrefix / when omitted. Backend references are generated
+    # from this chart's application Service and HTTP port, not supplied here.
+    rules:
+      - matches:
+          - path:
+              type: PathPrefix
+              value: /
+        # filters:
+        #   - type: RequestHeaderModifier
+        #     requestHeaderModifier:
+        #       set:
+        #         - name: X-Route
+        #           value: internal
+  # Use a separate entry when public hostnames should attach to another Gateway.
+  # external:
+  #   enabled: true
+  #   annotations: {}
+  #   parentRefs:
+  #     - name: external-gateway
+  #       namespace: ingress
+  #       sectionName: https
+  #   hostnames:
+  #     - app.example.com
+  #     - app-alias.example.com
+  #   rules:
+  #     - matches:
+  #         - path:
+  #             type: PathPrefix
+  #             value: /
+
+# Set requests and limits after watching real usage.
+resources: {}
+
+# Startup allows time for database migrations before liveness checks begin.
+startupProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 5
+  timeoutSeconds: 5
+  failureThreshold: 60
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: http
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+# Scheduling controls for choosing or avoiding nodes.
+nodeSelector: {}
+tolerations: []
+affinity: {}

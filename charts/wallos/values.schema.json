@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "wallos values",
+  "description": "Configurable Helm values for the wallos chart.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "replicaCount": {
+      "type": "integer",
+      "description": "Number of pods. Use 1, or 0 to stop the application.",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "image": {
+      "type": "object",
+      "description": "Container image settings.",
+      "additionalProperties": true,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "description": "Container image repository.",
+          "default": "bellamy/wallos"
+        },
+        "tag": {
+          "type": "string",
+          "description": "Container image tag.",
+          "default": "6.2.1"
+        },
+        "pullPolicy": {
+          "type": "string",
+          "description": "Image pull policy.",
+          "default": "IfNotPresent",
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ]
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "description": "Image pull secrets for private registries.",
+      "default": [],
+      "items": {}
+    },
+    "nameOverride": {
+      "type": "string",
+      "description": "Override the chart name in resource names.",
+      "default": ""
+    },
+    "fullnameOverride": {
+      "type": "string",
+      "description": "Override the full resource name.",
+      "default": ""
+    },
+    "podAnnotations": {
+      "type": "object",
+      "description": "Additional pod annotations.",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "podLabels": {
+      "type": "object",
+      "description": "Additional pod labels.",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "description": "Pod security context.",
+      "additionalProperties": true,
+      "default": {
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      }
+    },
+    "securityContext": {
+      "type": "object",
+      "description": "Container security context.",
+      "additionalProperties": true,
+      "default": {
+        "allowPrivilegeEscalation": false
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "Non-secret environment variables. Empty values are omitted.",
+      "additionalProperties": true,
+      "properties": {
+        "TZ": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "description": "Value of the TZ environment variable.",
+          "default": "UTC"
+        }
+      }
+    },
+    "envFrom": {
+      "type": "array",
+      "description": "Additional environment sources.",
+      "default": [],
+      "items": {}
+    },
+    "secretEnv": {
+      "type": "object",
+      "description": "Sensitive environment variables from a chart-managed or existing Secret.",
+      "additionalProperties": true,
+      "properties": {
+        "create": {
+          "type": "boolean",
+          "description": "Create a Secret from secretEnv.values.",
+          "default": false
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the chart-managed Secret.",
+          "default": ""
+        },
+        "values": {
+          "type": "object",
+          "description": "Values stored in the chart-managed Secret.",
+          "additionalProperties": true,
+          "properties": {
+            "OIDC_CLIENT_SECRET": {
+              "type": "string",
+              "description": "OIDC client secret.",
+              "default": ""
+            }
+          }
+        },
+        "existingSecret": {
+          "type": "object",
+          "description": "Existing Secret to read values from.",
+          "additionalProperties": true,
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Existing Secret name.",
+              "default": ""
+            },
+            "keys": {
+              "type": "array",
+              "description": "Secret keys mapped to environment variables.",
+              "default": [],
+              "items": {
+                "type": "object",
+                "additionalProperties": true,
+                "required": [
+                  "envName",
+                  "secretKey"
+                ],
+                "properties": {
+                  "envName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Environment variable to set."
+                  },
+                  "secretKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Key in the Secret."
+                  },
+                  "optional": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Start even when the key is missing."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "command": {
+      "type": "array",
+      "description": "Override the image entrypoint.",
+      "default": [],
+      "items": {}
+    },
+    "args": {
+      "type": "array",
+      "description": "Container arguments.",
+      "default": [],
+      "items": {}
+    },
+    "service": {
+      "type": "object",
+      "description": "Service settings.",
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Service type.",
+          "default": "ClusterIP",
+          "enum": [
+            "ClusterIP",
+            "NodePort",
+            "LoadBalancer"
+          ]
+        },
+        "annotations": {
+          "type": "object",
+          "description": "Service annotations.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "port": {
+          "type": "integer",
+          "description": "Service port.",
+          "default": 80,
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "targetPort": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Target container port name or number.",
+          "default": "http"
+        },
+        "portName": {
+          "type": "string",
+          "description": "Service port name.",
+          "default": "http"
+        },
+        "extraPorts": {
+          "type": "array",
+          "description": "Additional Service ports.",
+          "default": [],
+          "items": {}
+        }
+      }
+    },
+    "containerPorts": {
+      "type": "array",
+      "description": "Container ports.",
+      "default": [
+        {
+          "name": "http",
+          "containerPort": 80,
+          "protocol": "TCP"
+        }
+      ],
+      "items": {}
+    },
+    "persistence": {
+      "type": "object",
+      "description": "Persistent and temporary storage.",
+      "additionalProperties": true,
+      "properties": {
+        "data": {
+          "type": "object",
+          "description": "Application data claim.",
+          "additionalProperties": true,
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Enable this volume.",
+              "default": true
+            },
+            "existingClaim": {
+              "type": "string",
+              "description": "Existing claim to use.",
+              "default": ""
+            },
+            "accessModes": {
+              "type": "array",
+              "description": "Claim access modes.",
+              "default": [
+                "ReadWriteOnce"
+              ],
+              "items": {}
+            },
+            "size": {
+              "type": "string",
+              "description": "Requested claim size.",
+              "default": "1Gi"
+            },
+            "storageClassName": {
+              "type": "string",
+              "description": "Storage class. Empty uses the cluster default.",
+              "default": ""
+            },
+            "annotations": {
+              "type": "object",
+              "description": "Claim annotations.",
+              "additionalProperties": true,
+              "default": {}
+            }
+          }
+        }
+      }
+    },
+    "extraVolumes": {
+      "type": "array",
+      "description": "Additional pod volumes.",
+      "default": [],
+      "items": {}
+    },
+    "extraVolumeMounts": {
+      "type": "array",
+      "description": "Additional container volume mounts.",
+      "default": [],
+      "items": {}
+    },
+    "ingress": {
+      "type": "object",
+      "description": "Kubernetes Ingress settings.",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Create an Ingress.",
+          "default": false
+        },
+        "className": {
+          "type": "string",
+          "description": "Ingress class name.",
+          "default": ""
+        },
+        "annotations": {
+          "type": "object",
+          "description": "Ingress annotations.",
+          "additionalProperties": true,
+          "default": {}
+        },
+        "hosts": {
+          "type": "array",
+          "description": "Ingress hosts and paths.",
+          "default": [],
+          "items": {}
+        },
+        "tls": {
+          "type": "array",
+          "description": "Ingress TLS entries.",
+          "default": [],
+          "items": {}
+        }
+      }
+    },
+    "httpRoutes": {
+      "type": "object",
+      "default": {
+        "main": {
+          "enabled": false,
+          "annotations": {},
+          "parentRefs": [],
+          "hostnames": [],
+          "rules": [
+            {
+              "matches": [
+                {
+                  "path": {
+                    "type": "PathPrefix",
+                    "value": "/"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "description": "Named HTTPRoutes with independent Gateway references, hostname lists, annotations and rules.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+        "maxLength": 40
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Create this named route."
+          },
+          "annotations": {
+            "type": "object",
+            "additionalProperties": true,
+            "description": "Annotations for this route."
+          },
+          "parentRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "description": "Gateway and optional listener attachments for this route."
+          },
+          "hostnames": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": "Explicit hostnames served by this route."
+          },
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "Gateway API rules and filters; backendRefs are supplied by the chart. Defaults to PathPrefix /."
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "enabled": {
+                  "const": false
+                }
+              },
+              "required": [
+                "enabled"
+              ]
+            },
+            "then": {},
+            "else": {
+              "required": [
+                "parentRefs",
+                "hostnames"
+              ],
+              "properties": {
+                "parentRefs": {
+                  "minItems": 1
+                },
+                "hostnames": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "resources": {
+      "type": "object",
+      "description": "Container resource requests and limits.",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "startupProbe": {
+      "type": "object",
+      "description": "Startup probe.",
+      "additionalProperties": true,
+      "default": {
+        "httpGet": {
+          "path": "/health.php",
+          "port": "http"
+        },
+        "periodSeconds": 5,
+        "timeoutSeconds": 5,
+        "failureThreshold": 60
+      }
+    },
+    "livenessProbe": {
+      "type": "object",
+      "description": "Liveness probe.",
+      "additionalProperties": true,
+      "default": {
+        "httpGet": {
+          "path": "/health.php",
+          "port": "http"
+        },
+        "periodSeconds": 30,
+        "timeoutSeconds": 5,
+        "failureThreshold": 3
+      }
+    },
+    "readinessProbe": {
+      "type": "object",
+      "description": "Readiness probe.",
+      "additionalProperties": true,
+      "default": {
+        "httpGet": {
+          "path": "/health.php",
+          "port": "http"
+        },
+        "periodSeconds": 10,
+        "timeoutSeconds": 5,
+        "failureThreshold": 3
+      }
+    },
+    "nodeSelector": {
+      "type": "object",
+      "description": "Node labels required for scheduling.",
+      "additionalProperties": true,
+      "default": {}
+    },
+    "tolerations": {
+      "type": "array",
+      "description": "Pod tolerations.",
+      "default": [],
+      "items": {}
+    },
+    "affinity": {
+      "type": "object",
+      "description": "Pod affinity rules.",
+      "additionalProperties": true,
+      "default": {}
+    }
+  }
+}

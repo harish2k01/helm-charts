@@ -1,0 +1,193 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "filebrowser-quantum.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "filebrowser-quantum.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "filebrowser-quantum.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      annotations:
+        checksum/config: {{ toYaml .Values.config | sha256sum }}
+        {{- if .Values.secretEnv.create }}
+        checksum/secret: {{ toYaml .Values.secretEnv.values | sha256sum }}
+        {{- end }}
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      labels:
+        {{- include "filebrowser-quantum.selectorLabels" . | nindent 8 }}
+        {{- with .Values.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      enableServiceLinks: false
+      {{- with .Values.imagePullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.podSecurityContext }}
+      securityContext:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: filebrowser-quantum
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.securityContext }}
+          securityContext:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.command }}
+          command:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.args }}
+          args:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          ports:
+            {{- toYaml .Values.containerPorts | nindent 12 }}
+          env:
+            - name: FILEBROWSER_CONFIG
+              value: /etc/filebrowser-quantum/config.yaml
+            {{- range $name, $value := .Values.env }}
+            {{- if ne (toString $value) "" }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.secretEnv.create }}
+            {{- range $name, $value := .Values.secretEnv.values }}
+            {{- if ne (toString $value) "" }}
+            - name: {{ $name }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "filebrowser-quantum.secretName" $ }}
+                  key: {{ $name }}
+            {{- end }}
+            {{- end }}
+            {{- end }}
+            {{- range .Values.secretEnv.existingSecret.keys }}
+            - name: {{ .envName }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "filebrowser-quantum.secretName" $ }}
+                  key: {{ .secretKey }}
+                  optional: {{ default false .optional }}
+            {{- end }}
+          {{- with .Values.envFrom }}
+          envFrom:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.startupProbe }}
+          startupProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.livenessProbe }}
+          livenessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.readinessProbe }}
+          readinessProbe:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if or .Values.persistence.data.enabled .Values.persistence.files.enabled .Values.persistence.cache.enabled .Values.persistence.tmp.enabled .Values.extraVolumeMounts .Values.config }}
+          volumeMounts:
+            - name: config
+              mountPath: /etc/filebrowser-quantum
+              readOnly: true
+            {{- if .Values.persistence.data.enabled }}
+            - name: data
+              mountPath: {{ .Values.persistence.data.mountPath }}
+            {{- end }}
+            {{- with .Values.persistence.files }}
+            {{- if .enabled }}
+            - name: files
+              mountPath: {{ .mountPath }}
+              {{- with .subPath }}
+              subPath: {{ . | quote }}
+              {{- end }}
+              readOnly: {{ .readOnly }}
+            {{- end }}
+            {{- end }}
+            {{- if .Values.persistence.cache.enabled }}
+            - name: cache
+              mountPath: {{ .Values.persistence.cache.mountPath }}
+            {{- end }}
+            {{- if .Values.persistence.tmp.enabled }}
+            - name: tmp
+              mountPath: {{ .Values.persistence.tmp.mountPath }}
+            {{- end }}
+            {{- with .Values.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          {{- end }}
+      {{- if or .Values.persistence.data.enabled .Values.persistence.files.enabled .Values.persistence.cache.enabled .Values.persistence.tmp.enabled .Values.extraVolumes .Values.config }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "filebrowser-quantum.configName" . }}
+        {{- if .Values.persistence.data.enabled }}
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ default (include "filebrowser-quantum.fullname" .) .Values.persistence.data.existingClaim }}
+        {{- end }}
+        {{- if .Values.persistence.files.enabled }}
+        - name: files
+          persistentVolumeClaim:
+            claimName: {{ required "persistence.files.existingClaim must name the claim with your files" .Values.persistence.files.existingClaim }}
+            readOnly: {{ .Values.persistence.files.readOnly }}
+        {{- end }}
+        {{- with .Values.persistence.cache }}
+        {{- if .enabled }}
+        - name: cache
+          {{- if .existingClaim }}
+          persistentVolumeClaim:
+            claimName: {{ .existingClaim }}
+          {{- else }}
+          emptyDir:
+            {{- if .sizeLimit }}
+            sizeLimit: {{ .sizeLimit }}
+            {{- else }} {}
+            {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- end }}
+        {{- with .Values.persistence.tmp }}
+        {{- if .enabled }}
+        - name: tmp
+          emptyDir:
+            {{- if .sizeLimit }}
+            sizeLimit: {{ .sizeLimit }}
+            {{- else }} {}
+            {{- end }}
+        {{- end }}
+        {{- end }}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
