@@ -154,8 +154,14 @@ persistence:
   storageClassName: ""
   scrutiny:
     size: 1Gi
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy.
+    labels: {}
   influxdb:
     size: 10Gi
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy.
+    labels: {}
 
 ingress:
   enabled: false

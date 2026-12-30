@@ -3,7 +3,7 @@ name: filebrowser-quantum
 description: Deploys the FileBrowser Quantum web file manager on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/filebrowser-quantum.png
-version: 0.1.0
+version: 0.2.0
 appVersion: "2.1.1-stable"
 home: https://filebrowserquantum.com
 sources:

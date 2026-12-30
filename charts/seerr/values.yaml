@@ -103,6 +103,9 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
 
 # Generic media mount support. Seerr usually talks to Jellyfin/*arr services
 # over HTTP and does not need direct media storage.

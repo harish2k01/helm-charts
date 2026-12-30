@@ -3,7 +3,7 @@ name: wallos
 description: Deploys Wallos subscription and recurring payment tracking on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/wallos.png
-version: 0.1.0
+version: 0.2.0
 appVersion: "6.2.1"
 home: https://wallosapp.com
 sources:
