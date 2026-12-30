@@ -20,7 +20,7 @@ helm install firefly-iii harish2k01/firefly-iii
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.4.2
+helm install firefly-iii oci://ghcr.io/harish2k01/helm-charts/firefly-iii --version 0.5.0
 ```
 
 The default inline secrets are placeholders for evaluation only. For persistent or public deployments, provide your own Kubernetes Secret and set `firefly.secrets.existingSecret`.
@@ -157,6 +157,7 @@ The application uses `Recreate` upgrades so the old pod releases its upload PVC 
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `persistence.upload.enabled` | bool | `true` | Create upload storage PVC |
+| `persistence.upload.labels` | object | `{}` | Extra labels for the generated claim |
 | `postgres.enabled` | bool | `true` | Deploy the internal PostgreSQL StatefulSet |
 | `cnpg.enabled` | bool | `false` | Use a CloudNativePG Cluster instead |
 | `cnpg.instances` | int | `1` | PostgreSQL instances; 2+ adds failover |

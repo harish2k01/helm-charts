@@ -147,6 +147,9 @@ persistence:
     # Extra claim annotations, for example to keep the claim on uninstall
     # (helm.sh/resource-policy: keep).
     annotations: {}
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
   # Existing claim with the files to browse. Disabled, /srv is an empty folder.
   files:
     enabled: false

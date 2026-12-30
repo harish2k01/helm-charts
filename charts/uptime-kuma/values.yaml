@@ -144,6 +144,9 @@ persistence:
   accessModes:
     - ReadWriteOnce
   size: 2Gi
+  # Extra claim labels, for example to select the volume for a storage or backup
+  # policy. Ignored when an existing claim is used.
+  labels: {}
   existingClaim: ""
 
 resources: {}

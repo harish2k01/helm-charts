@@ -267,6 +267,14 @@
               "type": "string",
               "description": "PersistentVolumeClaim storage request size.",
               "default": "1Gi"
+            },
+            "labels": {
+              "type": "object",
+              "description": "Extra labels for the generated PersistentVolumeClaim.",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {}
             }
           }
         },
@@ -279,6 +287,14 @@
               "type": "string",
               "description": "PersistentVolumeClaim storage request size.",
               "default": "10Gi"
+            },
+            "labels": {
+              "type": "object",
+              "description": "Extra labels for the generated PersistentVolumeClaim.",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {}
             }
           }
         }

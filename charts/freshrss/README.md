@@ -20,7 +20,7 @@ helm install freshrss harish2k01/freshrss
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install freshrss oci://ghcr.io/harish2k01/helm-charts/freshrss --version 0.1.0
+helm install freshrss oci://ghcr.io/harish2k01/helm-charts/freshrss --version 0.2.0
 ```
 
 ## First Start
@@ -130,6 +130,7 @@ ingress:
 | `persistence.data.size` | string | `1Gi` | Claim size |
 | `persistence.data.storageClassName` | string | `""` | Claim storage class |
 | `persistence.data.annotations` | object | `{}` | Claim annotations |
+| `persistence.data.labels` | object | `{}` | Extra labels for the generated claim |
 | `extraVolumes` | list | `[]` | Additional pod volumes |
 | `extraVolumeMounts` | list | `[]` | Additional container volume mounts |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |

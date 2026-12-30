@@ -20,7 +20,7 @@ helm install prowlarr harish2k01/prowlarr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.5.3
+helm install prowlarr oci://ghcr.io/harish2k01/helm-charts/prowlarr --version 0.6.0
 ```
 
 ## Install With Gateway API HTTPRoute
@@ -115,6 +115,7 @@ database:
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/config` |
 | `persistence.config.size` | string | `5Gi` | Config PVC size |
 | `persistence.config.storageClassName` | string | `""` | Config PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `resources` | object | `{}` | Container resource requests and limits |

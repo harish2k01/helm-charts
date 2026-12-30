@@ -406,6 +406,14 @@
           "type": "string",
           "description": "Name of an existing PersistentVolumeClaim to mount instead of creating a new one.",
           "default": ""
+        },
+        "labels": {
+          "type": "object",
+          "description": "Extra labels for the generated PersistentVolumeClaim.",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {}
         }
       }
     },

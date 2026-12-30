@@ -20,7 +20,7 @@ helm install adguard-home harish2k01/adguard-home
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install adguard-home oci://ghcr.io/harish2k01/helm-charts/adguard-home --version 0.3.3
+helm install adguard-home oci://ghcr.io/harish2k01/helm-charts/adguard-home --version 0.4.0
 ```
 
 ## First Run
@@ -163,6 +163,7 @@ persistence:
 | `persistence.existingClaim` | string | `""` | Existing PVC to reuse for all AdGuard Home data |
 | `persistence.size` | string | `3Gi` | Data PVC size |
 | `persistence.storageClassName` | string | `""` | StorageClass for the data PVC |
+| `persistence.labels` | object | `{}` | Extra labels for the generated claim |
 | `persistence.work.mountPath` | string | `/opt/adguardhome/work` | Work directory mount path |
 | `persistence.work.subPath` | string | `work` | PVC directory mounted at `/opt/adguardhome/work` |
 | `persistence.conf.mountPath` | string | `/opt/adguardhome/conf` | Configuration directory mount path |
