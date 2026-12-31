@@ -3,7 +3,7 @@ replicaCount: 1
 # Container image. Pin the tag for repeatable identity-provider rollouts.
 image:
   repository: ghcr.io/pocket-id/pocket-id
-  tag: "v3.3.0"
+  tag: "v3.6.0"
   pullPolicy: IfNotPresent
 
 # Use imagePullSecrets when pulling from a private registry mirror.
@@ -62,6 +62,8 @@ env:
   # ALLOW_INSECURE_CALLBACK_URLS: "false"
   # ALLOWED_FRAME_ANCESTORS: ""
   # INTERNAL_APP_URL: ""
+  # Previous public URL while moving to a new domain, so existing passkeys keep working there.
+  # PREVIOUS_APP_URL: ""
   # UI_CONFIG_DISABLED: "false"
   # DISABLE_RATE_LIMITING: "false"
   # FILE_BACKEND: filesystem # filesystem, database, s3, shared-filesystem
@@ -90,6 +92,7 @@ env:
   # LOGO_LIGHT_PATH: ""
   # LOGO_DARK_PATH: ""
   # FAVICON_PATH: ""
+  # SQUARE_LOGO_PATH: ""
   # BACKGROUND_IMAGE_PATH: ""
   # EMAIL_LOGO_PATH: ""
   # DEFAULT_PROFILE_PICTURE_PATH: ""
