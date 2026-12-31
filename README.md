@@ -84,7 +84,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`navidrome`](charts/navidrome) | `0.6.0` | `0.66.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
 | [`ntfy`](charts/ntfy) | `0.2.0` | `v2.39.0` | Notifications | Deploys the ntfy push notification server with private topics by default. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
-| [`pocket-id`](charts/pocket-id) | `0.4.2` | `v3.3.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
+| [`pocket-id`](charts/pocket-id) | `0.4.3` | `v3.6.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.3.0` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
 | [`prowlarr`](charts/prowlarr) | `0.6.0` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.1` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
