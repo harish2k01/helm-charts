@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+### Chart changes
+
+- Add `persistence.upload.labels` for extra labels on the generated PersistentVolumeClaim, for example to select it for a storage or backup policy. The default is empty, so existing claims are unchanged.
+
 ## 0.4.2
 
 ### Application changes

@@ -62,6 +62,9 @@ persistence:
     accessModes: [ReadWriteOnce]
     size: 2Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
 
 # The optional .NET parser powers custom-format tests and profile simulations.
 # It shares the app pod and is not exposed through the Service or public route.

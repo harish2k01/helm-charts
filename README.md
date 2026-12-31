@@ -67,41 +67,41 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 
 | Chart | Chart Version | App Version | Category | Description |
 | --- | ---: | ---: | --- | --- |
-| [`adguard-home`](charts/adguard-home) | `0.3.3` | `v1.0.3` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
+| [`adguard-home`](charts/adguard-home) | `0.4.0` | `v1.0.3` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
 | [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.3` | `v0.10.3` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
-| [`bazarr`](charts/bazarr) | `0.4.2` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
+| [`bazarr`](charts/bazarr) | `0.5.0` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.6` | `2026.12.2` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
-| [`filebrowser-quantum`](charts/filebrowser-quantum) | `0.1.0` | `2.1.1-stable` | Storage | Deploys the FileBrowser Quantum web file manager for existing file shares. |
-| [`firefly-iii`](charts/firefly-iii) | `0.4.2` | `version-6.7.23` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
+| [`filebrowser-quantum`](charts/filebrowser-quantum) | `0.2.0` | `2.1.1-stable` | Storage | Deploys the FileBrowser Quantum web file manager for existing file shares. |
+| [`firefly-iii`](charts/firefly-iii) | `0.5.0` | `version-6.7.23` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
-| [`freshrss`](charts/freshrss) | `0.1.0` | `1.31.1` | Reading | Deploys the FreshRSS feed reader with scheduled refresh and mobile app APIs. |
-| [`ghost`](charts/ghost) | `0.3.12` | `6.85.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
-| [`homepage`](charts/homepage) | `0.4.3` | `2.11.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
+| [`freshrss`](charts/freshrss) | `0.2.0` | `1.31.1` | Reading | Deploys the FreshRSS feed reader with scheduled refresh and mobile app APIs. |
+| [`ghost`](charts/ghost) | `0.4.0` | `6.85.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
+| [`homepage`](charts/homepage) | `0.5.0` | `2.11.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
-| [`navidrome`](charts/navidrome) | `0.5.0` | `0.66.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
-| [`ntfy`](charts/ntfy) | `0.1.0` | `v2.39.0` | Notifications | Deploys the ntfy push notification server with private topics by default. |
+| [`navidrome`](charts/navidrome) | `0.6.0` | `0.66.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
+| [`ntfy`](charts/ntfy) | `0.2.0` | `v2.39.0` | Notifications | Deploys the ntfy push notification server with private topics by default. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
 | [`pocket-id`](charts/pocket-id) | `0.4.2` | `v3.3.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
-| [`profilarr`](charts/profilarr) | `0.2.3` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
-| [`prowlarr`](charts/prowlarr) | `0.5.3` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
+| [`profilarr`](charts/profilarr) | `0.3.0` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
+| [`prowlarr`](charts/prowlarr) | `0.6.0` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.1` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
-| [`qbittorrent`](charts/qbittorrent) | `0.3.3` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
+| [`qbittorrent`](charts/qbittorrent) | `0.4.0` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
-| [`radarr`](charts/radarr) | `0.5.1` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
-| [`scrutiny`](charts/scrutiny) | `0.3.3` | `v0.11.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
-| [`seerr`](charts/seerr) | `0.4.1` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
-| [`sonarr`](charts/sonarr) | `0.4.1` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
-| [`speedtest-tracker`](charts/speedtest-tracker) | `0.5.1` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
-| [`syncthing`](charts/syncthing) | `0.3.3` | `2.2.0` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
+| [`radarr`](charts/radarr) | `0.6.0` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
+| [`scrutiny`](charts/scrutiny) | `0.4.0` | `v0.11.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
+| [`seerr`](charts/seerr) | `0.5.0` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
+| [`sonarr`](charts/sonarr) | `0.5.0` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |
+| [`speedtest-tracker`](charts/speedtest-tracker) | `0.6.0` | `1.15.3` | Monitoring | Deploys Speedtest Tracker for scheduled network performance checks. |
+| [`syncthing`](charts/syncthing) | `0.4.0` | `2.2.0` | Storage | Deploys Syncthing continuous file synchronization with persistent state and sync ports. |
 | [`tailscale`](charts/tailscale) | `0.2.1` | `v1.106.6` | Network | Deploys Tailscale as a Kubernetes subnet router and exit node. |
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
-| [`uptime-kuma`](charts/uptime-kuma) | `0.3.5` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
-| [`vaultwarden`](charts/vaultwarden) | `0.4.0` | `1.38.0` | Security | Deploys Vaultwarden password management on Kubernetes. |
-| [`wallos`](charts/wallos) | `0.1.0` | `6.2.1` | Finance | Deploys Wallos subscription tracking with persistent data and optional OIDC login. |
+| [`uptime-kuma`](charts/uptime-kuma) | `0.4.0` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
+| [`vaultwarden`](charts/vaultwarden) | `0.5.0` | `1.38.0` | Security | Deploys Vaultwarden password management on Kubernetes. |
+| [`wallos`](charts/wallos) | `0.2.0` | `6.2.1` | Finance | Deploys Wallos subscription tracking with persistent data and optional OIDC login. |
 
 ## Media Automation Pattern
 
