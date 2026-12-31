@@ -18,18 +18,31 @@
         "repository": {
           "type": "string",
           "description": "Container image repository used for the main application container.",
-          "default": "peterdavehello/tor-socks-proxy"
+          "default": "dockurr/tor"
         },
         "tag": {
           "type": "string",
           "description": "Container image tag to deploy. Pin this to a concrete version for repeatable installs and predictable upgrades.",
-          "default": "latest"
+          "default": "0.4.9.18"
         },
         "pullPolicy": {
           "type": "string",
           "description": "Kubernetes image pull policy for the container.",
-          "default": "Always"
+          "default": "IfNotPresent"
         }
+      }
+    },
+    "sharedExit": {
+      "type": "boolean",
+      "description": "Let all client pods share Tor circuits, so they leave from the same exit IP. Sites can then link those clients.",
+      "default": false
+    },
+    "extraArgs": {
+      "type": "array",
+      "description": "Extra Tor options appended to the default command line.",
+      "default": [],
+      "items": {
+        "type": "string"
       }
     },
     "imagePullSecrets": {

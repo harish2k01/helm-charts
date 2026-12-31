@@ -1,12 +1,20 @@
 replicaCount: 1
 
-# Container image for the upstream Tor SOCKS proxy. The Docker Compose service
-# used latest, so the chart mirrors that default. Pin image.tag in production if
-# you want fully repeatable rollouts.
+# Community image that follows Tor releases; the tag is the Tor version. Keep it
+# pinned so a restart never changes Tor by itself.
 image:
-  repository: peterdavehello/tor-socks-proxy
-  tag: "latest"
-  pullPolicy: Always
+  repository: dockurr/tor
+  tag: "0.4.9.18"
+  pullPolicy: IfNotPresent
+
+# By default Tor gives each client pod its own circuits, so two apps leave from
+# different exit IPs. Set to true when apps must share one, for example Prowlarr
+# reusing the cookies a challenge solver got. Sharing lets a site link those apps.
+sharedExit: false
+
+# Extra Tor options as command-line arguments, for example
+# ["--ExitNodes", "{de},{nl}", "--StrictNodes", "1"].
+extraArgs: []
 
 imagePullSecrets: []
 nameOverride: ""
@@ -14,8 +22,20 @@ fullnameOverride: ""
 
 podAnnotations: {}
 podLabels: {}
-podSecurityContext: {}
-securityContext: {}
+# Tor needs no root and no capabilities. fsGroup lets it write its data volume.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
 
 # Optional environment variables passed to the Tor proxy container.
 env: {}
@@ -37,12 +57,14 @@ service:
 # Tor control port.
 extraContainerPorts: []
 
-# Optional command/args overrides for advanced image customization.
+# Setting command or args replaces the chart's Tor command completely, including
+# sharedExit and extraArgs. To add options from a file instead, mount it at
+# /etc/tor/torrc.
 command: []
 args: []
 
-# Advanced volume hooks for custom mounts. The default proxy deployment is
-# stateless and does not require persistent storage.
+# Extra volumes, for example a ConfigMap with a torrc. The chart already mounts
+# an emptyDir at /var/lib/tor; nothing needs persistent storage.
 extraVolumes: []
 extraVolumeMounts: []
 
