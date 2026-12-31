@@ -18,7 +18,7 @@ helm install byparr harish2k01/byparr
 ## Install From OCI
 
 ```bash
-helm install byparr oci://ghcr.io/harish2k01/helm-charts/byparr --version 0.1.0
+helm install byparr oci://ghcr.io/harish2k01/helm-charts/byparr --version 0.1.1
 ```
 
 The chart creates only an internal ClusterIP Service. Byparr has no login and fetches any URL it is sent, so do not expose it outside the cluster.
@@ -37,9 +37,9 @@ Set the request timeout to at least 60 seconds. A challenge can take 40 seconds 
 
 Prowlarr repeats each request itself with the cookies Byparr returns, and sites accept those cookies only from the same public IP address. Prowlarr and Byparr must therefore leave through the same address:
 
-- Byparr ignores the proxy that Prowlarr sends with a request. Set `env.PROXY_SERVER` to use one.
-- If Prowlarr has a global proxy that Byparr does not use, add the indexer's domain to the proxy's ignored addresses in Prowlarr.
-- Tor is not suitable. Its exit address changes, and Byparr stops a request when that happens.
+- Byparr ignores the proxy that Prowlarr sends with a request. If Prowlarr has a global proxy, set `env.PROXY_SERVER` to the same one.
+- To reach an indexer without the proxy instead, leave `env.PROXY_SERVER` unset and add the indexer's domain to the proxy's ignored addresses in Prowlarr.
+- Tor works, for example `socks5://tor-proxy:9150`, but some sites refuse Tor addresses. If the exit address changes during a request, Byparr stops that request and it has to be tried again.
 
 A proxy that needs a login can take its credentials from a Secret:
 
