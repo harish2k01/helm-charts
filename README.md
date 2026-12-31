@@ -99,7 +99,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`tailscale`](charts/tailscale) | `0.2.1` | `v1.106.6` | Network | Deploys Tailscale as a Kubernetes subnet router and exit node. |
 | [`tor-proxy`](charts/tor-proxy) | `0.1.3` | `latest` | Network | Deploys a Tor SOCKS proxy for workloads that need routed egress. |
 | [`umami`](charts/umami) | `0.5.3` | `3.5.1` | Analytics | Deploys Umami privacy-focused web analytics with PostgreSQL. |
-| [`uptime-kuma`](charts/uptime-kuma) | `0.4.0` | `2.5.13-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
+| [`uptime-kuma`](charts/uptime-kuma) | `0.4.1` | `2.5.14-slim` | Monitoring | Deploys Uptime Kuma for self-hosted uptime monitoring. |
 | [`vaultwarden`](charts/vaultwarden) | `0.5.0` | `1.38.0` | Security | Deploys Vaultwarden password management on Kubernetes. |
 | [`wallos`](charts/wallos) | `0.2.0` | `6.2.1` | Finance | Deploys Wallos subscription tracking with persistent data and optional OIDC login. |
 
