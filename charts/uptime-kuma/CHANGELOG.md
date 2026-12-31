@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1
+
+### Application changes
+
+2.5.13-slim → 2.5.14-slim ([release](https://github.com/louislam/uptime-kuma/releases/tag/2.5.14), [source comparison](https://github.com/louislam/uptime-kuma/compare/2.5.13...2.5.14)).
+
+- Uptime statistics are saved with a corrected upsert, which avoids errors when several heartbeats are stored at once ([#8366](https://github.com/louislam/uptime-kuma/pull/8366)).
+- Dependency updates, including the glibc fix for rootless containers.
+
+No configuration, port or data path changes.
+
 ## 0.4.0
 
 ### Chart changes
