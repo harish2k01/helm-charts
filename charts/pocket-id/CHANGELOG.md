@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.4.3
+
+### Application changes
+
+Pocket ID v3.3.0 → v3.6.0 ([v3.4.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.4.0), [v3.5.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.5.0), [v3.6.0](https://github.com/pocket-id/pocket-id/releases/tag/v3.6.0)):
+
+- Many security fixes, including [GHSA-hc9r-cfgp-8fg8](https://github.com/pocket-id/pocket-id/security/advisories/GHSA-hc9r-cfgp-8fg8). Upgrading is recommended.
+- Callback URLs are matched more strictly: a URL without a path no longer matches every path of the host, and characters after a wildcard are no longer ignored. Check the callback URLs of your clients before upgrading.
+- Signing a user out everywhere also ends login codes, held-open requests and apps opened without staying signed in. Sessions, passkeys and API keys per user are limited.
+- Pocket ID waits for PostgreSQL at startup instead of exiting while it is unreachable.
+- New: token revocation, token exchange (RFC 8693), link previews, and moving to a new domain without losing passkeys.
+
+Five database migrations run at the first start. Back up the database before upgrading; going back to v3.3.0 needs that backup or `ALLOW_DOWNGRADE`.
+
+### Chart changes
+
+- Add commented `env` examples for `PREVIOUS_APP_URL` and `SQUARE_LOGO_PATH`.
+
 ## 0.4.2
 
 ### Application changes
