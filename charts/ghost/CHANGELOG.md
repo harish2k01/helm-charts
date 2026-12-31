@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1
+
+### Application changes
+
+Ghost 6.85.0 → 6.85.2 ([6.85.1](https://github.com/TryGhost/Ghost/releases/tag/v6.85.1), [6.85.2](https://github.com/TryGhost/Ghost/releases/tag/v6.85.2)):
+
+- Member one-time sign-in codes are handled more strictly: after 4 free retries the wait is now 24 hours instead of 1 hour. Adjust it with the `spam__otc_verification__*` settings if needed.
+- Member comment input is validated more strictly.
+- Dependency updates, including a security update of Hono.
+
+No database or content path changes.
+
 ## 0.4.0
 
 ### Chart changes

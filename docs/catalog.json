@@ -13,8 +13,8 @@
       "name": "Adguardhome Sync",
       "slug": "adguardhome-sync",
       "category": "Network",
-      "version": "0.2.3",
-      "appVersion": "v0.10.3",
+      "version": "0.2.4",
+      "appVersion": "v0.10.4",
       "description": "Synchronizes AdGuard Home configuration from an origin instance to replicas on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/adguardhome-sync.png"
     },
@@ -94,8 +94,8 @@
       "name": "Ghost",
       "slug": "ghost",
       "category": "Publishing",
-      "version": "0.4.0",
-      "appVersion": "6.85.0-alpine",
+      "version": "0.4.1",
+      "appVersion": "6.85.2-alpine",
       "description": "Deploys Ghost publishing platform on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png"
     },
@@ -157,8 +157,8 @@
       "name": "Pocket ID",
       "slug": "pocket-id",
       "category": "Security",
-      "version": "0.4.2",
-      "appVersion": "v3.3.0",
+      "version": "0.4.3",
+      "appVersion": "v3.6.0",
       "description": "Deploys Pocket ID passkey-based OIDC provider on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/pocket-id.png"
     },
@@ -211,8 +211,8 @@
       "name": "Radarr",
       "slug": "radarr",
       "category": "Media",
-      "version": "0.6.0",
-      "appVersion": "7.0.3",
+      "version": "0.6.1",
+      "appVersion": "7.1.2",
       "description": "Deploys Radarr movie automation on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/radarr.png"
     },
