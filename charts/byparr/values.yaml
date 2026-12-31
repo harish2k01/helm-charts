@@ -43,7 +43,7 @@ env:
 
 # Optional app variables (commented; upstream defaults apply when unset):
 # env:
-#   PROXY_SERVER: http://proxy.example.com:8080 # Send all browser traffic through a proxy with a stable exit IP.
+#   PROXY_SERVER: http://proxy.example.com:8080 # Send all browser traffic through a proxy. Use the same one as Prowlarr.
 #   BROWSER_TIMEZONE: Europe/Berlin # Fix the browser timezone instead of deriving it from the public IP.
 #   BROWSER_LOCALE: en-US # Fix the browser language instead of deriving it from the public IP.
 #   BLOCK_MEDIA: "false" # Block images, media and fonts unless a request says otherwise.
