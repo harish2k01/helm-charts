@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "title": "byparr values",
+  "description": "Configurable Helm values for the byparr chart.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "replicaCount": {
+      "type": "integer",
+      "description": "Number of application pod replicas to run. Increase for horizontally scalable services when storage and application behavior allow multiple pods.",
+      "default": 1
+    },
+    "image": {
+      "type": "object",
+      "description": "Container image settings for the main application container.",
+      "additionalProperties": true,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "description": "Container image repository used for the main application container.",
+          "default": "ghcr.io/thephaseless/byparr"
+        },
+        "tag": {
+          "type": "string",
+          "description": "Container image tag to deploy. Pin this to a concrete version for repeatable installs and predictable upgrades.",
+          "default": "3.1.1"
+        },
+        "pullPolicy": {
+          "type": "string",
+          "description": "Kubernetes image pull policy for the container.",
+          "default": "IfNotPresent"
+        }
+      }
+    },
+    "imagePullSecrets": {
+      "type": "array",
+      "description": "Optional list of image pull secrets used when the container image is stored in a private registry.",
+      "default": [],
+      "items": {}
+    },
+    "nameOverride": {
+      "type": "string",
+      "description": "Override the chart name portion used when generating Kubernetes resource names.",
+      "default": ""
+    },
+    "fullnameOverride": {
+      "type": "string",
+      "description": "Override the full generated Kubernetes resource name.",
+      "default": ""
+    },
+    "podAnnotations": {
+      "type": "object",
+      "description": "Additional annotations applied to application pods.",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "podLabels": {
+      "type": "object",
+      "description": "Additional labels applied to application pods.",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "podSecurityContext": {
+      "type": "object",
+      "description": "Pod-level security context applied to all containers in the pod.",
+      "additionalProperties": true,
+      "properties": {},
+      "default": {
+        "runAsNonRoot": true,
+        "runAsUser": 1000,
+        "runAsGroup": 1000,
+        "fsGroup": 1000,
+        "seccompProfile": {
+          "type": "RuntimeDefault"
+        }
+      }
+    },
+    "securityContext": {
+      "type": "object",
+      "description": "Container-level security context for the main application container.",
+      "additionalProperties": true,
+      "properties": {},
+      "default": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        }
+      }
+    },
+    "env": {
+      "type": "object",
+      "description": "Non-secret environment variables passed to the application container.",
+      "additionalProperties": true,
+      "properties": {
+        "LOG_LEVEL": {
+          "type": "string",
+          "description": "Byparr log level.",
+          "default": "info"
+        },
+        "TZ": {
+          "type": "string",
+          "description": "Fallback timezone when it cannot be derived from the public IP address.",
+          "default": "UTC"
+        }
+      }
+    },
+    "envFrom": {
+      "type": "array",
+      "description": "Secret or ConfigMap environment sources, for example proxy credentials.",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "service": {
+      "type": "object",
+      "description": "Kubernetes Service configuration for exposing the application inside the cluster.",
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Kubernetes Service type, such as ClusterIP, NodePort, or LoadBalancer.",
+          "default": "ClusterIP",
+          "enum": [
+            "ClusterIP",
+            "NodePort",
+            "LoadBalancer"
+          ]
+        },
+        "port": {
+          "type": "integer",
+          "description": "Service port exposed inside the cluster.",
+          "default": 8191
+        },
+        "targetPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Port Byparr listens on. Also sets the PORT environment variable.",
+          "default": 8191
+        },
+        "portName": {
+          "type": "string",
+          "description": "Name assigned to the Service port and matching container port where applicable.",
+          "default": "http"
+        }
+      }
+    },
+    "tmp": {
+      "type": "object",
+      "description": "Scratch space mounted at /tmp for browser profiles.",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether to mount this volume.",
+          "default": true
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "Memory",
+            ""
+          ],
+          "description": "Memory keeps the files in RAM and counts toward the memory limit; empty uses node disk.",
+          "default": "Memory"
+        },
+        "sizeLimit": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Maximum size of the volume.",
+          "default": "1Gi"
+        }
+      }
+    },
+    "shm": {
+      "type": "object",
+      "description": "Shared memory mounted at /dev/shm for the browser.",
+      "additionalProperties": true,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "description": "Whether to mount this volume.",
+          "default": true
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "Memory",
+            ""
+          ],
+          "description": "Memory keeps the files in RAM and counts toward the memory limit; empty uses node disk.",
+          "default": "Memory"
+        },
+        "sizeLimit": {
+          "type": [
+            "string",
+            "integer"
+          ],
+          "description": "Maximum size of the volume.",
+          "default": "1Gi"
+        }
+      }
+    },
+    "extraVolumes": {
+      "type": "array",
+      "description": "Additional Kubernetes volumes appended to the pod spec.",
+      "default": [],
+      "items": {}
+    },
+    "extraVolumeMounts": {
+      "type": "array",
+      "description": "Additional volume mounts appended to the main application container.",
+      "default": [],
+      "items": {}
+    },
+    "resources": {
+      "type": "object",
+      "description": "CPU and memory requests and limits for the main application container.",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "startupProbe": {
+      "type": "object",
+      "description": "Startup probe. Allows time for the GeoIP download before the port opens.",
+      "additionalProperties": true,
+      "default": {
+        "tcpSocket": {
+          "port": "http"
+        },
+        "periodSeconds": 10,
+        "timeoutSeconds": 5,
+        "failureThreshold": 60
+      }
+    },
+    "livenessProbe": {
+      "type": "object",
+      "description": "Liveness probe. Avoid /health, which starts a browser on every call.",
+      "additionalProperties": true,
+      "default": {
+        "tcpSocket": {
+          "port": "http"
+        },
+        "periodSeconds": 30,
+        "timeoutSeconds": 10,
+        "failureThreshold": 5
+      }
+    },
+    "readinessProbe": {
+      "type": "object",
+      "description": "Readiness probe used to decide when the pod can receive traffic.",
+      "additionalProperties": true,
+      "default": {
+        "tcpSocket": {
+          "port": "http"
+        },
+        "periodSeconds": 10,
+        "timeoutSeconds": 5,
+        "failureThreshold": 3
+      }
+    },
+    "nodeSelector": {
+      "type": "object",
+      "description": "Node selector constraints for scheduling pods onto matching nodes.",
+      "additionalProperties": true,
+      "properties": {}
+    },
+    "tolerations": {
+      "type": "array",
+      "description": "Pod tolerations that allow scheduling onto tainted nodes.",
+      "default": [],
+      "items": {}
+    },
+    "affinity": {
+      "type": "object",
+      "description": "Pod affinity and anti-affinity rules for advanced scheduling control.",
+      "additionalProperties": true,
+      "properties": {}
+    }
+  }
+}

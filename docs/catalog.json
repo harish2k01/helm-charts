@@ -37,6 +37,15 @@
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/bentopdf.png"
     },
     {
+      "name": "Byparr",
+      "slug": "byparr",
+      "category": "Media",
+      "version": "0.1.0",
+      "appVersion": "3.1.1",
+      "description": "Deploys Byparr, a FlareSolverr-compatible challenge solver, on Kubernetes",
+      "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/byparr.png"
+    },
+    {
       "name": "Cloudflared",
       "slug": "cloudflared",
       "category": "Network",

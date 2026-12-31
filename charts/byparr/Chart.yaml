@@ -1,0 +1,22 @@
+apiVersion: v2
+name: byparr
+description: Deploys Byparr, a FlareSolverr-compatible challenge solver, on Kubernetes
+type: application
+icon: https://raw.githubusercontent.com/selfhst/icons/main/png/byparr.png
+version: 0.1.0
+appVersion: "3.1.1"
+home: https://github.com/ThePhaseless/Byparr
+sources:
+  - https://github.com/ThePhaseless/Byparr
+keywords:
+  - byparr
+  - flaresolverr
+  - cloudflare
+  - prowlarr
+annotations:
+  artifacthub.io/license: GPL-3.0
+  artifacthub.io/images: |
+    - name: byparr
+      image: ghcr.io/thephaseless/byparr:3.1.1
+maintainers:
+  - name: harish2k01
