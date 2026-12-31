@@ -77,7 +77,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`firefly-iii`](charts/firefly-iii) | `0.5.0` | `version-6.7.23` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
 | [`freshrss`](charts/freshrss) | `0.2.0` | `1.31.1` | Reading | Deploys the FreshRSS feed reader with scheduled refresh and mobile app APIs. |
-| [`ghost`](charts/ghost) | `0.4.0` | `6.85.0-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
+| [`ghost`](charts/ghost) | `0.4.1` | `6.85.2-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
 | [`homepage`](charts/homepage) | `0.5.0` | `2.11.0` | Dashboard | Deploys Homepage dashboard with Kubernetes discovery support. |
 | [`jellyfin`](charts/jellyfin) | `0.3.1` | `10.11.11` | Media | Deploys Jellyfin media server with library mount support. |
 | [`k8s-debug-pod`](charts/k8s-debug-pod) | `0.1.2` | `0.1.1` | Operations | Deploys an Ubuntu-based Kubernetes troubleshooting pod. |
