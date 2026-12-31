@@ -88,7 +88,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`profilarr`](charts/profilarr) | `0.3.0` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
 | [`prowlarr`](charts/prowlarr) | `0.6.0` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.1` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
-| [`qbittorrent`](charts/qbittorrent) | `0.4.0` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
+| [`qbittorrent`](charts/qbittorrent) | `0.4.1` | `5.3.2` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
 | [`radarr`](charts/radarr) | `0.6.1` | `7.1.2` | Media | Deploys Radarr movie automation with reusable release values. |
 | [`scrutiny`](charts/scrutiny) | `0.4.0` | `v0.11.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
