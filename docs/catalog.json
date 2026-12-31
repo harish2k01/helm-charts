@@ -139,8 +139,8 @@
       "name": "ntfy",
       "slug": "ntfy",
       "category": "Notifications",
-      "version": "0.2.0",
-      "appVersion": "v2.39.0",
+      "version": "0.2.1",
+      "appVersion": "v2.41.0",
       "description": "Deploys the ntfy push notification server on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ntfy.png"
     },
