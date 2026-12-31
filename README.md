@@ -68,7 +68,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | Chart | Chart Version | App Version | Category | Description |
 | --- | ---: | ---: | --- | --- |
 | [`adguard-home`](charts/adguard-home) | `0.4.0` | `v1.0.3` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
-| [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.3` | `v0.10.3` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
+| [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.4` | `v0.10.4` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.5.0` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.6` | `2026.12.2` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
