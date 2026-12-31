@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.1
+
+### Application changes
+
+Radarr 7.0.3 → 7.1.2 ([release notes](https://github.com/Radarr/Radarr/releases/tag/v7.1.2.11103), [source diff](https://github.com/Radarr/Radarr/compare/v7.0.3.10918...v7.1.2.11103)):
+
+- Release parsing recognises H.266/VVC and the Encore and Redux editions, and keeps a year that is part of a movie title.
+- Manual import no longer fails for a download that is not completed. Movies no longer disappear from Discover after being added to the library.
+- API keys and Slack webhook URLs are hidden in logs. A vulnerable cryptography dependency is updated, and .NET moves to 10.0.16.
+- Housekeeping waits until other tasks have finished, and Disk Space lists virtiofs mounts.
+
+No new environment variables, ports or paths.
+
 ## 0.6.0
 
 ### Chart changes

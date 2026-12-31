@@ -68,7 +68,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | Chart | Chart Version | App Version | Category | Description |
 | --- | ---: | ---: | --- | --- |
 | [`adguard-home`](charts/adguard-home) | `0.4.0` | `v1.0.3` | Network | Deploys AdGuard Home DNS filtering with persistent configuration and DNS service ports. |
-| [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.3` | `v0.10.3` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
+| [`adguardhome-sync`](charts/adguardhome-sync) | `0.2.4` | `v0.10.4` | Network | Synchronizes AdGuard Home configuration from an origin instance to replicas. |
 | [`bazarr`](charts/bazarr) | `0.5.0` | `1.6.3` | Media | Deploys Bazarr subtitle automation on Kubernetes. |
 | [`bentopdf`](charts/bentopdf) | `0.3.4` | `2.8.12` | Documents | Deploys BentoPDF document conversion on Kubernetes. |
 | [`cloudflared`](charts/cloudflared) | `0.2.6` | `2026.12.2` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
@@ -84,13 +84,13 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`navidrome`](charts/navidrome) | `0.6.0` | `0.66.0` | Media | Deploys Navidrome music streaming with separate app data and music PVCs. |
 | [`ntfy`](charts/ntfy) | `0.2.0` | `v2.39.0` | Notifications | Deploys the ntfy push notification server with private topics by default. |
 | [`owncloud`](charts/owncloud) | `0.4.1` | `11.1.0` | Storage | Deploys ownCloud Server with persistent file storage, MariaDB, and Redis. |
-| [`pocket-id`](charts/pocket-id) | `0.4.2` | `v3.3.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
+| [`pocket-id`](charts/pocket-id) | `0.4.3` | `v3.6.0` | Security | Deploys Pocket ID passkey-based OIDC provider on Kubernetes. |
 | [`profilarr`](charts/profilarr) | `0.3.0` | `2.3.1` | Media | Deploys Profilarr profile management with optional release parsing for Radarr and Sonarr. |
 | [`prowlarr`](charts/prowlarr) | `0.6.0` | `3.2.1` | Media | Deploys Prowlarr indexer management for media automation. |
 | [`pve-exporter`](charts/pve-exporter) | `0.3.1` | `3.12.0` | Monitoring | Deploys the prometheus-pve-exporter for Proxmox VE metrics. |
 | [`qbittorrent`](charts/qbittorrent) | `0.4.0` | `5.3.1` | Media | Deploys qBittorrent with persistent configuration and media mounts. |
 | [`qbittorrent-exporter`](charts/qbittorrent-exporter) | `0.1.2` | `v2.0.4` | Monitoring | Deploys the martabal qBittorrent Prometheus exporter. |
-| [`radarr`](charts/radarr) | `0.6.0` | `7.0.3` | Media | Deploys Radarr movie automation with reusable release values. |
+| [`radarr`](charts/radarr) | `0.6.1` | `7.1.2` | Media | Deploys Radarr movie automation with reusable release values. |
 | [`scrutiny`](charts/scrutiny) | `0.4.0` | `v0.11.0-web` | Monitoring | Deploys Scrutiny web and API components for S.M.A.R.T. collectors. |
 | [`seerr`](charts/seerr) | `0.5.0` | `v3.5.2` | Media | Deploys Seerr media request management for shared libraries. |
 | [`sonarr`](charts/sonarr) | `0.5.0` | `4.0.20` | Media | Deploys Sonarr TV automation with PVC and ingress options. |

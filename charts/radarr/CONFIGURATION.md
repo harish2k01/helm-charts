@@ -2,7 +2,7 @@
 
 This chart passes the existing/new supported runtime options through the extensible `env` map; 51 documented names are listed below. Optional examples in `values.yaml` are commented so they cannot enable a feature or override an existing application setting. All environment values must be quoted strings. Upstream defaults are distinct from chart defaults. Environment overrides take precedence over persisted app configuration.
 
-Sources: [target-version configuration](https://github.com/Radarr/Radarr/tree/v7.0.3.10918/src/NzbDrone.Common/Options), [full application comparison](https://github.com/Radarr/Radarr/compare/v6.4.4.10685...v7.0.3.10918).
+Sources: [target-version configuration](https://github.com/Radarr/Radarr/tree/v7.1.2.11103/src/NzbDrone.Common/Options), [full application comparison](https://github.com/Radarr/Radarr/compare/v6.4.4.10685...v7.1.2.11103).
 
 | Environment variable | Upstream default when unset | Purpose |
 | --- | --- | --- |
@@ -90,8 +90,8 @@ The default database is image-bundled SQLite in `/config`; the chart's `database
 
 ## Verified container build
 
-The 7.0.3 image tag (`7.0.3.10918-ls328`) is built from [wrapper source b3d80a93c2e8](https://github.com/linuxserver/docker-radarr/tree/b3d80a93c2e8d8163e1527c42097399283f1475e) and is published for amd64 and arm64.
+The 7.1.2 image tag (`7.1.2.11103-ls333`) is built from [wrapper source 5062c25eaa55](https://github.com/linuxserver/docker-radarr/tree/5062c25eaa5590661d9358c9b0fcca72a6fab86b) and is published for amd64 and arm64.
 
-Radarr 7 requires PostgreSQL 15 or newer: its migration runner targets the PostgreSQL 15 generator ([MigrationController](https://github.com/Radarr/Radarr/blob/v7.0.3.10918/src/NzbDrone.Core/Datastore/Migration/Framework/MigrationController.cs)). See the [official PostgreSQL setup guide](https://github.com/Servarr/Wiki/blob/master/radarr/postgres-setup.md) for loader steps; upstream advises a fresh database for PostgreSQL 18+. This chart does not migrate an external server.
+Radarr 7 requires PostgreSQL 15 or newer: its migration runner targets the PostgreSQL 15 generator ([MigrationController](https://github.com/Radarr/Radarr/blob/v7.1.2.11103/src/NzbDrone.Core/Datastore/Migration/Framework/MigrationController.cs)). See the [official PostgreSQL setup guide](https://github.com/Servarr/Wiki/blob/master/radarr/postgres-setup.md) for loader steps; upstream advises a fresh database for PostgreSQL 18+. This chart does not migrate an external server.
 
 When enabling app-native HTTPS, set RADARR__SERVER__SSLPORT explicitly: the target startup bootstrap falls back to 8787 before config is loaded, while ConfigFileProvider uses 9898. Keeping the port explicit avoids this upstream fallback discrepancy; the normal HTTP Service is unaffected.
