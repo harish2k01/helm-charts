@@ -3,7 +3,7 @@ name: ntfy
 description: Deploys the ntfy push notification server on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/ntfy.png
-version: 0.2.1
+version: 0.2.2
 appVersion: "v2.41.0"
 home: https://ntfy.sh
 sources:

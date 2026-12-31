@@ -20,7 +20,7 @@ helm install ntfy harish2k01/ntfy
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install ntfy oci://ghcr.io/harish2k01/helm-charts/ntfy --version 0.2.1
+helm install ntfy oci://ghcr.io/harish2k01/helm-charts/ntfy --version 0.2.2
 ```
 
 ## Users And Access
