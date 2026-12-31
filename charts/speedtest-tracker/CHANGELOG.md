@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.6.1
+
+### Application changes
+
+Speedtest Tracker 1.15.3 → 1.19.0 ([v1.16.0](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.16.0), [v1.16.1](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.16.1), [v1.16.2](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.16.2), [v1.17.0](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.17.0), [v1.18.0](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.18.0), [v1.19.0](https://github.com/alexjustesen/speedtest-tracker/releases/tag/v1.19.0)):
+
+- **Legacy API:** `/api/speedtest/latest` is deprecated and answers `410 Gone` during the first 15 minutes of every hour (UTC). Dashboards that use it, such as version 1 of the Homepage widget, should move to `/api/v1/results/latest` with an API token.
+- **Reverse proxies:** `X-Forwarded-*` headers are now trusted only from private networks, instead of from any address. If your proxy connects from a public address, set `TRUSTED_PROXIES`.
+- Speedtests are skipped while the Ookla rate limit is reached.
+- InfluxDB Core 3 is supported, and the InfluxDB v2 token is stored encrypted.
+- A read-only MCP server is available.
+- Only admins can start a speedtest from the top bar. Exports are protected against formula injection.
+
+A database migration adds indexes to the `results` table at the first start. Back up the database before upgrading.
+
+### Chart changes
+
+- Add a commented `TRUSTED_PROXIES` example to `speedtestTracker.env`.
+
 ## 0.6.0
 
 ### Chart changes

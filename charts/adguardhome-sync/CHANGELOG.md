@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.4
+
+### Application changes
+
+adguardhome-sync [v0.10.3 → v0.10.4](https://github.com/bakito/adguardhome-sync/releases/tag/v0.10.4):
+
+- Custom filtering rules are compared line by line.
+- A disabled filter stays disabled when it is added to a replica.
+- A change of the Ecosia safe search setting is synced.
+- Statistics no longer crash when an instance returns fewer than 24 values.
+
+Configuration, environment variables, the API port and the entrypoint are unchanged.
+
 ## 0.2.3
 
 ### Application changes

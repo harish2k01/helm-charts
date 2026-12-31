@@ -12,7 +12,7 @@ This chart deploys [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.6.0
+helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.6.1
 ```
 
 ## Database Configuration
@@ -553,7 +553,7 @@ speedtestTracker:
 | `replicaCount` | int | `1` | Number of Speedtest Tracker replicas |
 | `strategy` | object | `{type: Recreate}` | Deployment rollout strategy. Recreate stops the old pod before the new one mounts the ReadWriteOnce `/config` volume; use `RollingUpdate` only with shared storage and an external database |
 | `image.repository` | string | `lscr.io/linuxserver/speedtest-tracker` | Container image repository |
-| `image.tag` | string | `1.15.3` | Container image tag |
+| `image.tag` | string | `1.19.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container image pull policy |
 | `service.type` | string | `ClusterIP` | Kubernetes Service type |
 | `service.port` | int | `80` | Kubernetes Service port |
