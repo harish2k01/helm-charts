@@ -20,7 +20,7 @@ helm install ntfy harish2k01/ntfy
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install ntfy oci://ghcr.io/harish2k01/helm-charts/ntfy --version 0.2.0
+helm install ntfy oci://ghcr.io/harish2k01/helm-charts/ntfy --version 0.2.1
 ```
 
 ## Users And Access
@@ -110,7 +110,7 @@ ingress:
 | --- | --- | --- | --- |
 | `replicaCount` | int | `1` | Number of pods (0 or 1) |
 | `image.repository` | string | `binwiederhier/ntfy` | Container image repository |
-| `image.tag` | string | `v2.39.0` | Container image tag |
+| `image.tag` | string | `v2.41.0` | Container image tag |
 | `image.pullPolicy` | string | `IfNotPresent` | Container pull policy |
 | `imagePullSecrets` | list | `[]` | Image pull secrets |
 | `nameOverride` | string | `""` | Override the chart name in resource names |

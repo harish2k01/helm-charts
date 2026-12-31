@@ -4,7 +4,7 @@ import {render,workload,container,env,rejects,serviceContract,existingClaim} fro
 test('ntfy serves on an unprivileged port and keeps topics private by default',()=>{
   const docs=render('ntfy');serviceContract(docs,'ntfy',8080);
   const c=container(docs,'ntfy');
-  assert.equal(c.image,'binwiederhier/ntfy:v2.39.0');
+  assert.equal(c.image,'binwiederhier/ntfy:v2.41.0');
   assert.deepEqual(c.args,['serve']);
   assert.equal(env(c,'NTFY_LISTEN_HTTP').value,':8080');
   assert.equal(env(c,'NTFY_AUTH_DEFAULT_ACCESS').value,'deny-all');
