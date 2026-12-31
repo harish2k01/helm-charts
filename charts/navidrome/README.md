@@ -20,7 +20,7 @@ helm install navidrome harish2k01/navidrome
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install navidrome oci://ghcr.io/harish2k01/helm-charts/navidrome --version 0.5.0
+helm install navidrome oci://ghcr.io/harish2k01/helm-charts/navidrome --version 0.6.0
 ```
 
 ## Web UI Access
@@ -99,11 +99,13 @@ persistence:
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/data` |
 | `persistence.config.size` | string | `5Gi` | App data/config PVC size |
 | `persistence.config.storageClassName` | string | `""` | App data/config PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `persistence.music.enabled` | bool | `true` | Create or mount a music library PVC |
 | `persistence.music.existingClaim` | string | `""` | Existing PVC for `/music` |
 | `persistence.music.size` | string | `100Gi` | Music library PVC size |
 | `persistence.music.storageClassName` | string | `""` | Music library PVC storage class |
 | `persistence.music.readOnly` | bool | `true` | Mount the music library read-only |
+| `persistence.music.labels` | object | `{}` | Extra labels for the generated claim |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `resources` | object | `{}` | Container resource requests and limits |

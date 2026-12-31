@@ -121,6 +121,9 @@ persistence:
     - ReadWriteOnce
   size: 3Gi
   storageClassName: ""
+  # Extra claim labels, for example to select the volume for a storage or backup
+  # policy. Ignored when an existing claim is used.
+  labels: {}
   work:
     mountPath: /opt/adguardhome/work
     subPath: work

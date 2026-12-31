@@ -1,0 +1,11 @@
+ntfy has been installed.
+
+Topics are private by default. Create an admin user:
+
+  kubectl -n {{ .Release.Namespace }} exec -it deploy/{{ include "ntfy.fullname" . }} -- ntfy user add --role=admin NAME
+
+To reach ntfy from your computer:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "ntfy.fullname" . }} 8080:{{ .Values.service.port }}
+
+Then open http://127.0.0.1:8080/

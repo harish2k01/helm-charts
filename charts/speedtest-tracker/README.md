@@ -12,7 +12,7 @@ This chart deploys [Speedtest Tracker](https://github.com/alexjustesen/speedtest
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.5.1
+helm install speedtest-tracker oci://ghcr.io/harish2k01/helm-charts/speedtest-tracker --version 0.6.0
 ```
 
 ## Database Configuration
@@ -570,6 +570,7 @@ speedtestTracker:
 | `speedtestTracker.persistence.size` | string | `1Gi` | PersistentVolumeClaim size |
 | `speedtestTracker.persistence.storageClassName` | string | - | Storage class for PVC |
 | `speedtestTracker.persistence.existingClaim` | string | - | Use existing PVC instead of creating new |
+| `speedtestTracker.persistence.labels` | object | `{}` | Extra labels for the generated claim |
 | `speedtestTracker.secrets.existingSecret` | string | - | Name of existing Secret for credentials |
 | `speedtestTracker.secrets.inline.APP_KEY` | string | - | Application encryption key with the `base64:` prefix |
 | `speedtestTracker.secrets.inline.ADMIN_PASSWORD` | string | - | Initial admin password |

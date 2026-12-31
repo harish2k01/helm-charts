@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+### Chart changes
+
+- Add `persistence.config.labels` and `persistence.music.labels` for extra labels on the generated PersistentVolumeClaims, for example to select them for a storage or backup policy. The default is empty, so existing claims are unchanged.
+
 ## 0.5.0
 
 ### Application changes

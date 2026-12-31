@@ -359,6 +359,9 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
   music:
     enabled: true
     mountPath: /music
@@ -367,6 +370,9 @@ persistence:
       - ReadWriteOnce
     size: 100Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
     readOnly: true
 
 # Optional host device mounts for advanced use cases.

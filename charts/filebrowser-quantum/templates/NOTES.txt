@@ -1,0 +1,15 @@
+FileBrowser Quantum has been installed.
+
+{{- if not (or .Values.secretEnv.create .Values.secretEnv.existingSecret.keys .Values.envFrom) }}
+
+WARNING: no administrator password is set, so the upstream default applies.
+Set FILEBROWSER_ADMIN_PASSWORD with secretEnv before anyone else can reach the UI.
+{{- end }}
+
+Sign in as {{ dig "auth" "methods" "password" "adminUsername" "admin" .Values.config }}.
+
+To reach FileBrowser Quantum from your computer:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "filebrowser-quantum.fullname" . }} 8080:{{ .Values.service.port }}
+
+Then open http://127.0.0.1:8080/

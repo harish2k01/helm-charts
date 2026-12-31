@@ -180,6 +180,9 @@ persistence:
       - ReadWriteOnce
     size: 1Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
 
 # Advanced volume hooks for custom files such as proxmox.yaml or provider
 # secrets mounted with HOMEPAGE_FILE_ variables.

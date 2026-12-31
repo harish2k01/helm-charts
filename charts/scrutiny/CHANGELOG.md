@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+### Chart changes
+
+- Add `persistence.scrutiny.labels` and `persistence.influxdb.labels` for extra labels on the generated PersistentVolumeClaims, for example to select them for a storage or backup policy. The default is empty, so existing claims are unchanged.
+
 ## 0.3.3
 
 ### Application changes
