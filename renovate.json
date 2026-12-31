@@ -134,6 +134,17 @@
       "changelogUrl": "https://github.com/FlareSolverr/FlareSolverr/releases"
     },
     {
+      "description": "Link byparr image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/thephaseless/byparr"
+      ],
+      "sourceUrl": "https://github.com/ThePhaseless/Byparr",
+      "changelogUrl": "https://github.com/ThePhaseless/Byparr/releases"
+    },
+    {
       "description": "Link ghost image proposals to the application release history.",
       "matchDatasources": [
         "docker"
