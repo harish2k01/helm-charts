@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.1
+
+### Application changes
+
+qBittorrent 5.3.1 → 5.3.2 ([source diff](https://github.com/qbittorrent/qBittorrent/compare/release-5.3.1...release-5.3.2)) is a bug-fix release:
+
+- Fixes crashes when exiting after downloads complete and when merging trackers into a removed torrent.
+- The WebUI no longer expires connections in the middle of a request.
+- Invalid port mapping handles are ignored, and torrent and file progress are reported with the same precision.
+- Lua plugins can use tags, the torrent operating mode and share limits.
+
+The LinuxServer image still ships libtorrent 2.1.3. Ports, `PUID`/`PGID` and `/config` are unchanged.
+
 ## 0.4.0
 
 ### Chart changes
