@@ -447,10 +447,10 @@
         "docker"
       ],
       "matchPackageNames": [
-        "peterdavehello/tor-socks-proxy"
+        "dockurr/tor"
       ],
-      "sourceUrl": "https://github.com/PeterDaveHello/tor-socks-proxy",
-      "changelogUrl": "https://github.com/PeterDaveHello/tor-socks-proxy/commits/master"
+      "sourceUrl": "https://github.com/dockur/tor",
+      "changelogUrl": "https://gitlab.torproject.org/tpo/core/tor/-/raw/main/ChangeLog"
     },
     {
       "description": "Link vaultwarden image proposals to the application release history.",

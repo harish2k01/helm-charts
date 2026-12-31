@@ -283,8 +283,8 @@
       "name": "Tor Proxy",
       "slug": "tor-proxy",
       "category": "Network",
-      "version": "0.1.3",
-      "appVersion": "latest",
+      "version": "0.2.0",
+      "appVersion": "0.4.9.18",
       "description": "Deploys a Tor SOCKS proxy on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/tor.png"
     },

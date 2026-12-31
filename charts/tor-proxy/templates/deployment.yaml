@@ -22,6 +22,7 @@ spec:
         {{- toYaml . | nindent 8 }}
         {{- end }}
     spec:
+      automountServiceAccountToken: false
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
         {{- toYaml . | nindent 8 }}
@@ -38,6 +39,7 @@ spec:
           securityContext:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+          {{- if or .Values.command .Values.args }}
           {{- with .Values.command }}
           command:
             {{- toYaml . | nindent 12 }}
@@ -45,6 +47,23 @@ spec:
           {{- with .Values.args }}
           args:
             {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- else }}
+          command:
+            - tor
+          args:
+            - --ignore-missing-torrc
+            - -f
+            - /etc/tor/torrc
+            - --Log
+            - notice stdout
+            - --DataDirectory
+            - /var/lib/tor/data
+            - --SocksPort
+            - {{ printf "0.0.0.0:%v%s" .Values.service.targetPort (ternary " NoIsolateClientAddr" "" .Values.sharedExit) | quote }}
+            {{- with .Values.extraArgs }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
           {{- end }}
           ports:
             - name: {{ .Values.service.portName }}
@@ -76,14 +95,18 @@ spec:
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
-          {{- with .Values.extraVolumeMounts }}
           volumeMounts:
+            - name: tor-data
+              mountPath: /var/lib/tor
+            {{- with .Values.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
-          {{- end }}
-      {{- with .Values.extraVolumes }}
+            {{- end }}
       volumes:
+        - name: tor-data
+          emptyDir: {}
+        {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
