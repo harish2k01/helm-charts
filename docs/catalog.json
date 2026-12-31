@@ -94,8 +94,8 @@
       "name": "Ghost",
       "slug": "ghost",
       "category": "Publishing",
-      "version": "0.4.0",
-      "appVersion": "6.85.0-alpine",
+      "version": "0.4.1",
+      "appVersion": "6.85.2-alpine",
       "description": "Deploys Ghost publishing platform on Kubernetes",
       "icon": "https://raw.githubusercontent.com/selfhst/icons/main/png/ghost.png"
     },
