@@ -179,6 +179,14 @@
               "type": "string",
               "description": "Existing PersistentVolumeClaim name to reuse instead of creating a new PVC.",
               "default": ""
+            },
+            "labels": {
+              "type": "object",
+              "description": "Extra labels for the generated PersistentVolumeClaim.",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {}
             }
           }
         }

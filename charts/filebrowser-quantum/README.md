@@ -20,7 +20,7 @@ helm install filebrowser-quantum harish2k01/filebrowser-quantum
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install filebrowser-quantum oci://ghcr.io/harish2k01/helm-charts/filebrowser-quantum --version 0.1.0
+helm install filebrowser-quantum oci://ghcr.io/harish2k01/helm-charts/filebrowser-quantum --version 0.2.0
 ```
 
 ## Administrator Password
@@ -170,6 +170,7 @@ ingress:
 | `persistence.data.size` | string | `1Gi` | Claim size |
 | `persistence.data.storageClassName` | string | `""` | Claim storage class |
 | `persistence.data.annotations` | object | `{}` | Claim annotations |
+| `persistence.data.labels` | object | `{}` | Extra labels for the generated claim |
 | `persistence.files.enabled` | bool | `false` | Mount a claim with the files to browse |
 | `persistence.files.mountPath` | string | `/srv` | Files mount path |
 | `persistence.files.existingClaim` | string | `""` | Claim with the files; required when enabled |

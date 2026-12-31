@@ -458,6 +458,14 @@
               "description": "Claim annotations.",
               "additionalProperties": true,
               "default": {}
+            },
+            "labels": {
+              "type": "object",
+              "description": "Extra labels for the generated PersistentVolumeClaim.",
+              "additionalProperties": {
+                "type": "string"
+              },
+              "default": {}
             }
           }
         },
