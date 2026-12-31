@@ -18,7 +18,7 @@ helm install homepage harish2k01/homepage
 ## Install From OCI
 
 ```bash
-helm install homepage oci://ghcr.io/harish2k01/helm-charts/homepage --version 0.4.3
+helm install homepage oci://ghcr.io/harish2k01/helm-charts/homepage --version 0.5.0
 ```
 
 ## Web UI Access
@@ -145,6 +145,7 @@ persistence:
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/app/config` |
 | `persistence.config.size` | string | `1Gi` | Config PVC size |
 | `persistence.config.storageClassName` | string | `""` | Config PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `httpRoutes.main.enabled` | bool | `false` | Create a Gateway API HTTPRoute |
 | `resources` | object | `{}` | Container resource requests and limits |

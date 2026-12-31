@@ -20,7 +20,7 @@ helm install syncthing harish2k01/syncthing
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install syncthing oci://ghcr.io/harish2k01/helm-charts/syncthing --version 0.3.3
+helm install syncthing oci://ghcr.io/harish2k01/helm-charts/syncthing --version 0.4.0
 ```
 
 ## Web UI Access
@@ -100,6 +100,7 @@ For access from devices outside the cluster, expose TCP/UDP `22000` and UDP `210
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/var/syncthing` |
 | `persistence.config.size` | string | `10Gi` | Syncthing home PVC size |
 | `persistence.config.storageClassName` | string | `""` | Syncthing home PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `syncFolders.enabled` | bool | `false` | Mount an existing PVC for synchronized folders |
 | `syncFolders.existingClaim` | string | `""` | Existing PVC containing synchronized folders |
 | `syncFolders.mounts` | list | `[]` | Paths and optional subPaths mounted from the sync folders PVC |

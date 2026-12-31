@@ -20,7 +20,7 @@ helm install qbittorrent harish2k01/qbittorrent
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install qbittorrent oci://ghcr.io/harish2k01/helm-charts/qbittorrent --version 0.3.3
+helm install qbittorrent oci://ghcr.io/harish2k01/helm-charts/qbittorrent --version 0.4.0
 ```
 
 ## Web UI Access
@@ -100,6 +100,7 @@ By default, this chart creates only the Web UI Service port. The BitTorrent TCP/
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/config` |
 | `persistence.config.size` | string | `5Gi` | Config PVC size |
 | `persistence.config.storageClassName` | string | `""` | Config PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `media.enabled` | bool | `false` | Mount an existing media/downloads PVC |
 | `media.existingClaim` | string | `""` | Existing media PVC name |
 | `media.mountPath` | string | `/vault` | Media PVC mount path |

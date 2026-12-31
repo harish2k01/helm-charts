@@ -88,6 +88,9 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
 
 # Optional existing media PVC. Mount the same library PVC used by Radarr/Sonarr
 # so Bazarr sees identical movie and TV paths.

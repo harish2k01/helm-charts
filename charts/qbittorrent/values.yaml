@@ -69,6 +69,9 @@ persistence:
       - ReadWriteOnce
     size: 5Gi
     storageClassName: ""
+    # Extra claim labels, for example to select the volume for a storage or backup
+    # policy. Ignored when an existing claim is used.
+    labels: {}
 
 # Optional existing media/downloads PVC. To preserve hardlinks with Radarr,
 # Sonarr, and Bazarr, mount the same PVC at the same path in every related app.
