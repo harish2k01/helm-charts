@@ -453,6 +453,50 @@
       "changelogUrl": "https://github.com/dani-garcia/vaultwarden/releases"
     },
     {
+      "description": "Link wallos image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "bellamy/wallos"
+      ],
+      "sourceUrl": "https://github.com/ellite/Wallos",
+      "changelogUrl": "https://github.com/ellite/Wallos/releases"
+    },
+    {
+      "description": "Link ntfy image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "binwiederhier/ntfy"
+      ],
+      "sourceUrl": "https://github.com/binwiederhier/ntfy",
+      "changelogUrl": "https://github.com/binwiederhier/ntfy/releases"
+    },
+    {
+      "description": "Link freshrss image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "freshrss/freshrss"
+      ],
+      "sourceUrl": "https://github.com/FreshRSS/FreshRSS",
+      "changelogUrl": "https://github.com/FreshRSS/FreshRSS/releases"
+    },
+    {
+      "description": "Link filebrowser-quantum image proposals to the application release history.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "gtstef/filebrowser"
+      ],
+      "sourceUrl": "https://github.com/gtsteffaniak/filebrowser",
+      "changelogUrl": "https://github.com/gtsteffaniak/filebrowser/releases"
+    },
+    {
       "matchDatasources": [
         "docker"
       ],

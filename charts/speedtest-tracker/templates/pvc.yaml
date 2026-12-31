@@ -6,6 +6,9 @@ metadata:
   namespace: {{ .Release.Namespace }}
   labels:
     {{- include "speedtest-tracker.labels" . | nindent 4 }}
+    {{- with .Values.speedtestTracker.persistence.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
 spec:
   accessModes:
     {{- toYaml .Values.speedtestTracker.persistence.accessModes | nindent 4 }}

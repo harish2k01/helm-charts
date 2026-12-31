@@ -1,0 +1,9 @@
+FreshRSS has been installed.
+
+Open the Web UI and follow the setup page. The first account becomes the administrator.
+
+To reach FreshRSS from your computer:
+
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "freshrss.fullname" . }} 8080:{{ .Values.service.port }}
+
+Then open http://127.0.0.1:8080/

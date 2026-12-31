@@ -20,7 +20,7 @@ helm install scrutiny harish2k01/scrutiny
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install scrutiny oci://ghcr.io/harish2k01/helm-charts/scrutiny --version 0.3.3
+helm install scrutiny oci://ghcr.io/harish2k01/helm-charts/scrutiny --version 0.4.0
 ```
 
 The chart deploys the Scrutiny web/API container and an InfluxDB container in the same Pod. It does not deploy disk collectors; configure remote collectors to send data to the Scrutiny web endpoint.
@@ -123,7 +123,9 @@ http://scrutiny.<namespace>.svc.cluster.local:8080
 | `scrutiny.notify.urls` | list | `[]` | Notification URLs written into `scrutiny.yaml` |
 | `persistence.enabled` | bool | `true` | Enable persistent storage |
 | `persistence.scrutiny.size` | string | `1Gi` | Scrutiny config PVC size |
+| `persistence.scrutiny.labels` | object | `{}` | Extra labels for the generated claim |
 | `persistence.influxdb.size` | string | `10Gi` | InfluxDB PVC size |
+| `persistence.influxdb.labels` | object | `{}` | Extra labels for the generated claim |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |
 | `ingress.className` | string | `traefik` | Ingress class |
 | `ingress.host` | string | `scrutiny.local` | Ingress hostname |

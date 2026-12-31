@@ -20,7 +20,7 @@ helm install bazarr harish2k01/bazarr
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install bazarr oci://ghcr.io/harish2k01/helm-charts/bazarr --version 0.4.2
+helm install bazarr oci://ghcr.io/harish2k01/helm-charts/bazarr --version 0.5.0
 ```
 
 Deploy another Bazarr instance by using a different release name and values file:
@@ -125,6 +125,7 @@ database:
 | `persistence.config.existingClaim` | string | `""` | Existing PVC for `/config` |
 | `persistence.config.size` | string | `5Gi` | Config PVC size |
 | `persistence.config.storageClassName` | string | `""` | Config PVC storage class |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `media.enabled` | bool | `false` | Mount an existing media PVC |
 | `media.existingClaim` | string | `""` | Existing media PVC name |
 | `media.mountPath` | string | `/vault` | Media PVC mount path |
