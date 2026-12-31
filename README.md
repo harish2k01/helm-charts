@@ -74,7 +74,7 @@ The catalog is intentionally focused on deployable self-hosted services. Each ch
 | [`cloudflared`](charts/cloudflared) | `0.2.6` | `2026.12.2` | Network | Deploys Cloudflare Tunnel cloudflared connectors on Kubernetes. |
 | [`feishin`](charts/feishin) | `0.2.1` | `1.17.0` | Media | Deploys Feishin music streaming client on Kubernetes. |
 | [`filebrowser-quantum`](charts/filebrowser-quantum) | `0.2.0` | `2.1.1-stable` | Storage | Deploys the FileBrowser Quantum web file manager for existing file shares. |
-| [`firefly-iii`](charts/firefly-iii) | `0.5.0` | `version-6.7.23` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
+| [`firefly-iii`](charts/firefly-iii) | `0.5.1` | `version-6.7.25` | Finance | Deploys Firefly III with PostgreSQL for personal finance tracking. |
 | [`flaresolverr`](charts/flaresolverr) | `0.2.1` | `v3.5.2` | Media | Deploys FlareSolverr request solving for automation stacks. |
 | [`freshrss`](charts/freshrss) | `0.2.0` | `1.31.1` | Reading | Deploys the FreshRSS feed reader with scheduled refresh and mobile app APIs. |
 | [`ghost`](charts/ghost) | `0.4.1` | `6.85.2-alpine` | Publishing | Deploys Ghost publishing platform with persistent content storage and MySQL. |
