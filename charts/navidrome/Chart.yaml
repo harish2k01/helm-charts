@@ -3,7 +3,7 @@ name: navidrome
 description: Deploys Navidrome music streaming server on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/navidrome.png
-version: 0.5.0
+version: 0.6.0
 appVersion: "0.66.0"
 home: https://www.navidrome.org
 sources:

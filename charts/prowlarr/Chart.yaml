@@ -3,7 +3,7 @@ name: prowlarr
 description: Deploys Prowlarr indexer manager on Kubernetes
 type: application
 icon: https://raw.githubusercontent.com/selfhst/icons/main/png/prowlarr.png
-version: 0.5.3
+version: 0.6.0
 appVersion: "3.2.1"
 home: https://prowlarr.com
 sources:

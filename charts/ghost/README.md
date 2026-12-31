@@ -25,7 +25,7 @@ helm install ghost harish2k01/ghost
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install ghost oci://ghcr.io/harish2k01/helm-charts/ghost --version 0.3.12
+helm install ghost oci://ghcr.io/harish2k01/helm-charts/ghost --version 0.4.0
 ```
 
 ## Database Configuration
@@ -212,6 +212,7 @@ persistence:
 | `persistence.content.existingClaim` | string | `""` | Existing PVC for `/var/lib/ghost/content` |
 | `persistence.content.size` | string | `10Gi` | Content PVC size |
 | `persistence.content.storageClassName` | string | `""` | Content PVC storage class |
+| `persistence.content.labels` | object | `{}` | Extra labels for the generated claim |
 | `extraVolumes` | list | `[]` | Additional pod volumes |
 | `extraVolumeMounts` | list | `[]` | Additional container volume mounts |
 | `ingress.enabled` | bool | `false` | Create a Kubernetes Ingress |

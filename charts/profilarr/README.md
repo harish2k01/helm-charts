@@ -12,13 +12,13 @@ Deploys [Profilarr](https://github.com/Dictionarry-Hub/profilarr) for managing R
 ```bash
 helm repo add harish2k01 https://harish2k01.github.io/helm-charts
 helm repo update
-helm install profilarr harish2k01/profilarr --version 0.2.3
+helm install profilarr harish2k01/profilarr --version 0.3.0
 ```
 
 ## Install From OCI
 
 ```bash
-helm install profilarr oci://ghcr.io/harish2k01/helm-charts/profilarr --version 0.2.3
+helm install profilarr oci://ghcr.io/harish2k01/helm-charts/profilarr --version 0.3.0
 ```
 
 ## Gateway API HTTPRoute
@@ -123,6 +123,7 @@ For OIDC on the pinned 2.2.0 release, supply the upstream OIDC environment varia
 | `persistence.config.accessModes` | list | `[ReadWriteOnce]` | Config volume access modes |
 | `persistence.config.size` | string | `2Gi` | Requested config storage |
 | `persistence.config.storageClassName` | string | `""` | Cluster default StorageClass |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `parser.enabled` | bool | `true` | Include release testing/simulation backend |
 | `parser.image.repository` | string | `ghcr.io/dictionarry-hub/profilarr-parser` | Parser image |
 | `parser.image.tag` | string | `2.3.1` | Pinned parser version |

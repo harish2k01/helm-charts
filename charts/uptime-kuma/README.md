@@ -20,7 +20,7 @@ helm install uptime-kuma harish2k01/uptime-kuma
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install uptime-kuma oci://ghcr.io/harish2k01/helm-charts/uptime-kuma --version 0.3.5
+helm install uptime-kuma oci://ghcr.io/harish2k01/helm-charts/uptime-kuma --version 0.4.0
 ```
 
 By default, Uptime Kuma stores data in SQLite under `/app/data` with a persistent volume.
@@ -156,6 +156,7 @@ Database-related environment variables are managed by the chart when `database.m
 | `persistence.size` | string | `2Gi` | Application PVC size |
 | `persistence.storageClassName` | string | `""` | Storage class for the application PVC |
 | `persistence.existingClaim` | string | `""` | Use an existing PVC for application data |
+| `persistence.labels` | object | `{}` | Extra labels for the generated claim |
 | `database.mariadb.enabled` | bool | `false` | Deploy built-in MariaDB |
 | `database.mariadb.auth.existingSecret` | string | `""` | Existing Secret with MariaDB credentials |
 | `database.mariadb.persistence.enabled` | bool | `true` | Enable MariaDB persistent storage |

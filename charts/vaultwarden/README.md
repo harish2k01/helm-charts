@@ -20,7 +20,7 @@ helm install vaultwarden harish2k01/vaultwarden
 This chart is also published as an OCI chart in GHCR. Use the same values and namespace flags with the OCI reference:
 
 ```bash
-helm install vaultwarden oci://ghcr.io/harish2k01/helm-charts/vaultwarden --version 0.4.0
+helm install vaultwarden oci://ghcr.io/harish2k01/helm-charts/vaultwarden --version 0.5.0
 ```
 
 ## Example Values
@@ -158,6 +158,7 @@ The SQLite file stays in `/data` unchanged. To roll back, disable the database s
 | `service.port` | int | `80` | Kubernetes Service port |
 | `persistence.config.enabled` | bool | `true` | Create or mount the `/data` PVC |
 | `persistence.config.size` | string | `5Gi` | Data PVC size |
+| `persistence.config.labels` | object | `{}` | Extra labels for the generated claim |
 | `database.postgresql.enabled` | bool | `false` | Deploy a bundled PostgreSQL StatefulSet |
 | `database.postgresql.auth.existingSecret` | string | `""` | Secret holding the bundled database password |
 | `database.postgresql.auth.password` | string | `""` | Inline password for evaluation; URL-safe characters only |

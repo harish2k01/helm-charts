@@ -39,6 +39,8 @@ env:
 
 jobs:
   build-and-deploy:
+    # charts.harish2k01.in answers GitHub-hosted runners with 403, so the published history
+    # can only be restored from the home network.
     runs-on: helm-charts-runner
     environment:
       name: github-pages
