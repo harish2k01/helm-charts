@@ -330,6 +330,9 @@ speedtestTracker:
     # APP_URL is set by ingress/httpRoutes if enabled, otherwise update here
     APP_URL: "http://localhost"
     ASSET_URL: ""
+    # Reverse proxies allowed to set X-Forwarded-* headers, as comma-separated IPs/CIDRs.
+    # The default trusts private networks; set it when the proxy connects from a public address.
+    # TRUSTED_PROXIES: "private_ranges"
     APP_LOCALE: "en"
     APP_FALLBACK_LOCALE: "en"
     APP_TIMEZONE: "UTC"
