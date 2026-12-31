@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.1
+
+### Application changes
+
+Firefly III 6.7.23 → 6.7.25 ([6.7.24](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.24), [6.7.25](https://github.com/firefly-iii/firefly-iii/releases/tag/v6.7.25)):
+
+- Security: MFA token validation and webhook timeouts are fixed, MFA backup codes are deleted when MFA is disabled, and rule engine sanitization covers more fields.
+- Creating a transaction no longer fails with PostgreSQL and webhooks enabled.
+- Storing transactions and the budget overview need fewer database queries.
+- Specific dashboard charts and items can be hidden, and the report page has a new account selector.
+- Fixes for account order and group totals on the dashboard, yearly date ranges, and recurring transaction previews.
+
+No database migrations or new environment variables.
+
 ## 0.5.0
 
 ### Chart changes
