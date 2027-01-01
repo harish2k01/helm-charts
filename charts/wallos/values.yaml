@@ -5,7 +5,7 @@ replicaCount: 1
 # Container image. Pin the tag for repeatable rollouts.
 image:
   repository: bellamy/wallos
-  tag: "6.2.1"
+  tag: "6.4.0"
   pullPolicy: IfNotPresent
 
 # Use imagePullSecrets when pulling from a private registry mirror.
